@@ -1,0 +1,74 @@
+step 200 min 2.5 loss 3.779 lr 0.00080 tokens 1696684 tok/s 11236
+step 400 min 5.0 loss 2.750 lr 0.00160 tokens 3412138 tok/s 11438
+step 600 min 7.4 loss 2.608 lr 0.00199 tokens 5109604 tok/s 11447
+step 800 min 9.9 loss 2.137 lr 0.00198 tokens 6796920 tok/s 11491
+step 1000 min 12.3 loss 2.327 lr 0.00197 tokens 8505241 tok/s 11567
+step 1200 min 14.7 loss 2.332 lr 0.00196 tokens 10211933 tok/s 11567
+EVAL min 15.0 heldout_loss 1.923 | gato pelota: érase una vez una niña pequeña llamada jack. tenía miedo de una gato blanca de la casa. la niña pequeña estaba muy emocionada de salir a la casa. la mamá de jack entraba a la habitación, lo ayudante que había hecho un taza. decidió mirar la puerta. jack y sus amigos pronto se pusieron muy tristes. de repente, la mamá de jack escuchó un ruido fuerte. jack se sintió muy triste. no sabía que no lo dejaran a la habitación. pero jack no entendía. entonces, jack decidió ir. cuando jack terminó, la niñ
+step 1400 min 17.2 loss 2.267 lr 0.00195 tokens 11905555 tok/s 11507
+step 1600 min 19.7 loss 2.009 lr 0.00193 tokens 13611219 tok/s 11492
+step 1800 min 22.1 loss 1.994 lr 0.00191 tokens 15319643 tok/s 11554
+step 2000 min 24.5 loss 2.050 lr 0.00189 tokens 17024275 tok/s 11563
+step 2200 min 26.9 loss 2.013 lr 0.00187 tokens 18721961 tok/s 11593
+step 2400 min 29.3 loss 2.052 lr 0.00185 tokens 20408629 tok/s 11600
+step 2600 min 31.7 loss 2.059 lr 0.00182 tokens 22093853 tok/s 11615
+step 2800 min 34.1 loss 1.916 lr 0.00180 tokens 23791227 tok/s 11639
+step 3000 min 36.4 loss 1.581 lr 0.00177 tokens 25481547 tok/s 11671
+step 3200 min 38.8 loss 1.867 lr 0.00174 tokens 27182817 tok/s 11681
+EVAL min 40.0 heldout_loss 1.604 | gato pelota: había una vez una niña pequeña llamada sally. sally estaba muy feliz. se puso su sombrero y salió a jugar con su sombrero. la mamá de sally vio la sombra en el parque. ella dijo "¡sí!" ¡la dijo "¡quiero un gran yogán conmigo!" sally estaba tan emocionada. comenzó a contar los ojos en el cielo. sally abrió el cielo y se lo pidió en el cielo. sally abrió la sombra y corrió a casa. ¡a su sombra era demasiado pequeño! se estaba riendo y dijo "¡este es mi sombra". con cuidado, sally sonrió y dijo "¡e
+step 3400 min 41.1 loss 1.971 lr 0.00171 tokens 28883607 tok/s 11709
+step 3600 min 43.5 loss 1.800 lr 0.00167 tokens 30589060 tok/s 11725
+step 3800 min 45.8 loss 1.875 lr 0.00164 tokens 32304975 tok/s 11759
+step 4000 min 48.0 loss 1.825 lr 0.00161 tokens 33996917 tok/s 11794
+step 4200 min 50.3 loss 1.936 lr 0.00157 tokens 35704143 tok/s 11831
+step 4400 min 52.6 loss 1.641 lr 0.00154 tokens 37401898 tok/s 11855
+step 4600 min 55.0 loss 1.605 lr 0.00150 tokens 39125845 tok/s 11862
+step 4800 min 57.4 loss 1.490 lr 0.00146 tokens 40833777 tok/s 11862
+step 5000 min 59.7 loss 1.689 lr 0.00142 tokens 42544996 tok/s 11871
+step 5200 min 62.1 loss 1.706 lr 0.00138 tokens 44238740 tok/s 11873
+step 5400 min 64.4 loss 1.609 lr 0.00134 tokens 45937061 tok/s 11886
+EVAL min 65.0 heldout_loss 1.467 | gato pelota: érase una vez un gato peludo llamado manchitas. a manchitas le encantaba comer gatas con su gato, una dulce pequeña rana llamada sr. manchitas y sr. sr. manchitas era un gato peludo, un buen gato llamado sr. un día, manchitas y sr. sr. sr. manchitas era muy útil porque era un gato feroz. manchitas no sabía qué podría comer. manchitas intentó y tiró, pero se cayó. el gato se enojó y smitvó el salido. manchitas lo dejó caer y smit. manchitas se sintió triste y enojada. smits estaba triste y lloró.
+step 5600 min 66.8 loss 1.710 lr 0.00129 tokens 47637582 tok/s 11889
+step 5800 min 69.1 loss 1.454 lr 0.00125 tokens 49339385 tok/s 11905
+step 6000 min 71.4 loss 1.442 lr 0.00121 tokens 51043170 tok/s 11921
+step 6200 min 73.7 loss 1.634 lr 0.00117 tokens 52746789 tok/s 11935
+step 6400 min 76.0 loss 1.527 lr 0.00112 tokens 54446354 tok/s 11940
+step 6600 min 78.3 loss 1.369 lr 0.00108 tokens 56160411 tok/s 11952
+step 6800 min 80.8 loss 1.704 lr 0.00103 tokens 57861985 tok/s 11930
+step 7000 min 83.3 loss 1.377 lr 0.00099 tokens 59571466 tok/s 11920
+step 7200 min 85.6 loss 1.534 lr 0.00095 tokens 61271984 tok/s 11925
+step 7400 min 88.1 loss 1.634 lr 0.00090 tokens 62981435 tok/s 11915
+EVAL min 90.0 heldout_loss 1.402 | gato pelota: había una vez una niña pequeña que le encantaba jugar al sol. todos los días le gustaba correr y jugar al aire libre. un día, decidió ir a dar un paseo y correr por el bosque. de camino a través de su bosque, vio a su amiga peludo, un gato peludo peludo. "¿qué estás haciendo?" preguntó peludo. "estoy correr," dijo peludo. peludo se acercó a la amiga peludo. peludo estaba tan emocionada que saltó del brazo de peludo y lo atrapó. peludo se lo llevó hasta el otro lado del bosque. "¿puedo correr a l
+step 7600 min 90.6 loss 1.750 lr 0.00085 tokens 64681964 tok/s 11893
+step 7800 min 93.2 loss 1.547 lr 0.00081 tokens 66386303 tok/s 11875
+step 8000 min 95.6 loss 1.491 lr 0.00076 tokens 68099595 tok/s 11870
+step 8200 min 98.0 loss 1.596 lr 0.00072 tokens 69795217 tok/s 11871
+step 8400 min 100.3 loss 1.723 lr 0.00068 tokens 71491109 tok/s 11878
+step 8600 min 102.6 loss 1.741 lr 0.00064 tokens 73191862 tok/s 11892
+step 8800 min 104.8 loss 1.709 lr 0.00061 tokens 74886709 tok/s 11906
+step 9000 min 107.1 loss 1.426 lr 0.00057 tokens 76592070 tok/s 11915
+step 9200 min 109.6 loss 1.643 lr 0.00053 tokens 78294414 tok/s 11906
+step 9400 min 112.2 loss 1.256 lr 0.00049 tokens 80009648 tok/s 11886
+step 9600 min 114.5 loss 1.693 lr 0.00045 tokens 81701058 tok/s 11888
+EVAL min 115.0 heldout_loss 1.350 | gato pelota: érase una vez, había un gato peludo llamado pedro. un día, pedro estaba caminando en el parque con su papá. vio un árbol grande y decidió explorarlo. agarró un hoyo y se subió al hoyo. dentro había un pequeño pájaro llamado billy. "¡hola, pajarito!" dijo pedro. "¿te gustaría venir a jugar conmigo?" billy asintió con la cabeza y se lo entregó a billy. "¡sí, quiero jugar contigo!" dijo pedro. así que la moraleja de la historia es que si intentas jugar conmigo, tienes que escucharte, puedes esconde
+step 9800 min 117.3 loss 1.518 lr 0.00041 tokens 83390644 tok/s 11850
+step 10000 min 119.5 loss 1.662 lr 0.00038 tokens 85084938 tok/s 11866
+step 10200 min 121.8 loss 1.385 lr 0.00036 tokens 86767287 tok/s 11878
+step 10400 min 124.0 loss 1.497 lr 0.00033 tokens 88462682 tok/s 11887
+step 10600 min 126.3 loss 1.446 lr 0.00030 tokens 90162921 tok/s 11901
+step 10800 min 128.5 loss 1.708 lr 0.00028 tokens 91863074 tok/s 11915
+step 11000 min 130.8 loss 1.388 lr 0.00025 tokens 93571455 tok/s 11926
+step 11200 min 133.1 loss 1.347 lr 0.00023 tokens 95278875 tok/s 11932
+step 11400 min 135.4 loss 1.202 lr 0.00021 tokens 96989191 tok/s 11937
+step 11600 min 137.8 loss 1.451 lr 0.00019 tokens 98680295 tok/s 11939
+EVAL min 140.0 heldout_loss 1.306 | gato pelota: érase una vez, había una niña pequeña llamada lily. le encantaba jugar afuera en su patio trasero. un día, fue a dar un paseo en su patio trasero cuando vio un gato negro grande y peludo. el gato corría muy rápido, pero lily no podía oírlo. lily corrió detrás del gato, pero el gato no vio nada. el gato se enojó y lily se puso muy triste. su mamá vino y le susurró: "¡busquemos un desorden!" lily se puso muy vacía y dijo: "¡no, gracias!" su mamá le dio un gran abrazo y le dijo: "está bien, lily. n
+step 11800 min 140.3 loss 1.616 lr 0.00017 tokens 100382312 tok/s 11926
+step 12000 min 142.7 loss 1.653 lr 0.00015 tokens 102097916 tok/s 11926
+step 12200 min 145.0 loss 1.275 lr 0.00014 tokens 103814512 tok/s 11932
+step 12400 min 147.4 loss 1.615 lr 0.00013 tokens 105521541 tok/s 11934
+step 12600 min 149.7 loss 1.582 lr 0.00012 tokens 107218848 tok/s 11939
+step 12800 min 152.0 loss 1.592 lr 0.00011 tokens 108923349 tok/s 11947
+step 13000 min 154.2 loss 1.425 lr 0.00011 tokens 110621290 tok/s 11957
+step 13200 min 156.4 loss 1.417 lr 0.00010 tokens 112315535 tok/s 11967
+step 13400 min 158.7 loss 1.344 lr 0.00010 tokens 114024616 tok/s 11977
+FINAL steps 13521 tokens 115052602 heldout_loss 1.291

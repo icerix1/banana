@@ -1,0 +1,64 @@
+{
+ "propias-4": {
+  "secondsPerQuestionHostJvm": 25.548979517975,
+  "right": 30
+ },
+ "note": "Unas 22 oraciones candidatas del mismo art?culo; preguntas de plantilla. La memoria se llena con las preguntas de estudio del propio art?culo, como har?a la app tras estudiarlo. Las variantes «plantillas», «propias» y «texto» estudian en una copia temporal las 12 oraciones más cercanas antes de responder (1 o 4 pasadas). Medido con el procesador compartido con otro entrenamiento: los tiempos son orientativos.",
+ "examples": 40,
+ "texto-4": {
+  "secondsPerQuestionHostJvm": 17.62243318955,
+  "right": 30
+ },
+ "plantillas-1": {
+  "secondsPerQuestionHostJvm": 8.388508832125,
+  "right": 30
+ },
+ "memoria-0.6": {
+  "secondsPerQuestionHostJvm": 11.769794324025,
+  "right": 30
+ },
+ "plantillas-4": {
+  "secondsPerQuestionHostJvm": 14.597103512850001,
+  "right": 30
+ },
+ "memoria-0.3": {
+  "secondsPerQuestionHostJvm": 11.84273787155,
+  "right": 30
+ },
+ "byKind": {
+  "define": {
+   "propias-4": 7,
+   "examples": 10,
+   "texto-4": 7,
+   "plantillas-1": 7,
+   "memoria-0.6": 7,
+   "plantillas-4": 7,
+   "memoria-0.3": 7,
+   "base": 7
+  },
+  "mention": {
+   "propias-4": 11,
+   "examples": 16,
+   "texto-4": 11,
+   "plantillas-1": 11,
+   "memoria-0.6": 11,
+   "plantillas-4": 11,
+   "memoria-0.3": 11,
+   "base": 11
+  },
+  "relation": {
+   "propias-4": 12,
+   "examples": 14,
+   "texto-4": 12,
+   "plantillas-1": 12,
+   "memoria-0.6": 12,
+   "plantillas-4": 12,
+   "memoria-0.3": 12,
+   "base": 12
+  }
+ },
+ "base": {
+  "secondsPerQuestionHostJvm": 5.876423544875,
+  "right": 30
+ }
+}

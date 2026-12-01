@@ -31,6 +31,8 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
      if(dialogue!=null)reply=new BananaChat.Reply(dialogue,topic);
      else if(normalized.matches("(?s)^(?:busca|investiga|que es|quien es|que sabes sobre|busca informacion).*")){
       reply=BananaChat.reply(c,message,topic);mode="fuentes";
+     }else if(useTransformer&&(chosen=Narrador.reply(c,message))!=null){
+      reply=new BananaChat.Reply(chosen,topic);mode="cuento";
      }else if(useTransformer&&(chosen=ChatBank.reply(c,message))!=null){
       reply=new BananaChat.Reply(chosen,topic);mode="conversacion";
      }else if(useTransformer){

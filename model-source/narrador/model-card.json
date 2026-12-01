@@ -1,0 +1,22 @@
+{
+ "name": "Banana Narrador 1",
+ "external_weights": false,
+ "initialization": "random",
+ "parameters": 2275328,
+ "layers": 6,
+ "width": 128,
+ "heads": 4,
+ "context_tokens": 256,
+ "vocab_size": 4096,
+ "training_text": "TinyStories en español (igorshilov/tinystories_spanish, CDLA-Sharing-1.0): cuentos generados por GPT-3.5/GPT-4 y traducidos automáticamente; un archivo de 264965 cuentos",
+ "steps": 13521,
+ "training_tokens": 115052602,
+ "heldout_loss": 1.2907664089220867,
+ "samples": {
+  "gato pelota": "érase una vez, había un gato tonto llamado bob que vivía en una casa pequeña. a bob le gustaba jugar con sus amigos, y su favorito era una pelota grande. un día, bob quería jugar con su pelota, pero no sabía cómo usarla. se dio cuenta de que su pelota era atrapada por la cerca, pero no era tan rápida. bob se sintió triste y deseó haberla muerto. entonces, bob tuvo una idea. decidió poner la pelota en el cajón. su amigo, tim, lo vio jugando con su pelota. tim dijo: \"¡vamos a poner la pelota de la pelota para que te muerdas!\" bob se puso feliz de nuevo. jugaron juntos, corrieron y se div",
+  "luna": "érase una vez, había una niña pequeña llamada lily. le encantaba jugar afuera y explorar el mundo que la rodeaba. un día, vio una mariposa y pensó que se veía graciosa porque era muy alta y tenía una forma de ser una flexible. la mariposa voló y lily se sintió feliz de estar a salvo de su casa. \"¡hola, mariposa!\" dijo lily. \"¿quieres jugar conmigo?\" la mariposa voló y lily se rió. de repente, la mariposa comenzó a soplar y a brillar como si se hacía cada vez más pequeña. \"¡wow, esa mariposa se va a lastimar!\" dijo la mariposa. la",
+  "perro amigo parque": "había una vez un perro malo llamado manchas. a manchas le encantaba perseguir a los pájaros y las ardillas. un día, encontró un pequeño dragón en el parque. esparció mucho tiempo en el suelo, pero no se rendía. manchas pensó que el dragón era mejor. manchas vio un árbol grande con un agujero en él. se acercó al agujero y vio un cocodrilo en el suelo. el cocodrilo era grande y tenía muchas patas. manchas pensó que sería tonto. quería comer al dragón con el dragón. el dragón le preguntó al dragón si podía tenerlo. el dragón dijo que sí y le dio al dragón un poco de tostado. manchas y el dragón se hicieron",
+  "dragon": "juan estaba muy cansado. tenía una caja de juguetes favoritos, una caja de juguetes. se sintió sola en el cajón y quería descansar. pero cuando miró a su alrededor, vio a su amigo, sam. el amigo de juan, el conejo, la sospecha y la jalaron. juan dijo: \"oye, juan, ¿qué estás haciendo?\" sam le dijo: \"el juguete está roto. te traeré algunas veces.\" juan dijo: \"¿puedes ayudarme a hacer cosas bonitas?\" el conejo dijo: \"sí, esta es una buena idea.\" juan y sam trabajaron juntos para hacer cosas bonitas. mezclaron el juguete, una cuerda y dos palas para hacer una man"
+ },
+ "limitations": "Sólo cuentos cortos en español muy simple. No responde preguntas ni conversa. Puede repetirse o perder el hilo."
+}

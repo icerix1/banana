@@ -1,3 +1,15 @@
+# Banana0.74: narrador, estudio previo a responder y memoria de veredictos
+
+Narrador (assets/narrador1/narrador1.bin, contenedor BRD1, d128 · 4 cabezas · 6 capas · contexto 256 · vocabulario 4096 del lector): request() reconoce pedidos de cuento y extrae hasta 3 palabras de tema; write() arma `[2,3] "cuento : tema" [4]`, muestrea entre las 20 palabras más probables a temperatura 0,8 hasta el fin (5) o 230 palabras, y polish()/names() ponen mayúsculas y cortan en el último punto. BananaEngine lo consulta antes que ChatBank (modo «cuento»). No pasa por ModelDepot: no se entrena en el dispositivo.
+
+LectorFocus (test-time training, arXiv 2305.18466): copy() clona el lector por su contenedor; focus() toma las 12 oraciones mejor ordenadas para la pregunta; study() hace EPOCHS(4) pasadas de LectorTraining.stepTop sobre los ejercicios de plantilla de esas oraciones; again() responde con la copia y la descarta. Intención reader_focus («pensalo mejor»). La última pregunta se guarda en prefs banana-focus.
+
+LectorMemory (kNN, arXiv 1911.00172): claves = último estado oculto normalizado en la posición de decisión (Lector.state), valor = veredicto; recall() promedia los vecinos con coseno ≥ close ponderados por exp(40·(cos−1)); blend() mezcla con la probabilidad del modelo. LectorVerdicts construye la memoria desde RealExam (últimas 60 calificadas, 3 variantes de prompt cada una) con close 0,97 y peso 0,6, y la reconstruye sólo si cambian los veredictos o la revisión del lector; Lector.yes() la aplica reutilizando la misma pasada. RealExam guarda ahora el título del documento.
+
+Medición: test/LectorExperimentReport.java → test/resources/lector-experiments-report.json.
+
+--- Arquitectura previa ---
+
 # Banana0.71.3: ajuste propio, estudio con veredictos y entrenamiento de las capas superiores
 
 SelfTune guarda un porcentaje entero (50–90) y fija Lector.selectConfidence al cargar el lector. tune() vuelve a leer cada pregunta calificada sin umbral, arma Case(buena, misma oración, seguridad) y elige el nivel con mayor valor (+1 buena conservada, −1 buena cambiada, −1 mala repetida); en empate, el más cercano al de fábrica. Lector.Found lleva contexto (hasta 7 oraciones) y posición; RealExam lo guarda con cada pregunta. LectorTraining.real convierte veredictos en ejemplos y cycle agrega hasta 4 por bloque; ordered() pone primero los documentos de fuentes preguntadas. ChatBank guarda formas confirmadas (respuesta directa) y pares rechazados; KnowledgeNotebook envía el veredicto al que habló último. Lector.suggest genera una pregunta para la oración siguiente y Lector.anchored exige que sus palabras de contenido estén en el texto o en la conversación; ask() usa la misma regla.

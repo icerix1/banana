@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.74: probados tres métodos de la literatura. Estudiar antes de responder y la memoria de vecinos no cambiaron ninguna respuesta en 40 preguntas difíciles; quedaron como comando a pedido y como memoria de calificaciones. El narrador escribe cuentos simples con texto de entrenamiento generado por otra IA. Lo que sigue sin hacerse es lo de siempre: GPU y probar en un dispositivo real.
+
 Estado tras0.71.3: la app usa las calificaciones del usuario para ajustar su umbral, estudiar y aprender formas de hablar. Todo depende ahora de datos de uso real, que no existen: ninguna versión corrió en un dispositivo.
 
 Estado tras0.71.2: hechos seguimiento de la conversación, respuesta corta, pregunta ante dos respuestas, charla por selección (cobertura baja ante formas nuevas), examen con preguntas del usuario, búsqueda de ejemplos, motivos del compilador y autoprueba previa a instalar. La búsqueda por significado barata no ayudó. Pendiente: GPU, y sobre todo probar en el dispositivo.

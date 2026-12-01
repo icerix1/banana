@@ -1,3 +1,25 @@
+BANANA0.74 — TRES MÉTODOS EXPERIMENTALES: CUENTOS PROPIOS, «PENSALO MEJOR» Y MEMORIA DE TUS CALIFICACIONES
+
+Los tres salen de artículos científicos públicos. Se midieron antes de incluirlos y acá va lo que dio, también lo que no funcionó.
+
+1. ESCRIBE CUENTOS (Narrador 1)
+Decile «contame un cuento», «contame un cuento sobre un gato y una pelota», «inventá una historia de un dragón». Un modelo nuevo y chico (2,3 millones de parámetros, entrenado desde cero) escribe un cuento corto palabra por palabra, distinto cada vez. Toma hasta tres palabras de tu pedido como tema.
+Qué esperar: frases simples y bastante fluidas, del estilo «Érase una vez un gato peludo llamado Tom. A Tom le encantaba jugar…». También disparates: personajes que cambian, cosas sin sentido, temas que ignora si la palabra es rara. Es un cuento inventado, nunca un dato; la respuesta lo aclara siempre.
+Importante: los pesos son propios, pero el texto con que aprendió NO es propio ni escrito por personas: son cuentos infantiles generados por otra IA (GPT-3.5/GPT-4) y traducidos al español por otro modelo (colección TinyStories). Es la primera vez que un modelo de Banana aprende de texto producido por otra IA. Detalle en INDEPENDENCIA.txt.
+
+2. «PENSALO MEJOR» (estudiar justo antes de responder)
+Después de una pregunta sobre tus lecturas, si la respuesta no te convence o no encontró nada, decí «pensalo mejor» (o «estudiá y respondé de nuevo»). Hace una copia temporal de su lector, la entrena unos segundos con las oraciones guardadas más cercanas a tu pregunta, responde con esa copia y la descarta. Te muestra la oración de antes y la de ahora con su seguridad. El lector publicado no cambia.
+Resultado medido, sin adornos: en 40 preguntas difíciles NO cambió ninguna respuesta (30 aciertos con y sin el método). Sólo sube unos puntos la seguridad en la oración correcta, así que puede servir cuando la respuesta quedó apenas por debajo del nivel exigido. Tarda: en la PC de pruebas, entre 8 y 15 segundos por pregunta; en un teléfono será bastante más. Por eso no es automático: se usa sólo cuando lo pedís.
+
+3. MEMORIA DE TUS CALIFICACIONES (recordar en vez de reentrenar)
+Cuando decís «esa respuesta estuvo mal», la app guarda cómo «vio» el lector esa pregunta con esa oración. Desde la pregunta siguiente, si vuelve a estar ante una decisión casi idéntica, lo recordado pesa en contra: deja de dar esa oración con seguridad. Con «estuvo bien» pesa a favor. Vale al instante, sin entrenar nada, y no toca otras preguntas (probado: marcar mal una respuesta no movió la de otra pregunta sobre el mismo texto). Recuerda las últimas 60 respuestas calificadas.
+La versión ambiciosa de esta idea —llenar la memoria con todo lo que estudia para que acierte más— se midió y no ayudó (mismos 30 de 40), así que no se incluyó. Se dejó sólo el uso que sí hace algo comprobable: tus calificaciones.
+
+LO QUE NO CAMBIA
+El lector, la charla y el resto son los de0.73. Nada de esto se ejecutó en un emulador ni en un dispositivo. Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.73 — MISMA APP QUE0.71.3, CON NÚMERO DE VERSIÓN MAYOR
 
 No hay funciones nuevas respecto de0.71.3. Sólo cambia el número de versión (0.73, código 730000) para que Android la acepte como actualización en un dispositivo que tenga instalada una0.72.
