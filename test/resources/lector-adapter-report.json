@@ -1,0 +1,34 @@
+{
+ "note": "Ganancia: baja de la pérdida en otras formulaciones de las mismas oraciones (más es mejor). Deriva: suba de la pérdida en preguntas de control fijas (menos es mejor).",
+ "adaptador-0.2": {
+  "meanControlDrift": -2.780115917941123E-5,
+  "rate": 0.2,
+  "meanGainOnOtherWordings": 0.06932025679382099,
+  "secondsPerBlockHostJvm": 5.1818106094,
+  "acceptedByGate": 10
+ },
+ "adaptador-0.05": {
+  "meanControlDrift": -3.60311967547228E-5,
+  "rate": 0.05,
+  "meanGainOnOtherWordings": 0.03449480489720722,
+  "secondsPerBlockHostJvm": 5.1505373134,
+  "acceptedByGate": 10
+ },
+ "adapterNumbers": 24576,
+ "completo": {
+  "meanControlDrift": -2.2575100919530055E-4,
+  "rate": 0.02,
+  "meanGainOnOtherWordings": 0.05571718599058596,
+  "secondsPerBlockHostJvm": 5.2780480845,
+  "acceptedByGate": 10
+ },
+ "rank": 4,
+ "adaptador-0.8": {
+  "meanControlDrift": 3.6278007853761943E-4,
+  "rate": 0.8,
+  "meanGainOnOtherWordings": 0.07838099118058842,
+  "secondsPerBlockHostJvm": 5.1077178905,
+  "acceptedByGate": 10
+ },
+ "articles": 10
+}

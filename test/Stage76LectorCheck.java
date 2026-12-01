@@ -4,8 +4,8 @@ public final class Stage76LectorCheck{
  static void check(boolean b,String s){if(!b)throw new AssertionError(s);}
  static BananaTransformer open(Path file)throws Exception{try(InputStream in=Files.newInputStream(file)){return BananaTransformer.container(in);}}
  static float[] logits(BananaTransformer m,int[] prompt){BananaTransformer.Session s=m.session();float[] out=null;for(int t:prompt)out=s.step(t);return out;}
- public static void main(String[] args)throws Exception{Path root=Paths.get(args[0]),asset=root.resolve("assets/lector3/lector32.bin");BananaTransformer m=open(asset);
-  check(m.layers==6&&m.d==192&&m.vocabSize==4096&&m.context==512&&m.bytePairs.words&&m.parameters()==4344832L&&Lector.SELECTOR&&ModelDepot.READER.equals("lector3/lector32.bin"),"reader architecture and parameter count: "+m.parameters());
+ public static void main(String[] args)throws Exception{Path root=Paths.get(args[0]),asset=root.resolve("assets/lector3/lector4.bin");BananaTransformer m=open(asset);
+  check(m.layers==6&&m.d==192&&m.vocabSize==4096&&m.context==512&&m.bytePairs.words&&m.parameters()==4344832L&&Lector.SELECTOR&&ModelDepot.READER.equals("lector3/lector4.bin"),"reader architecture and parameter count: "+m.parameters());
   // Python reference: same tokens and same output distribution
   JSONObject fixture=new JSONObject(new String(Files.readAllBytes(root.resolve("test/resources/lector3-parity.json")),"UTF-8"));JSONArray cases=fixture.getJSONArray("tokenizer");
   for(int i=0;i<cases.length();i++){JSONObject row=cases.getJSONObject(i);List<Integer> ids=m.encode(row.getString("text"),100000);JSONArray expected=row.getJSONArray("ids");check(ids.size()==expected.length(),"token count "+i+": "+ids.size()+" vs "+expected.length());for(int k=0;k<ids.size();k++)check(ids.get(k)==expected.getInt(k),"token "+i+"/"+k);}

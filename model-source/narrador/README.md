@@ -16,3 +16,15 @@ venv/bin/python export_fixture.py salida/ narrador1-parity.json tokenizer.json
 Corrida incluida: 160 minutos en 3 hilos de CPU, 13 521 pasos, 115 millones de tokens (unas dos pasadas y media por el archivo). Pérdida en 300 cuentos apartados: 1,923 a los 15 minutos, 1,402 a los 90, 1,291 al final.
 
 Límites observados en las muestras: sigue el tema cuando la palabra es frecuente en los cuentos (gato, pelota, perro, parque) y lo ignora cuando no (con «dragón» y «luna» escribió sobre otra cosa); confunde personajes, repite y a veces escribe frases sin sentido o fuera de tono para un cuento infantil. No se filtró el contenido.
+
+## Narrador 2: charla simple (0.75)
+
+`train_charla.py` continúa Narrador 1. Saca pares frase → respuesta de dos citas seguidas de un cuento cuando la narración entre ambas anuncia que otro contesta, descarta las respuestas que nombran a un personaje, y sigue entrenando cuentos para no perderlos. Ejemplo: `[2,3] "charla : por que estas triste" [4] mi ala está herida y no puedo volar [5]`.
+
+```sh
+venv/bin/python train_charla.py train-00000-of-00008.parquet validation.parquet tokenizer.json salida/ 160 narrador1-state.pt 1
+venv/bin/python ../lector/quantize.py salida/state.pt tokenizer.json narrador2.bin salida-q/state.pt narrador
+venv/bin/python export_fixture.py salida-q/ narrador2-parity.json tokenizer.json
+```
+
+`narrador2-training-log.txt` y `narrador2-model-card.json` son los de la corrida incluida. `training-log.txt` y `model-card.json` siguen siendo los de Narrador 1.

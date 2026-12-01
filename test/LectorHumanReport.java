@@ -1,0 +1,20 @@
+package com.bananalab.lite;
+import org.json.*;import java.io.*;import java.nio.file.*;import java.util.*;
+/** Host report with questions written by people (SQAC, held out): which sentence the app's own code picks, and the exact datum it copies.
+ *  Usage: LectorHumanReport modelo.bin ejemplos.json salida.json cantidad [hilos] */
+public final class LectorHumanReport{
+ static List<String> words(String s){List<String> out=new ArrayList<>();for(String w:Lector.plainQuestion(s).replaceAll("[^a-z0-9ñ ]"," ").trim().split("\\s+"))if(!w.isEmpty())out.add(w);return out;}
+ static double f1(String a,String b){List<String> x=words(a),y=new ArrayList<>(words(b));int common=0;for(String w:x)if(y.remove(w))common++;return common==0?0:2.0*common/(x.size()+words(b).size());}
+ static final double[] LEVELS={.3,.5,.7,.9};
+ public static void main(String[] a)throws Exception{BananaTransformer m;try(InputStream in=Files.newInputStream(Paths.get(a[0]))){m=BananaTransformer.container(in);}JSONArray examples=new JSONObject(new String(Files.readAllBytes(Paths.get(a[1])),"UTF-8")).getJSONArray("examples");int limit=Integer.parseInt(a[3]),threads=a.length>4?Integer.parseInt(a[4]):Lector.THREADS;
+  int[] sureGiven=new int[LEVELS.length],sureExact=new int[LEVELS.length];double[] sureF1=new double[LEVELS.length];int n=0,top10=0,topAll=0,confident=0,confidentRight=0,datum=0,datumExact=0,brief=0,briefExact=0;double datumF1=0,briefF1=0;long t10=0,tAll=0,tDatum=0;
+  for(int e=0;e<examples.length()&&n<limit;e++){JSONObject x=examples.getJSONObject(e);List<String> sentences=new ArrayList<>();JSONArray c=x.getJSONArray("sentences");for(int k=0;k<c.length();k++)sentences.add(c.getString(k));String title=x.isNull("title")?null:x.getString("title"),q=x.getString("question"),answer=x.getString("answer");int goal=x.getInt("target");n++;
+   long t=System.nanoTime();Lector.Pick pick=Lector.select(m,title,sentences,q,Lector.MAX_CANDIDATES,threads);t10+=System.nanoTime()-t;if(pick!=null&&pick.index==goal)top10++;if(pick!=null&&pick.confidence>=Lector.SELECT_CONFIDENCE){confident++;if(pick.index==goal)confidentRight++;}
+   t=System.nanoTime();Lector.Pick all=Lector.select(m,title,sentences,q,1000,threads);tAll+=System.nanoTime()-t;if(all!=null&&all.index==goal)topAll++;
+   t=System.nanoTime();Lector.Datum dd=Lector.copy(m,sentences.get(goal),q);String d=dd==null?null:dd.text;tDatum+=System.nanoTime()-t;if(d!=null){datum++;boolean exact=words(d).equals(words(answer));if(exact)datumExact++;datumF1+=f1(d,answer);for(int k=0;k<LEVELS.length;k++)if(dd.confidence>=LEVELS[k]){sureGiven[k]++;if(exact)sureExact[k]++;sureF1[k]+=f1(d,answer);}}
+   String b=Lector.brief(q,sentences.get(goal));if(b!=null){brief++;if(words(b).equals(words(answer)))briefExact++;briefF1+=f1(b,answer);}
+   if(n%25==0)System.out.println("n "+n+" top10 "+top10+" all "+topAll+" datum "+datum+"/"+datumExact+" brief "+brief+"/"+briefExact);}
+  JSONArray levels=new JSONArray();for(int k=0;k<LEVELS.length;k++)levels.put(new JSONObject().put("atLeast",LEVELS[k]).put("given",sureGiven[k]).put("exact",sureExact[k]).put("f1",sureGiven[k]==0?0:sureF1[k]/sureGiven[k]));JSONObject out=new JSONObject().put("questions",n).put("threads",threads).put("rightWithTenCandidates",top10).put("rightJudgingEverySentence",topAll).put("answeredAtFactoryConfidence",confident).put("rightAmongAnswered",confidentRight).put("secondsPerQuestionTenCandidates",t10/1e9/n).put("secondsPerQuestionEverySentence",tAll/1e9/n)
+   .put("datumGiven",datum).put("datumExact",datumExact).put("datumF1WhenGiven",datum==0?0:datumF1/datum).put("secondsPerDatum",tDatum/1e9/n).put("ruleBriefGiven",brief).put("ruleBriefExact",briefExact).put("ruleBriefF1WhenGiven",brief==0?0:briefF1/brief)
+   .put("datumByConfidence",levels).put("note","Preguntas humanas apartadas de SQAC (las de prueba, nunca vistas ni usadas para decidir nada); entre 6 y 9 oraciones por pregunta, todas del mismo párrafo. El dato se pide sobre la oración correcta. Tiempos en JVM de PC.");Files.write(Paths.get(a[2]),out.toString(1).getBytes("UTF-8"));System.out.println(out.toString(1));}
+}

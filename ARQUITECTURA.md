@@ -1,3 +1,19 @@
+# Banana0.75: Lector 4, dato copiado, juicio en paralelo, pesos compactos, borradores, charla libre y adaptadores
+
+Lector 4 (assets/lector3/lector4.bin; ModelDepot.READER cambia, así que retire() descarta checkpoints del dispositivo): mismos 4.344.832 parámetros que Lector 3.2, continuados con SQAC y SQuAD-es mezclados con los ejemplos anteriores (model-source/lector/train_lector4.py, lector_human.py). Tarea nueva: `[2,3] "oracion : S" [3] pregunta [3] "dato" [4] respuesta [5]`. Lector.copy() decodifica restringido: mantiene vivos los tramos de la oración (codificados desde cada palabra) que empiezan con lo copiado y sólo deja elegir la pieza siguiente de alguno o terminar en límite de palabra; devuelve Datum(texto literal, mínima probabilidad de los pasos). reply() lo usa si confianza ≥ DATUM_CONFIDENCE(0,5); si no, brief().
+
+Lector.select arma primero todos los prompts (hasta 3 por oración) y Lector.judge los evalúa en un pool fijo de THREADS = min(4, núcleos−1) hilos demonio; los hilos no tokenizan (BytePairs no es seguro entre hilos) y respetan el plazo de 90 s y la interrupción del hilo que pregunta.
+
+Contenedor BRQ1 (0x42525131): pesos con un int8 por número y una escala float por fila; vectores en float; la capa de salida no se guarda y se reconstruye como la transpuesta de la tabla de palabras. BananaTransformer.expand() lo convierte al formato BTF1 antes del constructor de siempre; container() sigue guardando float (los checkpoints del dispositivo no cambian). model-source/lector/quantize.py deja en el modelo de PyTorch los mismos valores reconstruidos, y de ahí salen los fixtures de paridad.
+
+Narrador 2 (assets/narrador2/narrador2.bin): Narrador 1 continuado con pares frase→respuesta sacados de citas consecutivas de los mismos cuentos (train_charla.py). Narrador.draft() devuelve texto, piezas y log-probabilidad media. write() genera DRAFTS(4) y elige por taleScore = 2·cobertura del tema − 3·repetición de trigramas + fin + largo. chat() genera 4 respuestas a "charla : mensaje" (mensaje sin acentos ni signos, voseo pasado a tuteo) y elige por log-prob − 0,6·log-prob de la misma respuesta tras un mensaje cualquiera (penaliza respuestas genéricas) + cobertura − repetición. BananaEngine lo llama después de ChatBank y antes del generador Chat 3.4, salvo Narrador.factual().
+
+LectorAdapter: por cada tabla qkv, o, f1 y f2 de las últimas TRAIN_LAYERS capas guarda la original y dos matrices A (entrada×4, inicio gaussiano 0,1) y B (4×salida, inicio cero); step() usa la misma cinta que stepTop, toma el gradiente G de cada tabla, actualiza A −= η·G·Bᵀ y B −= η·Aᵀ·G (norma recortada a 1) y reescribe tabla = original + A·B. LectorTraining.fit lo usa con ADAPTER_RATE 0,2; sesgos, normas y salida quedan fijos. El checkpoint publicado sigue siendo el modelo completo.
+
+Informes: test/LectorHumanReport.java → test/resources/lector4-human-report.json; test/LectorAdapterReport.java → lector-adapter-report.json.
+
+--- Arquitectura previa ---
+
 # Banana0.74: narrador, estudio previo a responder y memoria de veredictos
 
 Narrador (assets/narrador1/narrador1.bin, contenedor BRD1, d128 · 4 cabezas · 6 capas · contexto 256 · vocabulario 4096 del lector): request() reconoce pedidos de cuento y extrae hasta 3 palabras de tema; write() arma `[2,3] "cuento : tema" [4]`, muestrea entre las 20 palabras más probables a temperatura 0,8 hasta el fin (5) o 230 palabras, y polish()/names() ponen mayúsculas y cortan en el último punto. BananaEngine lo consulta antes que ChatBank (modo «cuento»). No pasa por ModelDepot: no se entrena en el dispositivo.

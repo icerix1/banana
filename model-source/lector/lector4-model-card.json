@@ -1,0 +1,27 @@
+{
+ "name": "Banana Lector 4 (selector con preguntas humanas y dato)",
+ "external_weights": false,
+ "continues_from": "Lector 3.2",
+ "parameters": 4344832,
+ "layers": 6,
+ "width": 192,
+ "heads": 6,
+ "context_tokens": 512,
+ "vocab_size": 4096,
+ "tasks": "si/no: ¿esta oración responde la pregunta?; copiar el dato que responde; escribir una pregunta; elegir respuesta de charla",
+ "training_text": "Wikipedia en español (plantillas, CC BY-SA 4.0); SQAC (preguntas humanas nativas, CC BY-SA 4.0); SQuAD-es v1.1 (preguntas humanas traducidas automáticamente del inglés, CC BY 4.0)",
+ "native_questions": 14809,
+ "translated_questions": 85294,
+ "steps": 15850,
+ "training_tokens": 58457703,
+ "template_top1": 0.965,
+ "template_refuse_absent": 0.913,
+ "human_dev": {
+  "questions": 292,
+  "sentence_top1": 0.5616,
+  "span_exact": 0.1463,
+  "span_f1": 0.3317,
+  "span_literal": 0.7352,
+  "sentences_per_question": 8.0
+ }
+}

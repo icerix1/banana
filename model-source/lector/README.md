@@ -54,3 +54,19 @@ venv/bin/python train_select.py rows.pkl tokenizer.json etapa2/ 120 etapa1/state
 ## Lector 3.2: respuestas de conversación (0.71.2)
 
 `chat_intents.py` tiene 30 respuestas redactadas con ocho formas de pedir cada una (las dos últimas apartadas). `lector_select.chat_item` agrega a la mezcla «respuesta : R» [user] mensaje → si/no, con negativos de otra respuesta, de preguntas de lectura y de saludos ante oraciones leídas. `train_select.py rows.pkl tokenizer.json salida/ 75 lector31-final.pt 6 3`. `lector32/` guarda registro y ficha. El modelo solo elige bien 18 de 60 formas apartadas; la app sólo responde cuando coincide con el parecido de palabras (11 de 12).
+
+## Lector 4: preguntas humanas y dato (0.75)
+
+- `lector_human.py`: lee SQAC (formato SQuAD) y el parquet de SQuAD-es, ubica la oración que contiene la respuesta y arma ejemplos de selección y de copia del dato.
+- `train_lector4.py`: continúa Lector 3.2 mezclando esos ejemplos con los de `lector_select.py`.
+- `eval_human.py`: oración elegida y dato copiado (con la misma copia restringida que `Lector.copy` en la app) sobre preguntas apartadas.
+- `quantize.py`: escribe el contenedor compacto BRQ1 y deja en el estado de PyTorch los valores que la app reconstruye.
+- `lector4-training-log.txt`, `lector4-model-card.json`: los de la corrida incluida.
+
+```sh
+venv/bin/python train_lector4.py rows.pkl tokenizer.json salida/ 170 lector32-state.pt sqac/train.json sqac/dev.json squad_es/train.parquet 3
+venv/bin/python quantize.py salida/state.pt tokenizer.json lector4.bin salida-q/state.pt
+venv/bin/python eval_human.py sqac/test.json tokenizer.json salida-q/state.pt 300
+```
+
+Datos: `PlanTL-GOB-ES/SQAC` (CC BY-SA 4.0) y `ccasimiro/squad_es` v1.1.0 (CC BY 4.0, traducción automática de SQuAD).

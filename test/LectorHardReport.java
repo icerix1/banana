@@ -3,7 +3,7 @@ import org.json.*;import java.io.*;import java.nio.file.*;import java.util.*;
 /** Host report: with about 22 candidate sentences of one article, how often the right one is among those the reader gets to judge,
  *  and how often it is finally chosen. Usage: LectorHardReport raiz ejemplos.json salida.json [peso ...] */
 public final class LectorHardReport{
- public static void main(String[] a)throws Exception{BananaTransformer m;try(InputStream in=Files.newInputStream(Paths.get(a[0],"assets/lector3/lector32.bin"))){m=BananaTransformer.container(in);}JSONArray examples=new JSONArray(new String(Files.readAllBytes(Paths.get(a[1])),"UTF-8"));JSONObject out=new JSONObject();
+ public static void main(String[] a)throws Exception{BananaTransformer m;try(InputStream in=Files.newInputStream(Paths.get(a[0],"assets/lector3/lector4.bin"))){m=BananaTransformer.container(in);}JSONArray examples=new JSONArray(new String(Files.readAllBytes(Paths.get(a[1])),"UTF-8"));JSONObject out=new JSONObject();
   double[] weights=a.length>3?new double[a.length-3]:new double[]{Lector.MEANING_WEIGHT};for(int i=3;i<a.length;i++)weights[i-3]=Double.parseDouble(a[i]);
   for(double w:weights){Lector.MEANING_WEIGHT=w;int n=0,within=0,right=0,shown=0,shownRight=0;for(int e=0;e<examples.length();e++){JSONArray row=examples.getJSONArray(e);List<String> sentences=new ArrayList<>();JSONArray c=row.getJSONArray(1);for(int k=0;k<c.length();k++)sentences.add(c.getString(k));String q=row.getString(2);int goal=sentences.indexOf(row.getString(3));if(goal<0)continue;n++;
     int[] shared=new int[sentences.size()];List<Integer> order=Lector.order(m,sentences,q,shared);if(order.subList(0,Math.min(Lector.MAX_CANDIDATES,order.size())).contains(goal))within++;

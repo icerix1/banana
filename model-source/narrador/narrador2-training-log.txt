@@ -1,0 +1,32 @@
+START cuentos 1.291 charla 4.931
+step 200 min 6.7 loss 1.648 lr 0.00066 tokens 1380363 tok/s 3449
+step 400 min 13.0 loss 1.526 lr 0.00098 tokens 2737909 tok/s 3512
+EVAL min 15.0 cuentos 1.382 charla 1.973 | hola → ¿cómo se ve tan bonita? / como estas → no, no es nada malo / quieres jugar conmigo → ¡seres una niña grande! / estoy triste → ¿por qué estás triste? / gracias → vamos a hacer un paseo a casa.
+step 600 min 19.4 loss 1.638 lr 0.00097 tokens 4084873 tok/s 3516
+step 800 min 25.7 loss 1.635 lr 0.00094 tokens 5436337 tok/s 3528
+step 1000 min 31.9 loss 1.598 lr 0.00091 tokens 6799801 tok/s 3558
+step 1200 min 38.0 loss 1.952 lr 0.00087 tokens 8161221 tok/s 3577
+step 1400 min 44.3 loss 1.816 lr 0.00083 tokens 9526306 tok/s 3582
+EVAL min 45.0 cuentos 1.374 charla 1.884 | hola → sí, es mi trabajo. / como estas → estoy buscando por allá. ¿te diverti mucho? / quieres jugar conmigo → ¡sí, sí, sí! / estoy triste → ¿por qué estás triste? / gracias → me alegro de haber podido ayudarte.
+step 1600 min 50.7 loss 1.543 lr 0.00078 tokens 10908222 tok/s 3589
+step 1800 min 56.9 loss 1.825 lr 0.00073 tokens 12283861 tok/s 3599
+step 2000 min 63.0 loss 1.722 lr 0.00068 tokens 13641484 tok/s 3609
+step 2200 min 69.1 loss 1.520 lr 0.00063 tokens 14994371 tok/s 3614
+EVAL min 75.0 cuentos 1.355 charla 1.818 | hola → ¿hasis nada? / como estas → estoy demasiado ocupada y no puedo jugar. / quieres jugar conmigo → ¡sí, por favor! / estoy triste → lo siento, cariño. no quería lastimarte. / gracias → de nada.
+step 2400 min 75.7 loss 1.702 lr 0.00056 tokens 16373584 tok/s 3604
+step 2600 min 82.1 loss 1.750 lr 0.00051 tokens 17738919 tok/s 3599
+step 2800 min 88.5 loss 1.593 lr 0.00045 tokens 19087644 tok/s 3596
+step 3000 min 95.0 loss 1.531 lr 0.00039 tokens 20455174 tok/s 3590
+step 3200 min 101.4 loss 1.430 lr 0.00033 tokens 21810125 tok/s 3583
+EVAL min 105.0 cuentos 1.328 charla 1.787 | hola → ¡estoy tan emocionado! / como estas → soy un león. puedo hacer una carrera con nuestros animales. / quieres jugar conmigo → ¡sí, por favor! / estoy triste → no te preocupes, tengo un trabajo muy importante. / gracias → de nada, niños
+step 3400 min 107.9 loss 1.368 lr 0.00028 tokens 23189947 tok/s 3582
+step 3600 min 114.3 loss 1.631 lr 0.00023 tokens 24556963 tok/s 3580
+step 3800 min 120.7 loss 1.381 lr 0.00018 tokens 25934759 tok/s 3582
+step 4000 min 126.9 loss 1.803 lr 0.00015 tokens 27285690 tok/s 3584
+step 4200 min 133.2 loss 1.564 lr 0.00011 tokens 28667598 tok/s 3586
+EVAL min 135.0 cuentos 1.305 charla 1.759 | hola → sí, estoy aquí. ¡te gustaría ayudarte con nuestros juguetes! / como estas → ¡lo logré! / quieres jugar conmigo → estoy aquí para ayudarte a encontrar a tu amigo / estoy triste → ¿por qué estás triste? / gracias → de nada, mi pequeño ratón.
+step 4400 min 139.6 loss 1.654 lr 0.00009 tokens 30044969 tok/s 3587
+step 4600 min 145.6 loss 1.537 lr 0.00007 tokens 31402070 tok/s 3594
+step 4800 min 151.7 loss 1.793 lr 0.00006 tokens 32747884 tok/s 3597
+step 5000 min 158.0 loss 1.655 lr 0.00005 tokens 34101707 tok/s 3597
+FINAL steps 5065 tokens 34543144 cuentos 1.301 charla 1.753

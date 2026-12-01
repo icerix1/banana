@@ -1,0 +1,63 @@
+{
+ "name": "Banana Narrador 2 (cuentos y charla simple)",
+ "external_weights": false,
+ "continues_from": "Narrador 1",
+ "parameters": 2275328,
+ "layers": 6,
+ "width": 128,
+ "heads": 4,
+ "context_tokens": 256,
+ "vocab_size": 4096,
+ "training_text": "TinyStories en español (igorshilov/tinystories_spanish, CDLA-Sharing-1.0): cuentos generados por GPT-3.5/GPT-4 y traducidos automáticamente; la charla son pares de citas seguidas de esos mismos cuentos, sin las respuestas que nombran a un personaje",
+ "steps": 5065,
+ "training_tokens": 34543144,
+ "heldout_story_loss": 1.3007477801886427,
+ "heldout_chat_loss": 1.7526378518846237,
+ "chat_samples": {
+  "hola": [
+   "¡oh, qué estás haciendo aquí!",
+   "¿qué estás haciendo?"
+  ],
+  "como estas": [
+   "estoy seguro de que te apresura.",
+   "sí, te encontré en la caja."
+  ],
+  "quieres jugar conmigo": [
+   "¡sí, por favor!",
+   "¡sí, por favor!"
+  ],
+  "estoy triste": [
+   "mmm, este es mi juguete favorito.",
+   "estoy triste porque me gusta ayudar a los demás."
+  ],
+  "gracias": [
+   "me alegro de que te encuentres y me hayas divertido.",
+   "¡de nada!"
+  ],
+  "que te gusta hacer": [
+   "es un pájaro. ¿quieres ser mi amigo?",
+   "sólo estoy jugando con mis juguetes"
+  ],
+  "tengo un perro": [
+   "¡está bien!",
+   "sí, es un perro grande. ¿quieres jugar conmigo?"
+  ],
+  "hace frio hoy": [
+   "¡vamos a hacerlo!",
+   "¿a dónde lo encontraste?"
+  ],
+  "como te llamas": [
+   "¡vamos a la tienda!",
+   "¡vamos a buscar algo de comida!"
+  ],
+  "me ayudas": [
+   "ahora necesito ir al parque contigo.",
+   "te ayudaré a hacer galletas."
+  ]
+ },
+ "story_samples": {
+  "gato pelota": "lily estaba jugando con su pelota en el patio. la atrapó y se la llevó a su amigo, max. max tenía un gato peludo llamado max, que le gustaba jugar con max. max y max se divirtieron mucho juntos. pero entonces, max vio una pelota grande en el patio de max. era un gato tonto, que estaba sentado en una caja de juguete. lily y max querían ser amigos y jugar con él. max pensó que era tonto y dijo: \"no, max. esta es mi pelota. es mía\". lily se enojó y agarró la pelota. max vio los juguetes y corrió hacia ella. gritó: \"¡tom, lily, es",
+  "perro parque": "érase una vez, había un perro grande y alerta. a menudo llevaba un vestido bonito y una boca. un día, el perro vino a jugar con él. agarró el vestido y agarró su boca. de repente, escuchó un ruido fuerte. era un perro grande y aterrador. el perro ladró a su amiga, la dueña del perro. el perro solo tenía miedo, pero el perro se negó. el perro le los miró al perro y dijo: \"me gusta jugar con tu boca. me encanta jugar con tu boca\". el perro se sintió feliz y se fue corriendo a jugar con el perro. el perro tuvo más viento que el perro. el perro estaba feliz de"
+ },
+ "limitations": "Responde como un personaje de cuento infantil: frases cortas y simples. No sabe datos, no recuerda la conversación y puede contestar algo que no viene al caso."
+}

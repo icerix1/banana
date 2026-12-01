@@ -1,0 +1,49 @@
+{
+ "answeredAtFactoryConfidence": 192,
+ "note": "Preguntas humanas apartadas de SQAC (las de prueba, nunca vistas ni usadas para decidir nada); entre 6 y 9 oraciones por pregunta, todas del mismo párrafo. El dato se pide sobre la oración correcta. Tiempos en JVM de PC.",
+ "ruleBriefF1WhenGiven": 0.5102285059769924,
+ "datumByConfidence": [
+  {
+   "given": 61,
+   "exact": 25,
+   "atLeast": 0.3,
+   "f1": 0.6686949742639232
+  },
+  {
+   "given": 27,
+   "exact": 15,
+   "atLeast": 0.5,
+   "f1": 0.7882555715889049
+  },
+  {
+   "given": 14,
+   "exact": 7,
+   "atLeast": 0.7,
+   "f1": 0.7571428571428572
+  },
+  {
+   "given": 0,
+   "exact": 0,
+   "atLeast": 0.9,
+   "f1": 0
+  }
+ ],
+ "questions": 289,
+ "threads": 3,
+ "secondsPerQuestionEverySentence": 1.507297258301038,
+ "ruleBriefGiven": 79,
+ "rightJudgingEverySentence": 165,
+ "rightAmongAnswered": 118,
+ "secondsPerQuestionTenCandidates": 1.4212990421695502,
+ "secondsPerDatum": 0.24227034638062284,
+ "rightWithTenCandidates": 164,
+ "datumF1WhenGiven": 0.36501211281204293,
+ "datumExact": 53,
+ "datumGiven": 286,
+ "ruleBriefExact": 19,
+ "previousReaderSamePythonMeasure": {
+  "lector32_sentence_top1": 0.3875,
+  "lector4_sentence_top1": 0.5571,
+  "questions": 289
+ }
+}

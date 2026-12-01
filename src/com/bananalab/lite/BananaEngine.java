@@ -35,6 +35,8 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
       reply=new BananaChat.Reply(chosen,topic);mode="cuento";
      }else if(useTransformer&&(chosen=ChatBank.reply(c,message))!=null){
       reply=new BananaChat.Reply(chosen,topic);mode="conversacion";
+     }else if(useTransformer&&!Narrador.factual(message)&&(chosen=Narrador.talk(c,message))!=null){
+      reply=new BananaChat.Reply("[Charla libre experimental · invento la respuesta, no es un dato]\n"+chosen,topic);mode="charla_libre";
      }else if(useTransformer){
       String notes=ProjectMemory.related(c,message);
       java.util.List<String[]> turns=new java.util.ArrayList<>(history);

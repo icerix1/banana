@@ -1,3 +1,46 @@
+BANANA0.75 — ENTIENDE MEJOR LAS PREGUNTAS DE VERDAD, RESPONDE MÁS RÁPIDO Y CHARLA LIBRE
+
+Seis cambios. Cada uno se midió; acá va lo que dio, incluido lo que salió flojo.
+
+1. LECTOR 4: APRENDIÓ CON PREGUNTAS ESCRITAS POR PERSONAS
+Hasta ahora el lector había aprendido sólo con preguntas armadas por plantilla («qué es X», «cuándo nació X»). Ahora siguió entrenando con unas 100.000 preguntas hechas por gente sobre textos de Wikipedia y noticias (15.000 escritas en español; el resto, escritas en inglés y traducidas por un traductor automático).
+Resultado, con 289 preguntas humanas que nunca vio (elegir la oración correcta entre 6 a 9 del mismo párrafo):
+• Lector anterior: 39 de cada 100.
+• Lector 4: 56 de cada 100.
+Con las preguntas de plantilla quedó igual que antes (96%; en la prueba difícil 79%, antes 78%).
+Qué significa: entiende bastante mejor cuando preguntás con tus palabras, pero sigue equivocándose casi la mitad de las veces con preguntas libres. Cuando responde con la seguridad que exige la app, acertó 118 de 192 (61%). Seguí mirando la fuente que cita.
+Contra: elige un poco peor las respuestas fijas de charla (10 correctas de 13 mostradas; antes 11 de 12).
+Las lecturas que tu lector ya había estudiado en el dispositivo se descartan: el lector base cambió y se parte de él.
+
+2. EL DATO EXACTO
+Además de la oración, el lector puede señalar el dato puntual («el 3 de mayo de 1851», «en Tindal»). Sólo puede copiar un tramo literal de la oración, nunca inventar palabras.
+Resultado: flojo. Acierta el dato exacto en 18 de cada 100. Por eso la app lo muestra como «En corto: …» sólo cuando el modelo está seguro en cada paso, lo que pasa pocas veces (27 de 289); en esos casos fue exacto 15 veces y casi exacto en la mayoría del resto. Si no está seguro, usa las reglas de antes o no pone nada.
+
+3. RESPONDE MÁS RÁPIDO
+Ahora juzga varias oraciones a la vez usando los núcleos del procesador (deja uno libre). En la PC de pruebas: 1,5 segundos por pregunta en vez de 4,4, con las mismas respuestas. En el teléfono no se midió.
+Los modelos ocupan menos: el lector pasó de 17,5 MB a 3,8 MB y el narrador de 9,2 a 1,9 MB, guardando cada número en un byte. Medido: responde igual (56,5% contra 56,2%). La APK bajó de 67 a 46 MB. Esto achica la descarga; no acelera.
+
+4. CUENTOS: VARIOS BORRADORES
+El narrador escribe 4 cuentos y la app se queda con el que mejor usa las palabras que pediste y menos se repite. En 40 pedidos, el cuento usó todas las palabras del tema en 26 (con un solo borrador, 10). Tarda 4 veces más (1,5 s en PC).
+
+5. CHARLA LIBRE (experimental)
+Cuando ningún otro camino sabe qué contestar, el narrador ahora escribe una respuesta corta. Aprendió de los diálogos que aparecen dentro de los cuentos, así que habla como un personaje de cuento infantil:
+  «¿querés jugar conmigo?» → «Sí, quiero jugar contigo.»
+  «estoy triste» → «¿Por qué estás triste?»
+  «me gusta el fútbol» → «A mí también me gusta el balón. Es muy bonito.»
+  «¿cómo te llamás?» → «¡Ahora es hora de la cena!»   (no viene al caso)
+  «tengo un perro nuevo» → «¡No tengas miedo!»   (no viene al caso)
+Leídas a mano 24 respuestas, más o menos la mitad viene al caso y la otra mitad no. No sabe datos, no recuerda lo que dijiste antes y no sabe quién es. Por eso va siempre con el aviso «[Charla libre experimental · invento la respuesta, no es un dato]» y no se usa para preguntas sobre el mundo («¿cuál es la capital de…?»). Como el narrador, aprendió de texto generado por otra IA.
+
+6. ESTUDIO EN SEGUNDO PLANO CON ADAPTADORES
+Al estudiar tus lecturas ya no mueve todos los números de las últimas capas: aprende sólo unas piezas chicas agregadas (24.576 números). Medido en 10 artículos: aprende igual o un poco más que antes y no empeora las preguntas de control.
+Corrección a lo que te había anticipado: NO es más rápido ni gasta menos batería; tarda lo mismo (5,2 contra 5,3 segundos por bloque en PC). La ventaja es que lo aprendido no puede alejarse mucho del lector original.
+
+SIN CAMBIOS
+«Pensalo mejor», la memoria de calificaciones y el resto siguen como en0.74. Nada de esto se ejecutó en un emulador ni en un dispositivo. Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.74 — TRES MÉTODOS EXPERIMENTALES: CUENTOS PROPIOS, «PENSALO MEJOR» Y MEMORIA DE TUS CALIFICACIONES
 
 Los tres salen de artículos científicos públicos. Se midieron antes de incluirlos y acá va lo que dio, también lo que no funcionó.

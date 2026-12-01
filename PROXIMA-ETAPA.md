@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.75: el lector aprendió con preguntas humanas (39% → 56% en preguntas apartadas); el dato exacto quedó flojo (18%) y sólo se muestra cuando está seguro; juicio en paralelo, pesos compactos, borradores y adaptadores hechos; la charla libre funciona a medias. Lo que más falta: más preguntas humanas o un modelo más grande (pide GPU), y probar en un dispositivo real.
+
 Estado tras0.74: probados tres métodos de la literatura. Estudiar antes de responder y la memoria de vecinos no cambiaron ninguna respuesta en 40 preguntas difíciles; quedaron como comando a pedido y como memoria de calificaciones. El narrador escribe cuentos simples con texto de entrenamiento generado por otra IA. Lo que sigue sin hacerse es lo de siempre: GPU y probar en un dispositivo real.
 
 Estado tras0.71.3: la app usa las calificaciones del usuario para ajustar su umbral, estudiar y aprender formas de hablar. Todo depende ahora de datos de uso real, que no existen: ninguna versión corrió en un dispositivo.
