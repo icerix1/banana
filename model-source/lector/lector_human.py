@@ -26,23 +26,39 @@ def squad_json(path):
                 ans=qa['answers'][0];loc=locate(p['context'],ans['answer_start'],ans['text'])
                 if loc and len(loc[0])>=2:out.append((a['title'],loc[0],qa['question'],loc[1],ans['text'].strip()))
     return out
-def squad_parquet(path):
+def squad_parquet(path,unanswerable=None):
     import pyarrow.parquet as pq
     out=[]
     for r in pq.read_table(path).to_pylist():
         a=r['answers']
         if isinstance(a,str):import ast;a=ast.literal_eval(a)
-        if not a['text']:continue
-        loc=locate(r['context'],a['answer_start'][0],a['text'][0])
-        if loc and len(loc[0])>=2 and a['text'][0].strip():out.append((r['title'].replace(' _ ',' ').replace('_',' '),loc[0],r['question'],loc[1],a['text'][0].strip()))
+        title=(r.get('title') or '').replace(' _ ',' ').replace('_',' ') or None
+        if not len(a['text']):
+            # pregunta sin respuesta en el texto (SQuAD 2.0): ninguna oración responde
+            sents=D.sentences(r['context'])
+            if unanswerable is not None and len(sents)>=2:unanswerable.append((title,sents,r['question']))
+            continue
+        loc=locate(r['context'],int(a['answer_start'][0]),a['text'][0])
+        if loc and len(loc[0])>=2 and a['text'][0].strip():out.append((title,loc[0],r['question'],loc[1],a['text'][0].strip()))
     return out
 def encode_span(tok,sentence,question,answer,limits=(170,40,30)):
     c=tok.encode('oracion : '+sentence);q=tok.encode(question);g=tok.encode('dato');a=tok.encode(answer)
     if len(c)>limits[0] or len(q)>limits[1] or len(a)>limits[2] or not a:return None
     ids=[2,3]+c+[3]+q+[3]+g+[4]+a+[5];return ids,len(ids)-len(a)-1
-def item(rows,tok,rng,span_share=.25):
+NONE='ninguno'
+def absent_item(rows,tok,rng,span_share=.3):
+    """Pregunta que el texto no responde: ninguna oración vale y no hay dato que copiar."""
+    t,sents,question=rng.choice(rows);q=plain(question) if rng.random()<.85 else question;i=rng.randrange(len(sents))
+    if rng.random()<span_share:return encode_span(tok,sents[i],q,NONE)
+    return S.encode_pair(tok,t if rng.random()<.5 else None,sents[i-1] if i>0 and rng.random()<.6 else None,sents[i],q,False)
+def item(rows,tok,rng,span_share=.25,none_share=.2):
     t,sents,question,k,answer=rng.choice(rows);q=plain(question) if rng.random()<.85 else question;r=rng.random()
-    if r<span_share:return encode_span(tok,sents[k],q,answer)
+    if r<span_share:
+        if rng.random()<none_share:
+            # la oración vecina no trae el dato: debe decir «ninguno» en vez de copiar algo
+            wrong=[i for i in range(len(sents)) if i!=k and answer not in sents[i]]
+            if wrong:return encode_span(tok,sents[rng.choice(wrong)],q,NONE)
+        return encode_span(tok,sents[k],q,answer)
     title=t if rng.random()<.5 else None
     if r<.58:return S.encode_pair(tok,title,sents[k-1] if k>0 and rng.random()<.6 else None,sents[k],q,True)
     others=[i for i in range(len(sents)) if i!=k and answer not in sents[i]]

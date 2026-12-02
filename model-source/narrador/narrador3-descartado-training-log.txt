@@ -1,0 +1,54 @@
+START cuentos 1.282 charla-cuentos 1.935 charla-subtitulos 3.606 | mismas con anterior 3.672 sin anterior 3.640
+step 200 min 3.1 loss 2.398 lr 0.00067 tokens 1321346 tok/s 7110
+step 400 min 6.2 loss 1.752 lr 0.00100 tokens 2658850 tok/s 7177
+step 600 min 9.2 loss 1.760 lr 0.00099 tokens 3947733 tok/s 7175
+step 800 min 12.1 loss 2.161 lr 0.00099 tokens 5277650 tok/s 7263
+EVAL min 15.0 cuentos 1.444 charla-cuentos 2.269 charla-subtitulos 2.800 | mismas con anterior 2.811 sin anterior 2.809 | hola → ¿quién es usted? / como estas → no lo sé. / quieres jugar conmigo → ¡me alegro de que me hayan veneno aquí! / estoy triste → ¿qué pasa? / gracias → ¡de nada! / que te gusta hacer → me gusta.
+step 1000 min 15.2 loss 1.888 lr 0.00098 tokens 6612504 tok/s 7231
+step 1200 min 18.2 loss 2.363 lr 0.00097 tokens 7921111 tok/s 7263
+step 1400 min 21.1 loss 1.361 lr 0.00096 tokens 9243729 tok/s 7285
+step 1600 min 24.1 loss 2.131 lr 0.00095 tokens 10563480 tok/s 7299
+step 1800 min 27.0 loss 1.605 lr 0.00094 tokens 11874128 tok/s 7338
+step 2000 min 29.8 loss 2.149 lr 0.00093 tokens 13204848 tok/s 7388
+step 2200 min 32.7 loss 2.703 lr 0.00091 tokens 14557911 tok/s 7430
+step 2400 min 35.4 loss 2.610 lr 0.00090 tokens 15872426 tok/s 7472
+step 2600 min 38.2 loss 2.100 lr 0.00088 tokens 17192877 tok/s 7507
+START cuentos 1.444 charla-cuentos 2.269 charla-subtitulos 2.800 | mismas con anterior 2.811 sin anterior 2.809
+step 200 min 2.5 loss 2.142 lr 0.00067 tokens 1321346 tok/s 8835
+step 400 min 5.1 loss 1.744 lr 0.00100 tokens 2658850 tok/s 8734
+step 600 min 7.5 loss 1.648 lr 0.00099 tokens 3947733 tok/s 8786
+step 800 min 10.0 loss 2.092 lr 0.00099 tokens 5277650 tok/s 8807
+step 1000 min 12.5 loss 1.916 lr 0.00098 tokens 6612504 tok/s 8851
+step 1200 min 14.9 loss 2.323 lr 0.00098 tokens 7921111 tok/s 8855
+EVAL min 15.0 cuentos 1.443 charla-cuentos 2.238 charla-subtitulos 2.741 | mismas con anterior 2.757 sin anterior 2.757 | hola → ¿dónde están? / como estas → mi madre. / quieres jugar conmigo → ¿dónde ha estado? / estoy triste → sí. ¿no es una sorpresa? / gracias → ¿qué pasa? / que te gusta hacer → ¿cómo?
+step 1400 min 17.5 loss 1.374 lr 0.00097 tokens 9243729 tok/s 8821
+step 1600 min 19.9 loss 2.103 lr 0.00096 tokens 10563480 tok/s 8831
+step 1800 min 22.4 loss 1.624 lr 0.00095 tokens 11874128 tok/s 8840
+step 2000 min 24.9 loss 2.126 lr 0.00094 tokens 13204848 tok/s 8839
+step 2200 min 27.4 loss 2.684 lr 0.00092 tokens 14557911 tok/s 8850
+step 2400 min 29.9 loss 2.583 lr 0.00091 tokens 15872426 tok/s 8861
+step 2600 min 32.3 loss 2.078 lr 0.00090 tokens 17192877 tok/s 8865
+step 2800 min 34.9 loss 1.775 lr 0.00088 tokens 18543752 tok/s 8868
+step 3000 min 37.3 loss 1.655 lr 0.00086 tokens 19863147 tok/s 8868
+step 3200 min 39.9 loss 2.726 lr 0.00084 tokens 21189129 tok/s 8855
+step 3400 min 42.5 loss 2.912 lr 0.00082 tokens 22510771 tok/s 8837
+EVAL min 45.0 cuentos 1.434 charla-cuentos 2.097 charla-subtitulos 2.672 | mismas con anterior 2.683 sin anterior 2.686 | hola → ¿qué tal? / como estas → no, gracias. es una buena idea / quieres jugar conmigo → ¡sí, lo hiciste! / estoy triste → ¿qué huele mal? / gracias → ¿por qué no? / que te gusta hacer → ¿qué es lo que me gusta su trabajo?
+step 3600 min 45.2 loss 1.389 lr 0.00080 tokens 23842870 tok/s 8794
+step 3800 min 47.8 loss 2.674 lr 0.00078 tokens 25155372 tok/s 8773
+step 4000 min 50.3 loss 1.572 lr 0.00076 tokens 26478143 tok/s 8770
+step 4200 min 52.9 loss 1.400 lr 0.00074 tokens 27812442 tok/s 8760
+step 4400 min 55.5 loss 2.267 lr 0.00071 tokens 29141900 tok/s 8747
+step 4600 min 58.0 loss 1.752 lr 0.00069 tokens 30465993 tok/s 8758
+step 4800 min 60.5 loss 1.599 lr 0.00067 tokens 31806396 tok/s 8769
+step 5000 min 63.0 loss 2.004 lr 0.00064 tokens 33131565 tok/s 8769
+step 5200 min 65.5 loss 2.226 lr 0.00062 tokens 34451111 tok/s 8769
+step 5400 min 68.1 loss 1.711 lr 0.00059 tokens 35764528 tok/s 8758
+step 5600 min 70.6 loss 1.611 lr 0.00057 tokens 37095012 tok/s 8756
+step 5800 min 73.1 loss 2.547 lr 0.00054 tokens 38408006 tok/s 8755
+EVAL min 75.0 cuentos 1.408 charla-cuentos 2.087 charla-subtitulos 2.597 | mismas con anterior 2.611 sin anterior 2.610 | hola → ¿qué es eso de la chica? / como estas → ¿por qué no te sientes a su hija? / quieres jugar conmigo → si te quieres. / estoy triste → no quiero que me sienta mejor. / gracias → me alegro de que hayamos venido aquí. / que te gusta hacer → ¿qué quiere decir?
+step 6000 min 75.8 loss 1.447 lr 0.00052 tokens 39721461 tok/s 8737
+step 6200 min 78.3 loss 2.229 lr 0.00049 tokens 41027125 tok/s 8736
+step 6400 min 80.9 loss 1.656 lr 0.00047 tokens 42359146 tok/s 8729
+step 6600 min 83.5 loss 2.455 lr 0.00044 tokens 43699668 tok/s 8724
+step 6800 min 86.1 loss 2.486 lr 0.00042 tokens 45025710 tok/s 8715
+step 7000 min 88.7 loss 2.209 lr 0.00039 tokens 46352976 tok/s 8714

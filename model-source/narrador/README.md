@@ -28,3 +28,7 @@ venv/bin/python export_fixture.py salida-q/ narrador2-parity.json tokenizer.json
 ```
 
 `narrador2-training-log.txt` y `narrador2-model-card.json` son los de la corrida incluida. `training-log.txt` y `model-card.json` siguen siendo los de Narrador 1.
+
+## Narrador 3: intento descartado (0.76)
+
+`subtitulos.py` extrae intercambios de subtítulos de películas y `train_charla2.py` continúa Narrador 2 con ellos y con la línea anterior. Empeoró cuentos y charla (`VALIDACION-0.76.md`, `narrador3-descartado-training-log.txt`); la app sigue con Narrador 2.

@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.76: más datos humanos, preguntas sin respuesta, dato con «ninguno», charla con subtítulos y más formas de charla fija no mejoraron (ver VALIDACION-0.76.md); sólo se subió el nivel de seguridad de fábrica a 0,8. El lector de 4,3 M de parámetros parece en su techo (56–58% en preguntas humanas). Siguiente paso útil: modelo más grande con GPU, o datos de uso real en un dispositivo.
+
 Estado tras0.75: el lector aprendió con preguntas humanas (39% → 56% en preguntas apartadas); el dato exacto quedó flojo (18%) y sólo se muestra cuando está seguro; juicio en paralelo, pesos compactos, borradores y adaptadores hechos; la charla libre funciona a medias. Lo que más falta: más preguntas humanas o un modelo más grande (pide GPU), y probar en un dispositivo real.
 
 Estado tras0.74: probados tres métodos de la literatura. Estudiar antes de responder y la memoria de vecinos no cambiaron ninguna respuesta en 40 preguntas difíciles; quedaron como comando a pedido y como memoria de calificaciones. El narrador escribe cuentos simples con texto de entrenamiento generado por otra IA. Lo que sigue sin hacerse es lo de siempre: GPU y probar en un dispositivo real.

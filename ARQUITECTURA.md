@@ -1,3 +1,9 @@
+# Banana0.76: nivel de seguridad de fábrica 0,8
+
+Único cambio de código: Lector.SELECT_CONFIDENCE pasa de 0,7 a 0,8 (SelfTune sigue pudiendo elegir entre 0,5 y 0,9 con veredictos del usuario). Scripts de los intentos descartados en model-source: lector/train_lector5.py, lector/eval_absent.py, narrador/subtitulos.py, narrador/train_charla2.py; lector_human.py y eval_human.py quedan con las tareas «ninguno» y sin respuesta que esos intentos usaron (Lector 4 no las entrenó y la app no las usa).
+
+--- Arquitectura previa ---
+
 # Banana0.75: Lector 4, dato copiado, juicio en paralelo, pesos compactos, borradores, charla libre y adaptadores
 
 Lector 4 (assets/lector3/lector4.bin; ModelDepot.READER cambia, así que retire() descarta checkpoints del dispositivo): mismos 4.344.832 parámetros que Lector 3.2, continuados con SQAC y SQuAD-es mezclados con los ejemplos anteriores (model-source/lector/train_lector4.py, lector_human.py). Tarea nueva: `[2,3] "oracion : S" [3] pregunta [3] "dato" [4] respuesta [5]`. Lector.copy() decodifica restringido: mantiene vivos los tramos de la oración (codificados desde cada palabra) que empiezan con lo copiado y sólo deja elegir la pieza siguiente de alguno o terminar en límite de palabra; devuelve Datum(texto literal, mínima probabilidad de los pasos). reply() lo usa si confianza ≥ DATUM_CONFIDENCE(0,5); si no, brief().

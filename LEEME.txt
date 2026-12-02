@@ -1,3 +1,27 @@
+BANANA0.76 — RESPONDE MENOS VECES PERO SE EQUIVOCA MENOS; Y UNA TANDA DE PRUEBAS QUE NO MEJORÓ
+
+Esta versión cambia una sola cosa en la app. Probé cinco mejoras más y ninguna superó a lo que ya había; quedan anotadas abajo para no repetirlas.
+
+LO QUE CAMBIA: PIDE MÁS SEGURIDAD ANTES DE RESPONDER
+El lector ahora responde sólo cuando su seguridad llega a 0,8 (antes 0,7). Medido con el mismo Lector 4:
+• Preguntas cuya respuesta NO está en el texto (200 preguntas): antes igual señalaba una oración en 48 de cada 100; ahora en 30.
+• Preguntas que sí tienen respuesta (289): antes respondía 65 de cada 100 y acertaba el 62%; ahora responde 45 de cada 100 y acierta el 65%.
+Es un intercambio: se calla más seguido, también cuando sabía. Si con tu uso resulta demasiado callada, «ajustate con mis preguntas» (con 8 respuestas calificadas) elige el nivel que mejor te funcione, y «volvé a los valores de fábrica» lo deshace.
+
+LO QUE PROBÉ Y NO ADOPTÉ
+1. Lector 5 (más preguntas humanas, preguntas sin respuesta, más peso al dato). Entrenado 2 h 50 min sobre Lector 4. Elige la oración igual que Lector 4 (57% contra 55% en una colección, 58% contra 58% en otra que ninguno vio) y baja un poco en las preguntas de plantilla (77% contra 79%). Calla mejor ante preguntas sin respuesta, pero a igual cantidad de respuestas dadas la diferencia es chica (calla 59 de 100 contra 52). No alcanza para justificar el cambio; el nivel 0,8 consigue más con el lector actual.
+2. Dato exacto mejorado. Le enseñé a decir «ninguno» cuando la oración no trae el dato. Lo dice el 50% de las veces aunque el dato esté y el 69% cuando no está: no distingue bien. Cuando sí da un dato seguro acierta igual que antes. Sin mejora.
+3. Charla con diálogos de películas (576.000 intercambios de subtítulos, filtrados) y memoria de la línea anterior. Salió peor: respuestas más raras («hola» → «¿qué es eso de la chica?»), los cuentos empeoraron y recordar la línea anterior no ayudó en nada. Lo corté a la mitad. La charla libre sigue siendo la de0.75.
+4. Más formas de pedir en la charla fija (4 nuevas por respuesta, 120 en total). El resultado no cambió: 10 correctas de 13, igual que antes.
+5. Modelo más grande con GPU: no hay GPU en el entorno donde trabajo, y me habías pedido no hacerlo todavía.
+
+QUÉ DICE ESTO
+Con este tamaño de modelo y este procesador, el lector llegó a su techo: dos entrenamientos seguidos con más datos lo dejaron en el mismo lugar (56–58%). Lo que queda por ganar pasa por un modelo más grande (GPU) o por saber cómo se porta con tus preguntas reales en el teléfono.
+
+Nada de esto se ejecutó en un emulador ni en un dispositivo. Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.75 — ENTIENDE MEJOR LAS PREGUNTAS DE VERDAD, RESPONDE MÁS RÁPIDO Y CHARLA LIBRE
 
 Seis cambios. Cada uno se midió; acá va lo que dio, incluido lo que salió flojo.

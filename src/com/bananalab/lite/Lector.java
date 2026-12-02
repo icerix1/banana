@@ -49,7 +49,7 @@ final class Lector{
  // ---- Selector (Lector 3): the model judges one candidate sentence at a time with «si»/«no». ----
  /** True when the shipped reader was trained to judge sentences; false for the copying reader (Lector 1). */
  static final boolean SELECTOR=true;
- static final int CANDIDATE_TOKENS=170,MAX_CANDIDATES=10;static final double SELECT_CONFIDENCE=.7,SURE_CONFIDENCE=.9,CLOSE=.04;
+ static final int CANDIDATE_TOKENS=170,MAX_CANDIDATES=10;static final double SELECT_CONFIDENCE=.8,SURE_CONFIDENCE=.9,CLOSE=.04;
  /** The threshold in use: the factory value, or the one the app chose for itself from the user's judged questions (SelfTune). */
  static volatile double selectConfidence=SELECT_CONFIDENCE;
  static boolean informative(String title){if(title==null)return false;String t=title.trim();return t.length()>=2&&!t.equals("Corrección del usuario")&&!t.equals("Documento de texto");}

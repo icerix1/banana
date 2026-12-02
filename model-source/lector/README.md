@@ -70,3 +70,7 @@ venv/bin/python eval_human.py sqac/test.json tokenizer.json salida-q/state.pt 30
 ```
 
 Datos: `PlanTL-GOB-ES/SQAC` (CC BY-SA 4.0) y `ccasimiro/squad_es` v1.1.0 (CC BY 4.0, traducción automática de SQuAD).
+
+## Lector 5: intento descartado (0.76)
+
+`train_lector5.py` continúa Lector 4 con preguntas sin respuesta (SQuAD-es 2.0), MLQA y la opción «ninguno» al copiar el dato; `eval_absent.py` mide si calla. Resultado en `VALIDACION-0.76.md`: no mejoró a Lector 4 y no se incluyó en la app. `lector5-descartado-*.txt/json` son sus registros. `chat_intents.py` conserva las 4 formas por respuesta que se agregaron para esa corrida; Lector 4 se entrenó sin ellas.
