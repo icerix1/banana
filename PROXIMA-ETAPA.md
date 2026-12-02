@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.77: primer informe de uso real («¿cómo estás?» respondido desde la biblioteca; saludos repetidos), corregido. Es probable que haya más mensajes de charla mal enrutados que sólo aparecerán con uso.
+
 Estado tras0.76: más datos humanos, preguntas sin respuesta, dato con «ninguno», charla con subtítulos y más formas de charla fija no mejoraron (ver VALIDACION-0.76.md); sólo se subió el nivel de seguridad de fábrica a 0,8. El lector de 4,3 M de parámetros parece en su techo (56–58% en preguntas humanas). Siguiente paso útil: modelo más grande con GPU, o datos de uso real en un dispositivo.
 
 Estado tras0.75: el lector aprendió con preguntas humanas (39% → 56% en preguntas apartadas); el dato exacto quedó flojo (18%) y sólo se muestra cuando está seguro; juicio en paralelo, pesos compactos, borradores y adaptadores hechos; la charla libre funciona a medias. Lo que más falta: más preguntas humanas o un modelo más grande (pide GPU), y probar en un dispositivo real.

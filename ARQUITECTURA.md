@@ -1,3 +1,9 @@
+# Banana0.77: charla antes que la biblioteca y respuestas variadas
+
+MobileCore.run llama a ChatBank.social(c, mensaje) antes de CodeBank, CrawlJob y KnowledgeNotebook. social() responde si el mensaje (normalizado, entero o sin saludo inicial ni relleno final: core()) es una de las formas del banco (`forms` más las nuevas `exact`, sin modelo), o una forma confirmada por el usuario; si no, sólo para mensajes que ReadingKnowledge.informative habría mandado a la biblioteca y que Narrador.factual no considera preguntas sobre el mundo, pregunta al lector como ChatBank.reply. Deja pasar pedidos de cuento. respuestas.json suma `exact` (4 por respuesta; no entran en la preselección por palabras) y `variants`; ChatBank.vary elige entre la respuesta y sus variantes evitando la última mostrada (prefs `shownN`). El lector sigue juzgando con el texto canónico.
+
+--- Arquitectura previa ---
+
 # Banana0.76: nivel de seguridad de fábrica 0,8
 
 Único cambio de código: Lector.SELECT_CONFIDENCE pasa de 0,7 a 0,8 (SelfTune sigue pudiendo elegir entre 0,5 y 0,9 con veredictos del usuario). Scripts de los intentos descartados en model-source: lector/train_lector5.py, lector/eval_absent.py, narrador/subtitulos.py, narrador/train_charla2.py; lector_human.py y eval_human.py quedan con las tareas «ninguno» y sin respuesta que esos intentos usaron (Lector 4 no las entrenó y la app no las usa).

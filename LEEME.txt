@@ -1,3 +1,24 @@
+BANANA0.77 — DOS ERRORES QUE ENCONTRASTE USÁNDOLA
+
+Primera versión corregida a partir de uso real en un teléfono.
+
+1. «¿CÓMO ESTÁS?» YA NO RESPONDE CON UNA PÁGINA
+El error: la app mandaba a la biblioteca todo mensaje que empezara con «cómo», «qué», «quién»… y «¿cómo estás?» empieza con «cómo». Si habías leído páginas, buscaba ahí una oración parecida y te la citaba.
+Ahora los saludos y la charla sobre nosotras se atienden antes de mirar la biblioteca: «hola», «buenas», «¿cómo estás?», «¿cómo andás?», «¿quién sos?», «gracias», «chau» y las demás formas conocidas (300 en total), también con saludo adelante o relleno atrás («hola che, ¿cómo estás hoy?»). Las preguntas sobre el mundo («¿cómo funciona un volcán?», «hola, ¿qué es un volcán?») siguen yendo a la biblioteca.
+
+2. LOS SALUDOS CAMBIAN
+«Hola» y «buenas» tienen ahora 6 respuestas distintas, «¿cómo estás?» 6, «gracias» y «chau» 4, y contento, triste, aburrido y «charlemos» 3 cada una. Elige una al azar y nunca repite la que acaba de dar. Las demás respuestas de charla (qué sabe hacer, cómo aprende, etc.) siguen con un solo texto.
+
+SOBRE LA AUTOPROGRAMACIÓN
+No cambió en esta versión. Lo que hay hoy:
+• Guarda ejemplos de Java de las páginas que lee («ejemplos de Java», «probá el ejemplo 3», «usá el ejemplo 3»), y con el cargador puesto compila sola hasta tres por día para saber cuáles sirven.
+• Prepara cambios en su código cuando se los describís o le pasás el Java, los compila, corre una autoprueba y arma la APK actualizada («hacé una autoprueba»).
+Lo que NO hace: decidir sola qué mejorar ni escribir funciones nuevas por su cuenta. Sus modelos son muy chicos para escribir código que funcione; lo que se llama autoprogramación acá es compilar, probar y armar, no inventar.
+
+Nada de esto se ejecutó en un emulador. Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.76 — RESPONDE MENOS VECES PERO SE EQUIVOCA MENOS; Y UNA TANDA DE PRUEBAS QUE NO MEJORÓ
 
 Esta versión cambia una sola cosa en la app. Probé cinco mejoras más y ninguna superó a lo que ya había; quedan anotadas abajo para no repetirlas.
