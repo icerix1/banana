@@ -1,3 +1,11 @@
+# Banana0.80: recorrido máximo y clases compañeras
+
+PageCrawl: DEFAULT_DEPTH 10, DEFAULT_PAGES 500, MANY_DEPTH 20, MANY_PAGES 1500, MAX_DEPTH 50, MAX_PAGES 4000; EVERYTHING reconoce «todos los subenlaces posibles» y afines y fija ambos máximos. CodeBank.MAX 300, TOTAL 900000; LearnedSkills.MAX 400, DAILY 12.
+
+CodeBank.companions(rows, ejemplo): cierre, hasta COMPANIONS(6), de otros ejemplos de tipo clase que declaran (declares(), por TYPE) un nombre que aparece como palabra en el código y que el conjunto ya elegido no declara; recorre del más nuevo al más viejo, así gana la definición más reciente. verify() suma sus archivos al lote que compila JavaProject.compile; si falla, missing() extrae del informe los tipos e imports no resueltos y los guarda en la fila. revive() (al inicio de autoVerify) devuelve a «sin comprobar» los ejemplos cuyo faltante ya declara algún ejemplo. use() aplica primero las compañeras, de la más profunda a la más cercana. LearnedSkills.sources() arma el conjunto de unidades para el proceso aislado (el dex se guarda por huella de esas fuentes) y sync() devuelve a «sin probar» las habilidades «no ejecutable» cuando llegan ejemplos nuevos.
+
+--- Arquitectura previa ---
+
 # Banana0.79: habilidades aprendidas, proceso aislado e inventor
 
 PageStream guarda hasta 400 caracteres del texto visible previo a cada <pre> y antepone al bloque `// Según la página: …` (CodeBank.note/bare/head lo separan; candidate() compila sin esa línea).

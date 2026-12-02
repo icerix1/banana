@@ -1,3 +1,32 @@
+BANANA0.80 — TODOS LOS SUBENLACES POSIBLES Y CLASES QUE SE COMPLETAN ENTRE PÁGINAS
+
+1. RECORRE MUCHO MÁS
+• «Leé https://… y todos los subenlaces posibles» (también «sin límite», «hasta el fondo», «todos los niveles», «todo lo que puedas») usa el máximo: 50 niveles y 4000 páginas del mismo sitio.
+• «…y sus subenlaces», sin más, ahora recorre 10 niveles y hasta 500 páginas (antes 4 y 100).
+• «…con muchos niveles» o «todo el sitio»: 20 niveles y 1500 páginas.
+• Podés seguir dando números: «con 3 niveles y hasta 40 páginas».
+El máximo anterior era 20 niveles y 1000 páginas. El recorrido sigue en segundo plano y se retoma solo; «estado del recorrido», «pausá el recorrido» y «cancelá el recorrido» siguen igual. Sigue dentro del mismo sitio y respeta robots.txt.
+Para que entre lo que encuentra: guarda hasta 300 ejemplos de Java (antes 60) y hasta 400 métodos aprendidos (antes 80), y prueba 12 por día.
+Límites que no cambian: la biblioteca admite 4096 documentos en total; un recorrido de 4000 páginas la llena casi entera («borrá las 50 páginas más viejas» libera lugar). De cada página toma hasta 24 bloques de código.
+
+2. «USA UNA CLASE QUE BANANA NO TIENE»: AHORA LA BUSCA Y LA SUMA
+Ese aviso salía cuando un ejemplo nombra una clase que no está en el propio ejemplo. Es muy común: un tutorial muestra la clase Persona en una página y la usa en otra.
+Ahora, antes de compilar o ejecutar un ejemplo, Banana busca entre todos los ejemplos que leyó los que definen las clases que ese ejemplo nombra, y los compila juntos. Si esas clases necesitan otras, las suma también (hasta 6). Vale para «probá el ejemplo N», para «usá el ejemplo N» (las agrega primero a la copia de fuentes) y para ejecutar habilidades en el proceso aislado.
+Si la clase todavía no apareció en ninguna página leída, te dice cuál falta («Le falta Persona…») y lo deja anotado. Cuando un recorrido trae la página que la define, vuelve a probar sola ese ejemplo y los métodos que habían quedado como «no ejecutable».
+Si dos páginas definen la misma clase, usa la más nueva.
+Por eso las dos partes de esta versión van juntas: recorrer todos los subenlaces es lo que trae las clases que faltaban.
+
+LO QUE NO PUEDE SUMAR
+• Bibliotecas de terceros que no vienen como código en las páginas (por ejemplo Gson, Apache Commons, Spring). Para eso tendría que descargar archivos compilados de internet y meterlos en la app; no lo hice en esta versión. Lo dice como «le falta org.…».
+• Ventanas de escritorio (Swing, AWT, JavaFX): en Android no existen. Ahora lo avisa con esas palabras en vez del mensaje genérico.
+
+SIN PROBAR EN UN TELÉFONO
+Lo de siempre: el compilado dentro del dispositivo y el proceso aislado. La búsqueda de clases entre ejemplos y el reintento sí están probados, con clases de dos páginas distintas trabajando juntas.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.79 — APRENDE A HACER COSAS CON EL CÓDIGO DE LAS PÁGINAS, LO EJECUTA E INVENTA COMBINANDO
 
 1. APRENDE DE LOS ENLACES QUE LE MANDÁS
