@@ -1,3 +1,42 @@
+BANANA0.78 — AUTOPROGRAMACIÓN: FUNCIONES QUE ESCRIBE SOLA, PROPUESTAS Y PEDIDOS ANOTADOS
+
+Qué es y qué no es: Banana no inventa código. Lo que hace ahora es escribir funciones de una biblioteca propia y probada, proponerte ejemplos de Java que leyó y compilan, y recordar lo que no supo hacer. Nada entra a su código sin que lo apruebes.
+
+1. 33 FUNCIONES QUE SABE ESCRIBIR Y USAR
+«Qué funciones sabés escribir» las lista. Algunas: promedio, mediana, producto, ordenar (de menor a mayor o al revés), quitar repetidos, factorial, Fibonacci, si un número es primo, máximo común divisor, mínimo común múltiplo, potencia, pasar a binario, tabla de multiplicar, contar vocales o palabras, si un texto es palíndromo, poner mayúsculas iniciales, Celsius a Fahrenheit, kilómetros a millas.
+Usarlas al momento:
+  «Calculá el promedio de 4, 8 y 15» → 9
+  «¿97 es primo?» → sí
+  «Pasame 37 grados celsius a fahrenheit» → 98.6
+  «Contá las vocales de "Banana madura"» → 6   (el texto va entre comillas o después de dos puntos)
+Sumarlas a su código:
+  «Creá una función que calcule el promedio de una lista» → escribe una clase nueva (FuncionPromedio), la compila junto con toda la app y la deja en su copia de fuentes. Se puede deshacer. Con «incorporalo a la app» pasa a la APK reconstruida.
+Estas cuentas ya no se mandan a la biblioteca de lecturas. Una pregunta de verdad que nombre una de esas palabras («¿cuál es el promedio de lluvias en 2020?») sigue yendo a la biblioteca: sólo calcula si, fuera de la función y los números, no queda nada más en el mensaje.
+
+2. PEDIDOS QUE NO SUPO HACER
+Si le pedís una función que no tiene («creá una función que calcule el área de un círculo»), te dice que no puede y lo anota. «Pedidos de programación» muestra los anotados (hasta 30). «Olvidá mis pedidos de programación» los borra.
+
+3. PROPUESTAS QUE ARMA SOLA
+En segundo plano, con el cargador puesto y la app cerrada, después de compilar los ejemplos de Java que leyó:
+• Si un ejemplo que compila comparte palabras con un pedido anotado, lo convierte en propuesta y te dice de qué pedido viene.
+• Si no, propone de a uno los ejemplos (clases o métodos) que compilaron.
+• Si una versión nueva de la app trae una función que antes no tenía y vos la habías pedido, te la propone.
+Cuando la saludás («hola»), te avisa una vez: «Tengo 2 propuestas de código nuevas para mostrarte».
+
+4. VOS APROBÁS
+«Propuestas» las lista. «Mostrame la propuesta 2» muestra el código entero, de dónde salió y por qué la propone. «Aprobá la propuesta 2» la suma a la copia de fuentes (se compila con todo; se puede deshacer). «Descartá la propuesta 2» la deja de lado y no vuelve a ofrecerla. «Estado de la autoprogramación» resume todo.
+
+LÍMITES QUE CONVIENE SABER
+• Los ejemplos leídos los elige por las palabras que comparten con tu pedido, no porque entienda qué hacen. Mirá el código antes de aprobar. Nunca ejecuta código de una página: sólo lo compila.
+• Una clase aprobada queda en el código, pero nada de la app la llama todavía: es una pieza disponible, no una función nueva en pantalla.
+• Los casos de prueba de las 33 funciones se corrieron al armar esta versión (también sobre las clases que generaría, compiladas aparte). En tu teléfono se compila, pero esos casos no se vuelven a correr.
+• No amplié los ajustes de la interfaz que entiende con palabras (fuente y tema siguen igual); eso que te había anticipado no entró en esta versión.
+• Compilar y aprobar propuestas dentro del teléfono no se pudo probar acá: en la PC de pruebas no está el compilador de Android. La lógica de pedidos, propuestas y funciones sí está probada.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.77 — DOS ERRORES QUE ENCONTRASTE USÁNDOLA
 
 Primera versión corregida a partir de uso real en un teléfono.

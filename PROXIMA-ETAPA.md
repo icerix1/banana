@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.78: autoprogramación acotada (biblioteca de funciones, pedidos anotados, propuestas con aprobación). Falta: que una clase aprobada pueda usarse desde el chat, correr los casos de prueba en el dispositivo, más ajustes de interfaz por palabras, y comprobar en un teléfono el compilado y la aprobación.
+
 Estado tras0.77: primer informe de uso real («¿cómo estás?» respondido desde la biblioteca; saludos repetidos), corregido. Es probable que haya más mensajes de charla mal enrutados que sólo aparecerán con uso.
 
 Estado tras0.76: más datos humanos, preguntas sin respuesta, dato con «ninguno», charla con subtítulos y más formas de charla fija no mejoraron (ver VALIDACION-0.76.md); sólo se subió el nivel de seguridad de fábrica a 0,8. El lector de 4,3 M de parámetros parece en su techo (56–58% en preguntas humanas). Siguiente paso útil: modelo más grande con GPU, o datos de uso real en un dispositivo.
