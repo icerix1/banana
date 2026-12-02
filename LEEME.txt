@@ -1,3 +1,43 @@
+BANANA0.79 — APRENDE A HACER COSAS CON EL CÓDIGO DE LAS PÁGINAS, LO EJECUTA E INVENTA COMBINANDO
+
+1. APRENDE DE LOS ENLACES QUE LE MANDÁS
+Cuando lee una página con Java, ahora guarda con cada bloque de código lo que la página decía justo antes («Este método invierte una cadena…»). De cada ejemplo separa los métodos simples: los que reciben números, texto o listas de números y devuelven un resultado. Hasta 80.
+Con el cargador puesto y la app cerrada los prueba sola, de a uno (hasta 8 por día): compila el ejemplo aparte, lo ejecuta con valores de prueba y anota qué devolvió.
+«Habilidades» muestra lo aprendido: cuáles corren, cuáles fallan y qué dio la prueba.
+
+2. EJECUTA EL CÓDIGO APRENDIDO
+«Usá lo que aprendiste para invertir "hola"» busca entre lo que corre el método cuyas palabras (su nombre, su comentario y lo que decía la página) coinciden con tu pedido, y lo ejecuta con tu valor.
+«Usá la habilidad 3 con 30 y 12» usa una en particular. Los textos van entre comillas; los números, sueltos. «Probá la habilidad 3» la corre con valores de prueba.
+Te dice siempre qué método usó y de qué página salió.
+
+CÓMO SE EJECUTA
+El código de páginas corre en un proceso aparte y aislado de Android: sin permisos, sin acceso a los archivos de la app ni a tus datos, sin internet. Si no termina en 6 segundos, ese proceso se corta solo. Si el código se cuelga o rompe algo, lo que cae es ese proceso, no la app.
+Necesita Android 8 o posterior. No ejecuta ejemplos con expresiones lambda, ni métodos que reciban objetos.
+«Corre» quiere decir que terminó y devolvió algo, no que esté bien: sigue siendo código de una página.
+
+3. INVENTA FUNCIONES A PARTIR DE EJEMPLOS
+Le das ejemplos de lo que querés y prueba cadenas de hasta tres pasos con sus piezas —sus 36 funciones propias y los métodos aprendidos que corren— hasta que una da exactamente tus resultados:
+  inventá una función: "hola mundo" → "MH"; "buen día" → "DB"
+  → Inventé una función…: invertir palabras y después iniciales. (También sirve «iniciales y después invertir texto»; elige la primera que encuentra.)
+  inventá una función: 4, 8, 15 → 1001; 2, 4 → 11
+  → promedio y después binario.
+La flecha puede ser →, -> o la palabra «da». Los ejemplos se separan con punto y coma.
+«Invenciones» las lista. «Usá la invención 1 con "Organización Mundial"» la prueba con otro valor. «Agregá la invención 1 a tu código» la escribe como clase (sólo las que usan funciones propias; las que usan código de páginas siguen corriendo aisladas).
+Si mandás una página con un método que duplica un número, después puede inventar «3 → 110; 5 → 1010» como «doble y después binario»: cuanto más código lee, más piezas tiene.
+
+LÍMITES
+• No razona el código: prueba combinaciones. Sólo encuentra lo que se arma encadenando piezas que ya tiene, de un valor de entrada a uno de salida. Si no existe esa cadena, lo dice.
+• Con un solo ejemplo puede acertar de casualidad. Con dos o tres ya es difícil. A veces hay varias cadenas que cumplen y elige la primera; con más ejemplos se distinguen.
+• Elige qué habilidad usar por palabras, no porque entienda el método.
+• Sumé tres funciones propias (invertir texto, mayúsculas, minúsculas): ahora son 36.
+
+LO QUE NO SE PUDO PROBAR ACÁ
+El proceso aislado, el compilado aparte dentro del teléfono y el corte por tiempo sólo existen en Android: no los pude ejecutar. Probé todo lo demás con un reemplazo del proceso aislado que compila y llama al código de la misma forma. Si en tu teléfono «usá la habilidad 1 con …» da error, decime el texto exacto.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.78 — AUTOPROGRAMACIÓN: FUNCIONES QUE ESCRIBE SOLA, PROPUESTAS Y PEDIDOS ANOTADOS
 
 Qué es y qué no es: Banana no inventa código. Lo que hace ahora es escribir funciones de una biblioteca propia y probada, proponerte ejemplos de Java que leyó y compilan, y recordar lo que no supo hacer. Nada entra a su código sin que lo apruebes.

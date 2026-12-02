@@ -1,3 +1,15 @@
+# Banana0.79: habilidades aprendidas, proceso aislado e inventor
+
+PageStream guarda hasta 400 caracteres del texto visible previo a cada <pre> y antepone al bloque `// Según la página: …` (CodeBank.note/bare/head lo separan; candidate() compila sin esa línea).
+
+LearnedSkills (prefs banana-skills): extract() recorre con HEAD los métodos de un ejemplo cuyos parámetros (≤4) y retorno son int, long, double, float, boolean, char, String o arreglos de int/long/double/String; descarta main y ejemplos con «->» o «::»; unit() los reempaqueta en com.bananalab.learned (los métodos sueltos, dentro de `AprendidoXXXX`). words = nombre en palabras + parámetros + comentario previo + nota de la página + clase. test() ejecuta con LearnedCall.sample por tipo. find() puntúa por palabras compartidas (raíz de 4 letras, deshaciendo ie/ue). arguments() reparte comillas y números del mensaje según los tipos. work() (LearningLoop, tras SelfCoder.work) sincroniza ejemplos nuevos y prueba una habilidad por paso, hasta DAILY(8) por día.
+
+Ejecución: LearnedSkills.device → SandboxBuild.dex (ECJ -1.8 contra el android.jar empaquetado, JvmClass.legacy, dx; dex guardado por ejemplo) → Sandbox.call → SandboxService (`android:isolatedProcess="true"`, proceso :banana_sandbox): recibe el dex como bytes, lo carga con InMemoryDexClassLoader (API 26+), llama por reflexión con LearnedCall.invoke para cada fila de valores y responde; un hilo vigía mata el propio proceso al vencer el plazo. El cliente rechaza una respuesta cuyo pid o uid coincida con el de la app. LiteApplication.onCreate vuelve de inmediato en ese proceso.
+
+Inventor (prefs banana-inventions): pairs() lee «entrada → salida»; pieces() = FunctionLibrary.TABLE + habilidades de un parámetro con estado «corre»; search() es una búsqueda en anchura sobre el vector de valores de todos los ejemplos, profundidad ≤3, sin repetir vectores, frontera ≤6000, 25 s; las piezas aprendidas sólo se prueban en los dos primeros pasos y van al proceso aislado en un lote por pieza. Devuelve las cadenas más cortas (hasta 5). stage() usa FunctionLibrary.pipeline para escribir `InvencionN` cuando todas las piezas son propias.
+
+--- Arquitectura previa ---
+
 # Banana0.78: FunctionLibrary y SelfCoder
 
 FunctionLibrary: 33 funciones `static String fn_nombre(String input)`, una por línea, con TABLE {nombre, descripción, expresión regular del pedido (gana la primera), "numeros"|"texto", casos entrada→salida}. run() las ejecuta; source(texto de FunctionLibrary.java, nombre) arma `final class FuncionNombre{…static String calcular(String input)…}` copiando la línea de la función y las de los auxiliares que usa (ints, one, decimal, join). En el dispositivo el texto sale de assets/app-source/FunctionLibrary.java.

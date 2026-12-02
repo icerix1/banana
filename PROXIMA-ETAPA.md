@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.79: habilidades aprendidas de páginas ejecutadas en proceso aislado e invención por búsqueda de cadenas. Sin probar en Android: SandboxService, SandboxBuild y el corte por tiempo. Posibles pasos: piezas de dos entradas, escribir como clase las invenciones con piezas aprendidas, comprobar habilidades contra los ejemplos de uso que traiga la propia página.
+
 Estado tras0.78: autoprogramación acotada (biblioteca de funciones, pedidos anotados, propuestas con aprobación). Falta: que una clase aprobada pueda usarse desde el chat, correr los casos de prueba en el dispositivo, más ajustes de interfaz por palabras, y comprobar en un teléfono el compilado y la aprobación.
 
 Estado tras0.77: primer informe de uso real («¿cómo estás?» respondido desde la biblioteca; saludos repetidos), corregido. Es probable que haya más mensajes de charla mal enrutados que sólo aparecerán con uso.
