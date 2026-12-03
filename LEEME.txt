@@ -1,3 +1,38 @@
+BANANA0.82 — LEE MUCHO MEJOR EL CÓDIGO DE UNA CAPTURA
+
+Mismos comandos que en0.81 («leé el código de una imagen», «leé el código de un video»). Cambió qué tan seguido una captura sale entera sin errores.
+
+CAPTURAS ENTERAS PERFECTAS (las mismas 80 capturas de antes en cada fila)
+• Tipografías que el modelo vio al entrenar: antes 34 de 80, ahora 72 de 80.
+• Dos tipografías que no vio (las que usé para ir midiendo): antes 12 de 80, ahora 52 de 80.
+Y en capturas nuevas, con tipografías que no existían en0.81:
+• Siete tipografías nuevas: 59 de 80. Muy desparejo: cuatro de ellas casi siempre perfectas (Fira Mono 12 de 12, Oxygen Mono 11 de 11, PT Mono 11 de 11, Chivo Mono 10 de 12), dos a medias (Lekton 9 de 11, B612 Mono 6 de 12) y una rara, Nova Mono, 0 de 11 porque dibuja la i como una l.
+• Dos tipografías muy comunes que no toqué para nada hasta el final (Roboto Mono y Cousine): 60 de 60.
+En letras sueltas: de 97 a 99,7 de cada 100 en las que no vio.
+
+QUÉ CAMBIÓ
+1. Ya no pierde líneas. Antes una llave sola o una línea dudosa se descartaba y la captura quedaba con una línea menos; era la causa principal de fallo.
+2. Modelo de letras nuevo (Ojo 2): casi el doble de grande y entrenado con 47 tipografías en vez de 25.
+3. Mira cada letra tres veces con un corrimiento mínimo y promedia.
+4. Usa lo que sabe de Java para decidir entre letras parecidas, sólo cuando el ojo dudaba:
+   • un número se escribe con 1 y 0, no con l y O («l0» → «10»);
+   • una instrucción termina en «;», no en «:»;
+   • fuera de textos y comentarios no hay letras con acento;
+   • después de «if» o «for» va un paréntesis, no un corchete (hay tipografías que los dibujan casi cuadrados);
+   • un nombre de una sola letra va en minúscula («x», no «X»);
+   • un nombre se escribe igual todas las veces: si leyó «indice» dos veces y «jndice» una, es «indice»;
+   • después de «Str» viene «i», no «j»: una tabla de qué letras se siguen en código Java común.
+
+LO QUE SIGUE SIN RESOLVER
+• Con una tipografía rara o decorativa puede fallar por completo.
+• Tarda más: 0,7 segundos por captura en la PC de pruebas (antes 0,14). En un video de 40 cuadros se va a notar.
+• Las reglas de Java pueden equivocarse en código inusual: una variable llamada «l», una clase de una letra en mayúscula, un arreglo indexado con una expresión con coma.
+• Todo sigue medido con capturas dibujadas por mí, no con cuadros de videos reales, y nada corrió en un teléfono.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.81 — APRENDE DE VIDEOS: LO QUE SE DICE, LO QUE TRAE LA PÁGINA Y EL CÓDIGO QUE SE VE
 
 Banana no mira un video como una persona. Aprende de tres cosas que el video trae, cada una por su camino.

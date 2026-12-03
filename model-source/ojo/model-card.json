@@ -1,8 +1,8 @@
 {
- "name": "Banana Ojo 1",
+ "name": "Banana Ojo 2",
  "external_weights": false,
  "initialization": "random",
- "parameters": 71368,
+ "parameters": 137288,
  "classes": 104,
  "cell": [
   48,
@@ -11,21 +11,43 @@
  "training": "texto renderizado con tipografías monoespaciadas abiertas (Google Fonts, DejaVu, Liberation, FreeFont, JetBrains Mono) sobre líneas del propio código de Banana y cadenas al azar; ninguna imagen ajena",
  "training_fonts": [
   "AnonymousPro-Regular.ttf",
+  "AtkinsonHyperlegibleMono.ttf",
   "AzeretMono.ttf",
   "CascadiaCode.ttf",
+  "CourierPrime-Bold.ttf",
   "CourierPrime-Regular.ttf",
+  "CutiveMono-Regular.ttf",
+  "DMMono-Light.ttf",
+  "DMMono-Medium.ttf",
   "DMMono-Regular.ttf",
   "FiraCode.ttf",
+  "FragmentMono-Regular.ttf",
+  "GeistMono.ttf",
+  "GoogleSansCode.ttf",
+  "IBMPlexMono-Light.ttf",
+  "IBMPlexMono-Medium.ttf",
   "IBMPlexMono-Regular.ttf",
   "Inconsolata.ttf",
+  "IntelOneMono.ttf",
+  "JetBrainsMono.ttf",
+  "LibertinusMono-Regular.ttf",
+  "MPLUS1Code.ttf",
   "MartianMono.ttf",
+  "NanumGothicCoding-Regular.ttf",
   "NotoSansMono.ttf",
   "OverpassMono.ttf",
   "RedHatMono.ttf",
+  "RedditMono.ttf",
   "ShareTechMono-Regular.ttf",
   "SometypeMono.ttf",
+  "Sono.ttf",
+  "SpaceMono-Bold.ttf",
   "SpaceMono-Regular.ttf",
+  "SplineSansMono.ttf",
+  "SyneMono-Regular.ttf",
+  "UbuntuSansMono.ttf",
   "VictorMono.ttf",
+  "XanhMono-Regular.ttf",
   "DejaVuSansMono.ttf",
   "DejaVuSansMono-Bold.ttf",
   "LiberationMono-Regular.ttf",
@@ -40,92 +62,56 @@
   "SourceCodePro.ttf",
   "UbuntuMono-Regular.ttf"
  ],
- "glyphs_seen": 8958794,
- "accuracy_seen_fonts": 0.9677419066429138,
- "accuracy_held_out_fonts": 0.9481000900268555,
+ "glyphs_seen": 9623315,
+ "accuracy_seen_fonts": 0.9703171253204346,
+ "accuracy_held_out_fonts": 0.9693646430969238,
  "top_confusions_held_out": [
   [
-   "i→j",
-   140
-  ],
-  [
    "1→l",
-   35
-  ],
-  [
-   "í→i",
-   23
+   24
   ],
   [
    "e→c",
-   19
+   22
   ],
   [
-   "5→S",
-   14
-  ],
-  [
-   "O→o",
-   14
-  ],
-  [
-   "C→c",
-   12
-  ],
-  [
-   "i→1",
-   12
-  ],
-  [
-   "W→w",
-   10
-  ],
-  [
-   "S→s",
-   9
-  ],
-  [
-   "~→-",
-   9
+   "í→i",
+   8
   ],
   [
    "c→ ",
-   9
+   8
   ],
   [
-   "P→p",
+   "G→C",
+   8
+  ],
+  [
+   "C→c",
    7
   ],
   [
-   "!→|",
+   "v→V",
    7
+  ],
+  [
+   "O→o",
+   6
   ],
   [
    ".→ ",
    6
   ],
   [
-   "G→C",
+   "i→1",
    6
-  ],
-  [
-   "X→x",
-   6
-  ],
-  [
-   "s→S",
-   5
-  ],
-  [
-   ";→ ",
-   5
-  ],
-  [
-   "i→ ",
-   5
   ],
   [
    "c→C",
+   6
+  ],
+  [
+   ";→ ",
    5
   ],
   [
@@ -133,16 +119,52 @@
    5
   ],
   [
-   "V→v",
-   5
+   "5→s",
+   4
   ],
   [
-   "m→n",
-   5
+   "S→s",
+   4
   ],
   [
-   "i→í",
-   5
+   "x→ ",
+   4
+  ],
+  [
+   "!→|",
+   4
+  ],
+  [
+   ">→ ",
+   4
+  ],
+  [
+   "I→T",
+   4
+  ],
+  [
+   "M→ ",
+   4
+  ],
+  [
+   "A→ ",
+   4
+  ],
+  [
+   "i→t",
+   4
+  ],
+  [
+   "w→ ",
+   4
+  ],
+  [
+   "P→p",
+   3
+  ],
+  [
+   "W→w",
+   3
   ]
  ]
 }

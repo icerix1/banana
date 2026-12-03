@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.82: capturas enteras sin error 72/80 (tipografías vistas), 52/80 (no vistas de desarrollo), 59/80 (siete nuevas), 60/60 (Roboto Mono y Cousine). Falta lo mismo que en0.81: cuadros de videos reales, editores con barras y paneles, ligaduras, y usar el compilador para elegir entre candidatos.
+
 Estado tras0.81: videos por subtítulos/transcripción, página de YouTube y lectura de código en imágenes (97% de caracteres en capturas sintéticas con tipografías no vistas; 63% de líneas exactas). Falta: medir con cuadros de videos reales, más tipografías (Consolas, Menlo, Monaco no son libres), votar entre cuadros de un mismo video, corregir con el compilador, y recibir imágenes compartidas desde otras apps.
 
 Estado tras0.80: recorrido máximo y clases compañeras entre ejemplos. Pendiente si se quiere: bibliotecas de terceros (descargar jar, verificar, convertir a dex y usarlas sólo en el proceso aislado), y guardar la cola de recorridos muy grandes fuera de las preferencias.

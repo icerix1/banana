@@ -5,9 +5,10 @@ import java.io.*;import java.util.*;
  *  screens of code that appear are told apart, keeping the most complete and surest reading of each. What looks like Java is
  *  kept with the examples read from pages, where the compiler decides whether it is any good. */
 final class CodeSight{
- static final String ASSET="ojo1/ojo1.bin";static final int MAX_SIDE=1920,FRAMES=40,BLOCKS=12;static final double SURE=.6;
+ static final String ASSET="ojo2/ojo2.bin";static final int MAX_SIDE=1920,FRAMES=40,BLOCKS=12;static final double SURE=.6;
  private static CodeEye.Net net;
- static synchronized CodeEye.Net eye(Context c)throws Exception{if(net==null)try(InputStream in=c.getAssets().open(ASSET)){net=CodeEye.load(in);}return net;}
+ static final String GRAMS="ojo2/gramas.txt";
+ static synchronized CodeEye.Net eye(Context c)throws Exception{if(net==null){CodeEye.Net loaded;try(InputStream in=c.getAssets().open(ASSET)){loaded=CodeEye.load(in);}try(InputStream in=c.getAssets().open(GRAMS)){loaded.grams=CodeGrams.load(in);}net=loaded;}return net;}
  static final class Reading{final long time;final String text;final double confidence;final int lines;Reading(long t,String x,double c){time=t;text=x;confidence=c;lines=x.split("\n").length;}}
  static Reading read(CodeEye.Net eye,int[] argb,int w,int h,long time){int[] gray=CodeEye.gray(argb);CodeEye.Grid grid=CodeEye.grid(gray,w,h);if(grid==null)return null;List<CodeEye.Line> lines=CodeEye.read(eye,gray,w,h,grid);String text=CodeEye.text(lines,SURE);if(text==null)return null;double sum=0;int n=0;for(CodeEye.Line l:lines)if(l.letters>1&&l.confidence>=SURE){sum+=l.confidence*l.letters;n+=l.letters;}return n<12?null:new Reading(time,text,sum/n);}
  static Set<String> lineSet(String text){Set<String> out=new HashSet<>();for(String l:text.split("\n")){String t=l.trim();if(t.length()>=3)out.add(t);}return out;}

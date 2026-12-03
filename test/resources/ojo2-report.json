@@ -1,0 +1,254 @@
+{
+ "screensExactlyRight": 52,
+ "characters": 20708,
+ "secondsPerScreenHostJvm": 0.6126249948,
+ "characterAccuracy": 0.9969094069924667,
+ "noGridFound": 0,
+ "screens": 80,
+ "linesExactlyRight": 868,
+ "characterErrors": 64,
+ "lines": 917,
+ "byFont": {
+  "SourceCodePro.ttf": {
+   "screens": 51,
+   "characterAccuracy": 0.9951,
+   "screensExactlyRight": 23
+  },
+  "UbuntuMono-Regular.ttf": {
+   "screens": 29,
+   "characterAccuracy": 1.0,
+   "screensExactlyRight": 29
+  }
+ },
+ "note": "80 capturas sintéticas de un editor con 7 fragmentos de Java en Source Code Pro y Ubuntu Mono, que el entrenamiento no vio pero que se usaron para decidir las reglas de corrección. Las otras tres secciones repiten la medición con otras tipografías. No son cuadros de videos reales.",
+ "seenFonts": {
+  "screensExactlyRight": 72,
+  "characters": 20527,
+  "secondsPerScreenHostJvm": 0.7393377272625,
+  "characterAccuracy": 0.9966385735860087,
+  "noGridFound": 0,
+  "screens": 80,
+  "linesExactlyRight": 871,
+  "characterErrors": 69,
+  "lines": 891,
+  "byFont": {
+   "AnonymousPro-Regular.ttf": {
+    "screens": 3,
+    "characterAccuracy": 0.9989,
+    "screensExactlyRight": 2
+   },
+   "AzeretMono.ttf": {
+    "screens": 5,
+    "characterAccuracy": 0.9955,
+    "screensExactlyRight": 4
+   },
+   "CascadiaCode.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "CourierPrime-Regular.ttf": {
+    "screens": 4,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 4
+   },
+   "DMMono-Regular.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "DejaVuSansMono-Bold.ttf": {
+    "screens": 3,
+    "characterAccuracy": 0.9989,
+    "screensExactlyRight": 2
+   },
+   "DejaVuSansMono.ttf": {
+    "screens": 4,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 4
+   },
+   "FiraCode.ttf": {
+    "screens": 6,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 6
+   },
+   "FreeMono.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "IBMPlexMono-Regular.ttf": {
+    "screens": 2,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 2
+   },
+   "Inconsolata.ttf": {
+    "screens": 3,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 3
+   },
+   "JetBrainsMono-Bold.ttf": {
+    "screens": 7,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 7
+   },
+   "JetBrainsMono-Light.ttf": {
+    "screens": 4,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 4
+   },
+   "JetBrainsMono-Regular.ttf": {
+    "screens": 3,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 3
+   },
+   "LiberationMono-Bold.ttf": {
+    "screens": 5,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 5
+   },
+   "LiberationMono-Regular.ttf": {
+    "screens": 4,
+    "characterAccuracy": 0.9477,
+    "screensExactlyRight": 3
+   },
+   "MartianMono.ttf": {
+    "screens": 4,
+    "characterAccuracy": 0.9991,
+    "screensExactlyRight": 3
+   },
+   "NotoSansMono.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "OverpassMono.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "RedHatMono.ttf": {
+    "screens": 3,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 3
+   },
+   "ShareTechMono-Regular.ttf": {
+    "screens": 2,
+    "characterAccuracy": 0.9986,
+    "screensExactlyRight": 1
+   },
+   "SometypeMono.ttf": {
+    "screens": 1,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 1
+   },
+   "SourceCodePro.ttf": {
+    "screens": 3,
+    "characterAccuracy": 0.9949,
+    "screensExactlyRight": 2
+   },
+   "SpaceMono-Regular.ttf": {
+    "screens": 4,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 4
+   },
+   "UbuntuMono-Regular.ttf": {
+    "screens": 2,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 2
+   },
+   "VictorMono.ttf": {
+    "screens": 3,
+    "characterAccuracy": 0.9989,
+    "screensExactlyRight": 2
+   }
+  }
+ },
+ "newFontsUsedToWriteTwoRules": {
+  "screensExactlyRight": 59,
+  "characters": 19419,
+  "secondsPerScreenHostJvm": 0.7027313403125001,
+  "characterAccuracy": 0.9486585303053711,
+  "noGridFound": 0,
+  "screens": 80,
+  "linesExactlyRight": 769,
+  "characterErrors": 997,
+  "lines": 855,
+  "byFont": {
+   "B612Mono-Regular.ttf": {
+    "screens": 12,
+    "characterAccuracy": 0.9962,
+    "screensExactlyRight": 6
+   },
+   "ChivoMono.ttf": {
+    "screens": 12,
+    "characterAccuracy": 0.9985,
+    "screensExactlyRight": 10
+   },
+   "FiraMono-Regular.ttf": {
+    "screens": 12,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 12
+   },
+   "Lekton-Regular.ttf": {
+    "screens": 11,
+    "characterAccuracy": 0.9884,
+    "screensExactlyRight": 9
+   },
+   "NovaMono.ttf": {
+    "screens": 11,
+    "characterAccuracy": 0.666,
+    "screensExactlyRight": 0
+   },
+   "OxygenMono-Regular.ttf": {
+    "screens": 11,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 11
+   },
+   "PTM55FT.ttf": {
+    "screens": 11,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 11
+   }
+  }
+ },
+ "untouchedFonts": {
+  "screensExactlyRight": 60,
+  "characters": 15191,
+  "secondsPerScreenHostJvm": 0.7197299473666666,
+  "characterAccuracy": 1,
+  "noGridFound": 0,
+  "screens": 60,
+  "linesExactlyRight": 671,
+  "characterErrors": 0,
+  "lines": 671,
+  "byFont": {
+   "Cousine-Regular.ttf": {
+    "screens": 30,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 30
+   },
+   "RobotoMono.ttf": {
+    "screens": 30,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 30
+   }
+  }
+ },
+ "before0.82": {
+  "heldOut": {
+   "characterAccuracy": 0.9713,
+   "linesExactlyRight": 578,
+   "lines": 917,
+   "screensExactlyRight": 12,
+   "screens": 80
+  },
+  "seenFonts": {
+   "characterAccuracy": 0.9811,
+   "linesExactlyRight": 697,
+   "lines": 891,
+   "screensExactlyRight": 34,
+   "screens": 80
+  }
+ }
+}

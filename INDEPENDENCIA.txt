@@ -66,3 +66,6 @@ Narrador 2 continúa Narrador 1 con diálogos extraídos de los mismos cuentos d
 ACTUALIZACIÓN 0.81
 Ojo 1 es un modelo propio nuevo (inicio aleatorio, 71 mil parámetros) que reconoce letras de código en imágenes. No usa pesos, profesores ni APIs de otros modelos, ni imágenes ajenas: se entrenó sólo con texto que el script de model-source/ojo dibuja con tipografías monoespaciadas de licencia abierta (Google Fonts bajo OFL, Apache o UFL; DejaVu; Liberation; GNU FreeFont; JetBrains Mono) sobre líneas de código Java (fuentes del compilador ECJ, que ya venían con el proyecto, y algunas de Banana) y cadenas al azar. Las tipografías se usaron para entrenar y no se distribuyen con la app.
 Los subtítulos y transcripciones que el usuario aporta son texto de terceros que se guarda como cualquier otra lectura. Banana no descarga subtítulos de YouTube.
+
+ACTUALIZACIÓN 0.82
+Ojo 2 reemplaza a Ojo 1: misma clase de red, más ancha, inicio aleatorio, entrenada sólo con texto dibujado por el script del proyecto, ahora con 47 archivos de tipografías abiertas (no se distribuyen con la app). La tabla assets/ojo2/gramas.txt son conteos de secuencias de 1 a 4 caracteres tomados de fuentes Java del compilador ECJ que ya acompañaba al proyecto (Eclipse Public License); es estadística de texto, no un modelo de terceros.

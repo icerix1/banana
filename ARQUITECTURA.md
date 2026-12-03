@@ -1,3 +1,13 @@
+# Banana0.82: Ojo 2, lecturas repetidas, CodeGrams y reglas de sintaxis
+
+CodeEye.load acepta 0x424F4A31 (Ojo 1: 8/16/32 canales, 96 unidades) y 0x424F4A32, que trae los tamaños en la cabecera (Ojo 2: 12/24/48, 128; 137 mil parámetros; assets/ojo2/ojo2.bin). read(): una celda sólo se da por vacía sin consultar la red si su pico es <0,2; la red puede decir «espacio»; una marca tenue con certeza <0,4 se descarta (halo de compresión). Con VIEWS=3 promedia las probabilidades de la celda corrida ±7% del paso. text() conserva toda línea con letras entre la primera y la última leídas con certeza ≥0,6 si su certeza es ≥0,3.
+
+CodeGrams (assets/ojo2/gramas.txt, de model-source/ojo/make_grams.py sobre fuentes de ECJ): conteos de 1 a 4 caracteres; log() interpola de corto a largo con prior 4; decode() es una búsqueda en haz (8) por línea sobre los 5 candidatos de cada celda con peso GRAMS_WEIGHT=0,1 para la tabla. Con peso 0,3 o más empeoraba: los nombres en español no se parecen al código del que se contó.
+
+CodeWords.repair: léxico → agree() (lecturas de ≥3 letras que sólo difieren en letras parecidas se unifican en la más frecuente) → round() (pares de corchetes que la gramática dice que son paréntesis; si hubo ≥2 correcciones y superan a los paréntesis leídos, también los dudosos) → syntax() por línea (números, acentos fuera de textos y comentarios, «l»/«O» sueltas donde va un valor, nombre de una letra en minúscula, «:» final). Todo cambio exige que el carácter nuevo esté entre los candidatos de la celda.
+
+--- Arquitectura previa ---
+
 # Banana0.81: videos (Subtitles, VideoNotes, CodeEye, CodeWords, CodeSight)
 
 Subtitles: parse() reconoce json3 (events/segs), XML (<text start> y <p t>), SRT/WebVTT (ARROW; rolled() quita la repetición de los subtítulos automáticos) y transcripción pegada (STAMP sola en una línea o al inicio); document() arma oraciones «[m:ss] texto.» que cierran en punto, a los 15 s o a los 200 caracteres.
