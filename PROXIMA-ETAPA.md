@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.85: código y habla de un video unidos por tiempo. Sigue pendiente, antes que nada, una prueba real de «mirá conmigo» (0.83–0.85 no se ejecutaron en Android).
+
 Estado tras0.84: escucha por micrófono con el reconocedor del sistema dentro de «mirá conmigo», sin ejecutar en Android. Pendiente: prueba real; audio interno (AudioPlaybackCapture + EXTRA_AUDIO_SOURCE, Android 13+) si la app de video lo permite.
 
 Estado tras0.83: zona de código en ventanas de editor (4 → 56 de 70 cuadros sintéticos), «mirá conmigo» por captura de pantalla y video por dirección, sin ejecutar en Android. Lo primero que hace falta es el resultado de una prueba real de WatchService; después, cuadros de videos reales para medir.

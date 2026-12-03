@@ -1,3 +1,9 @@
+# Banana0.85: código y habla unidos
+
+CodeSight.Reading lleva from/to; screens() los extiende al fundir lecturas de la misma pantalla. said(cues, from, to) junta las frases con inicio en [from−12 s, to+8 s] (hasta 260 caracteres). report(…, heard) las muestra y las agrega a la nota del ejemplo («…, minuto m:ss; mientras se decía: «…»»), de donde LearnedSkills.extract las toma para `words`. WatchService.finish pasa las frases de WatchEars. attach(c, fuente, cues) hace lo mismo a posteriori sobre los ejemplos de CodeBank con esa fuente y un minuto en su nota, y LearnedSkills.refresh actualiza las palabras de las habilidades ya extraídas; VideoNotes.save lo llama al archivar una transcripción bajo el video recién leído.
+
+--- Arquitectura previa ---
+
 # Banana0.84: escucha en WatchService
 
 Manifest: RECORD_AUDIO, FOREGROUND_SERVICE_MICROPHONE, `<queries>` para android.speech.RecognitionService y WatchService con foregroundServiceType mediaProjection|microphone. BananaActivity pide RECORD_AUDIO (pedido 70) antes de la captura si la preferencia `listen` está activa, y sigue cualquiera sea la respuesta. WatchService arranca en primer plano con el tipo micrófono sólo si hay permiso. hear() corre en el hilo principal: usa SpeechRecognizer.createOnDeviceSpeechRecognizer cuando isOnDeviceRecognitionAvailable (API 31+) y si no createSpeechRecognizer; again() lanza ACTION_RECOGNIZE_SPEECH (idioma «es», EXTRA_PREFER_OFFLINE) tras cada resultado o error. WatchEars (sin Android) guarda las frases con su tiempo, descarta vacías y repetidas, y decide ante cada código de error si seguir (silencio y sin coincidencia siempre; ocupado y otros hasta 8 fallos seguidos; cliente hasta 3) o cortar con motivo (permiso, idioma). finish() guarda Subtitles.document(frases) en la biblioteca como «Lo que escuché: …» y agrega WatchEars.summary al informe.

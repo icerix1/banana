@@ -1,3 +1,26 @@
+BANANA0.85 — UNE LO QUE VE CON LO QUE OYE
+
+Hasta0.84, el código que veía en un video y lo que se decía quedaban guardados por separado. Ahora cada bloque de código se guarda junto con lo que se estaba diciendo mientras estaba en pantalla.
+
+PARA QUÉ SIRVE
+En un video, quien explica dice «ahora vamos a invertir una cadena» mientras escribe un método que se llama «rev». Antes Banana no podía saber que ese método invertía nada: el nombre no lo dice. Ahora esa frase queda pegada al método, y «usá lo que aprendiste para invertir "hola"» lo encuentra.
+Es lo mismo que ya hacía con el código de las páginas web, que guarda con la explicación que la página trae antes de cada bloque.
+
+CÓMO SE VE
+• En «qué viste», debajo de cada pantalla de código aparece «Mientras se veía, se decía: …».
+• «Mostrame el ejemplo N» muestra esas palabras arriba del código.
+• Toma lo dicho desde 12 segundos antes de que apareciera el código hasta 8 segundos después de que se fue.
+
+TAMBIÉN SI LA TRANSCRIPCIÓN LLEGA DESPUÉS
+Si miraste un video sin escuchar y más tarde le pasás el enlace y pegás la transcripción («Transcripción: …»), une cada bloque de código de ese video con lo que la transcripción dice en su minuto, y te avisa cuántos unió.
+
+LO QUE ESTO NO ES
+Sigue sin entender qué significa lo que oye ni qué hace el código. Junta dos textos que ocurrieron al mismo tiempo, y después busca por palabras. Si quien explica habla de otra cosa mientras muestra el código, quedan pegadas igual.
+
+No se probó en un teléfono, como todo «mirá conmigo». Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.84 — AHORA TAMBIÉN ESCUCHA MIENTRAS MIRA
 
 «Mirá conmigo https://youtu.be/…» hace ahora dos cosas a la vez: lee el código de la pantalla (como en0.83) y escucha lo que se dice.
