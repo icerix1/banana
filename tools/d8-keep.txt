@@ -1,0 +1,10 @@
+-keep public class com.android.tools.r8.D8 { public static void run(com.android.tools.r8.D8Command); }
+-keep public class com.android.tools.r8.D8Command { public static com.android.tools.r8.D8Command$Builder parse(java.lang.String[], com.android.tools.r8.origin.Origin); }
+-keep public class com.android.tools.r8.D8Command$Builder { public <methods>; }
+-keep public class com.android.tools.r8.BaseCompilerCommand$Builder { public <methods>; }
+-keep public class com.android.tools.r8.BaseCommand$Builder { public <methods>; }
+-keep public class com.android.tools.r8.origin.Origin { public static com.android.tools.r8.origin.Origin unknown(); }
+-keepattributes Exceptions,InnerClasses,Signature,EnclosingMethod
+-dontobfuscate
+-dontwarn **
+-ignorewarnings

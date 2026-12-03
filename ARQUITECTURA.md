@@ -1,3 +1,11 @@
+# Banana0.87: reducción de tamaño de la APK (50,3 MB → 25,7 MB)
+
+Auditoría: se juntaron todos los literales de texto de src y se marcó cada asset sin ningún prefijo literal que lo alcance (no hay getAssets().list en el código). Lo inalcanzable se movió con git mv a model-source/legacy-assets conservando la ruta relativa: pixels2, chat32, chat33, pixels, transformer, background/bank, background/background1.bin y su tarjeta, pixel-v2/{character,vision,props}.bin y tarjetas, pixel22/faces22, custom23. Las pruebas y scripts de entrenamiento antiguos que los leen apuntan ahora ahí.
+
+Jars de herramientas con entradas sin comprimir (ZIP_STORED): android-api.jar y app-api.jar (tools/project_api.py, tools/app_api.py) y boot.jar (reescrito una vez con tools/store_jar.py, mismas entradas y bytes). La APK comprime entonces cada jar entero: android-api 4,69→2,59 MB, boot 0,94→0,51, app-api 1,11→0,88. A cambio la copia extraída en el dispositivo es mayor (android-api 13,7 MB); los límites de JavaProject.api y OnDeviceJava.tool subieron a 20 MB.
+
+d8.jar: tools/libs_dex.py pasa el jar publicado de R8 4.0.63 por R8 mismo (--classfile, reglas en tools/d8-keep.txt, sin renombrar, android.jar como biblioteca) antes de convertirlo a dex; quedan las clases que alcanza com.android.tools.r8.D8 por la API que usa SandboxBuild.modern. 2,63→1,70 MB en la APK. El dex que produce es idéntico al del D8 completo en el ejemplo comparado, y convierte los doce jars de la lista de Maven.
+
 # Banana0.86: bibliotecas publicadas junto al código propio
 
 Tres archivos nuevos en assets/java-tools, cada uno un jar con classes.dex y su *-provenance.json (origen, licencia, SHA-256): javaparser.jar (javaparser-core 3.28.2 + puente propio LibBridge, min-api 24), words.jar (runtime y stemmer español de Snowball + LibWords, min-api 23), d8.jar (R8 4.0.63, sólo se llama a com.android.tools.r8.D8, min-api 26). Los arma tools/libs_dex.py verificando el SHA-256 de cada archivo publicado; los puentes están en tools/libs-src. Como son assets, viajan sin cambios en la reconstrucción de la APK dentro del teléfono.

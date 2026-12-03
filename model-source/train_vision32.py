@@ -21,7 +21,7 @@ for step in range(1,1001):
  if step%200==0:print(step,float(loss),flush=True)
 net.eval()
 with torch.no_grad():accuracy=float((net(TX).argmax(1)==TY).float().mean())
-out=r/'assets/pixel-v2/vision.bin'
+out=r/'model-source/legacy-assets/pixel-v2/vision.bin'
 with out.open('wb') as f:
  f.write(struct.pack('>5i',0x42505632,32,8,12,64))
  for layer in [net.a,net.b,net.c,net.d]:f.write(layer.weight.detach().numpy().astype('>f4').tobytes());f.write(layer.bias.detach().numpy().astype('>f4').tobytes())
@@ -29,4 +29,4 @@ with (r/'model-source/vision32-reference.bin').open('wb') as f:
  f.write(struct.pack('>2i',3,4*32*32))
  with torch.no_grad():
   for x in TX[:3]:f.write(x.numpy().astype('>f4').tobytes());f.write(net(x[None])[0].numpy().astype('>f4').tobytes())
-(r/'assets/pixel-v2/vision-card.json').write_text(json.dumps({'name':'Banana Pixel 2','component':'reference recognizer','external_weights':False,'training_images':len(X),'heldout_images':len(TX),'heldout_accuracy_synthetic_only':accuracy,'classes':['banana','pepino','gato','conejo','robot','perro','oso','zorro','persona'],'limitations':'Recognizes the own synthetic catalog only; not general image understanding or reliable classification of real photos.'},indent=2));print('synthetic accuracy',accuracy,flush=True)
+(r/'model-source/legacy-assets/pixel-v2/vision-card.json').write_text(json.dumps({'name':'Banana Pixel 2','component':'reference recognizer','external_weights':False,'training_images':len(X),'heldout_images':len(TX),'heldout_accuracy_synthetic_only':accuracy,'classes':['banana','pepino','gato','conejo','robot','perro','oso','zorro','persona'],'limitations':'Recognizes the own synthetic catalog only; not general image understanding or reliable classification of real photos.'},indent=2));print('synthetic accuracy',accuracy,flush=True)

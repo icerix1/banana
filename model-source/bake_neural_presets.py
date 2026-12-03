@@ -19,7 +19,7 @@ def render(layers,p,c,side):
   x=torch.cat([p,torch.tensor(c,dtype=torch.float32).expand(side*side,-1)],1)
   for i,(w,b) in enumerate(layers):x=x@w+b;x=torch.relu(x) if i<3 else torch.sigmoid(x)
  return x.numpy().reshape(side,side,-1)
-pixelpath=r/'assets/pixels2/pixel2.bin';layers,side,inputs=load(pixelpath);p=coords(side,[1,2,4,8,16]);out=r/'assets/pixels2/bank';out.mkdir(exist_ok=True)
+pixelpath=r/'model-source/legacy-assets/pixels2/pixel2.bin';layers,side,inputs=load(pixelpath);p=coords(side,[1,2,4,8,16]);out=r/'model-source/legacy-assets/pixels2/bank';out.mkdir(exist_ok=True)
 palette=[0xffd66363,0xff629cdb,0xff72b783,0xffeaca63,0xff42495a,0xffece5dd,0xffe8a3bf,0xffa78ac7,0xffdd9b56,0xff9298a4,0xffa47858]
 defaults=[0xfff8d061,0xff63bc76,0xffdb9b63,0xfff3dce8,0xff8cc8df];count=0
 for kind in range(5):
@@ -30,7 +30,7 @@ for kind in range(5):
     a=render(layers,p,c,side);a[:,:,3][a[:,:,3]<.1]=0
     Image.fromarray(np.floor(a*255+.5).clip(0,255).astype('uint8'),'RGBA').save(out/f'k{kind}-{color:08x}-{access}-{expr}.png');count+=1
 print('sprite presets',count,flush=True)
-bgpath=r/'assets/background/background1.bin';layers,side,inputs=load(bgpath);p=coords(side,[1,2,4,8]);out=r/'assets/background/bank';out.mkdir(exist_ok=True)
+bgpath=r/'model-source/legacy-assets/background/background1.bin';layers,side,inputs=load(bgpath);p=coords(side,[1,2,4,8]);out=r/'model-source/legacy-assets/background/bank';out.mkdir(exist_ok=True)
 # java.util.Random(0).nextFloat(), twice, mapped into [-1,1].
 seed=(0^0x5deece66d)&((1<<48)-1);z=[]
 for _ in range(2):

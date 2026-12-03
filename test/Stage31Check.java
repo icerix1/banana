@@ -20,7 +20,7 @@ public class Stage31Check{
   JSONObject old=seq.json();for(int i=0;i<old.getJSONArray("steps").length();i++)old.getJSONArray("steps").getJSONObject(i).remove("slot");old.remove("camera");old.remove("sound");
   SceneDraft migrated=SceneDraft.read(old.toString());check(migrated.slot(1)==1&&!migrated.sound&&migrated.camera.equals("auto"),"legacy migration");
   SceneDraft clone=parallel.copy();clone.actors.set(1,0);try{SceneDraft.read(clone.json().toString());throw new AssertionError("overlap accepted");}catch(JSONException expected){}
-  PixelGenerator clear=new PixelGenerator(new FileInputStream(root+"/assets/pixels2/pixel2.bin"));check(clear.side==96&&clear.hidden==160,"clear model");
+  PixelGenerator clear=new PixelGenerator(new FileInputStream(root+"/model-source/legacy-assets/pixels2/pixel2.bin"));check(clear.side==96&&clear.hidden==160,"clear model");
   float max=0;try(DataInputStream in=new DataInputStream(new FileInputStream(root+"/model-source/pixel2-reference.bin"))){int rows=in.readInt(),n=in.readInt();for(int i=0;i<rows;i++){float[] input=new float[n];for(int j=0;j<n;j++)input[j]=in.readFloat();float[] actual=clear.forward(input);for(int j=0;j<4;j++)max=Math.max(max,Math.abs(actual[j]-in.readFloat()));}}
   check(max<.0003,"pixel2 parity "+max);
   int[] pixels=clear.render(PixelGenerator.condition(1,0xff629cdb,1,0,0));check(pixels.length==96*96,"native pixels");

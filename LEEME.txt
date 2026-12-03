@@ -1,3 +1,18 @@
+BANANA0.87 — LA MISMA APP, LA MITAD DE PESO
+
+El instalador pasa de 50,3 MB a 25,7 MB. No se quitó ninguna función ni se tocó ningún modelo en uso.
+
+Qué se hizo:
+- Se sacaron del instalador unos 21 MB de archivos de versiones viejas (modelos de dibujo y de chat anteriores, fondos viejos) que el código ya no abría. Siguen guardados en model-source/legacy-assets por si hacen falta para rehacer algo.
+- Las herramientas internas de programar (la lista de Android, la de la propia app y la base de Java) se guardan de otra manera y ocupan casi la mitad dentro del instalador.
+- El conversor D8 se redujo a lo que Banana realmente usa: de 2,6 MB a 1,7 MB, con el mismo resultado.
+
+El costo, dicho claro: la primera vez que se programa dentro del teléfono, la copia de trabajo de la lista de Android ocupa 13,7 MB en vez de 5,4 MB. Una vez instalada, la app completa ocupa parecido a antes menos los 21 MB quitados.
+
+Qué no se hizo: no se bajó la calidad de imágenes ni de modelos, no se recortó la lista de Android y no se comprimió el modelo de chat (se sigue entrenando en el teléfono).
+
+No se probó en un teléfono. Sigue valiendo la advertencia de 0.73 sobre instalar encima de una 0.72 o anterior: hacer copia antes.
+
 BANANA0.86 — BIBLIOTECAS EXTERNAS (NINGUNA ES UN MODELO)
 
 Hasta0.85 todo el código de Banana era propio, salvo los compiladores. Ahora lleva tres bibliotecas publicadas por otros y puede bajar algunas más para los ejemplos. Ninguna es un modelo: los modelos siguen siendo sólo los propios.

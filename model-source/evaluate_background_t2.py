@@ -22,7 +22,7 @@ xy=np.stack([xx.ravel(),yy.ravel()],1).astype('f');p=[xy]
 for freq in [1,2,4,8]:p += [np.sin(xy*np.pi*freq),np.cos(xy*np.pi*freq)]
 p=torch.tensor(np.concatenate(p,1))
 torch.set_num_threads(2);rng=np.random.default_rng(251125)
-models=[load(r/'model-source/fondo1-baseline/background1.bin'),load(r/'assets/background/background1.bin')]
+models=[load(r/'model-source/fondo1-baseline/background1.bin'),load(r/'model-source/legacy-assets/background/background1.bin')]
 errors=[[],[]]
 with torch.no_grad():
  for k in range(30):

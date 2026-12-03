@@ -19,7 +19,7 @@ def render(layers,p,c,side):
   x=torch.cat([p,torch.tensor(c,dtype=torch.float32).expand(side*side,-1)],1)
   for i,(w,b) in enumerate(layers):x=x@w+b;x=torch.relu(x) if i<3 else torch.sigmoid(x)
  return x.numpy().reshape(side,side,-1)
-bgpath=r/'assets/background/background22.bin';layers,side,inputs=load(bgpath);p=coords(side,[1,2,4,8,16]);out=r/'assets/background/bank22';out.mkdir(exist_ok=True)
+bgpath=r/'assets/background/background22.bin';layers,side,inputs=load(bgpath);p=coords(side,[1,2,4,8,16]);out=r/'model-source/legacy-assets/background/bank22';out.mkdir(exist_ok=True)
 seed=(0^0x5deece66d)&((1<<48)-1);z=[]
 for _ in range(2):
  seed=(seed*0x5deece66d+0xb)&((1<<48)-1);z.append((seed>>(48-24))/(1<<24)*2-1)
@@ -29,4 +29,4 @@ for kind in range(5):
   for tree in range(2):
    for phase in range(2):
     c=np.r_[np.eye(5)[kind],night,z,-.7 if phase==0 else .7,tree].astype('f');a=render(layers,p,c,side);rgb=Image.fromarray(np.floor(a[:,:,:3]*255+.5).clip(0,255).astype('uint8'),'RGB').filter(ImageFilter.UnsharpMask(radius=1.1,percent=130,threshold=2));alpha=Image.fromarray(np.where(a[:,:,3]>.5,255,0).astype('uint8'),'L');rgb.save(out/f'k{kind}-{light}-{tree}-{phase}-rgb.png');alpha.convert('RGB').save(out/f'k{kind}-{light}-{tree}-{phase}-mask.png');count+=1
-(r/'assets/background/bank22-provenance.json').write_text(json.dumps({'external_weights':False,'model_sha256':hashlib.sha256(bgpath.read_bytes()).hexdigest(),'presets':count,'postprocessing':'Unsharp filter on own neural RGB; threshold of own neural foreground mask. Fog is explicit at runtime.'},indent=2));print('DONE_BACKGROUND_BANK',count,flush=True)
+(r/'model-source/legacy-assets/background/bank22-provenance.json').write_text(json.dumps({'external_weights':False,'model_sha256':hashlib.sha256(bgpath.read_bytes()).hexdigest(),'presets':count,'postprocessing':'Unsharp filter on own neural RGB; threshold of own neural foreground mask. Fog is explicit at runtime.'},indent=2));print('DONE_BACKGROUND_BANK',count,flush=True)

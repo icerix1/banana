@@ -1,6 +1,6 @@
 package com.bananalab.lite;
 import org.json.*;import java.io.*;import java.nio.file.*;import java.util.*;import java.util.zip.*;
-/** Banana 0.86: published libraries beside the own code. JavaParser reads the structure of Java text, Snowball gives the root of Spanish words, D8 converts compiled
+/** Banana 0.86 (D8 reduced in 0.87): published libraries beside the own code. JavaParser reads the structure of Java text, Snowball gives the root of Spanish words, D8 converts compiled
  *  examples (lambdas, method references, libraries) and a fixed list of Maven Central libraries can be brought for examples that import them. None is a model.
  *  The three bridges are found in the class path here (sdk/libs, made by tools/libs_dex.py); on the phone they are loaded from the packaged archives. */
 public final class Stage93LibrariesCheck{

@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.87: APK de 25,7 MB (assets sin uso movidos a model-source/legacy-assets, jars de herramientas sin compresión interna, D8 reducido con R8). Lo que queda grande: java-tools 8,1 MB, pixel-v2 3,5, lector3 3,4, chat34 3,1. Posibles pasos siguientes, no hechos: recortar android-api a los paquetes más usados, guardar pesos en 16 bits donde no se entrena, bajar D8 a pedido en vez de llevarlo. Pendiente: probar en Android.
+
 Estado tras0.86: JavaParser, Snowball y D8 integrados por reflexión con respaldo al camino anterior; lista fija de bibliotecas de Maven Central para ejemplos; EPUB/.docx/.odt; escucha apagada salvo pedido. Pendiente: ejecutar en Android la carga de los tres jars (DexClassLoader), D8 dentro de ART y el paso del dex por descriptor al proceso aislado; reindexar la biblioteca de lecturas con raíces de palabras (hoy rompe 10 suites porque el índice en disco usa las formas anteriores); un compilador de Java más nuevo que ECJ 4.6.1 para switch con flechas e instanceof con patrón; recursos internos de las bibliotecas en el proceso aislado.
 
 Estado tras0.85: código y habla de un video unidos por tiempo. Sigue pendiente, antes que nada, una prueba real de «mirá conmigo» (0.83–0.85 no se ejecutaron en Android).

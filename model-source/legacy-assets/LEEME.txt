@@ -1,0 +1,5 @@
+Archivos que hasta Banana0.86 viajaban dentro de la APK y que el código de la app ya no abre: modelos de versiones anteriores
+(chat32, chat33, pixel1, pixel2, banana-t1, character, vision, props, faces22, background1, custom23) y los bancos de imágenes con
+que se entrenaron (pixels2/bank, background/bank). Se conservan acá, fuera de la APK, porque los scripts de model-source y
+algunas pruebas antiguas (Stage31Check, Stage32Check, Stage33ModelsCheck) los usan y porque documentan el origen de los modelos
+actuales. Las rutas son las mismas que tenían bajo assets/.

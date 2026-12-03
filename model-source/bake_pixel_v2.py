@@ -2,7 +2,7 @@
 from pathlib import Path
 import torch,numpy as np,struct,json,hashlib,time
 from PIL import Image
-torch.set_num_threads(2);r=Path(__file__).resolve().parents[1];path=r/'assets/pixel-v2/character.bin'
+torch.set_num_threads(2);r=Path(__file__).resolve().parents[1];path=r/'model-source/legacy-assets/pixel-v2/character.bin'
 with path.open('rb') as f:
  magic,inputs,h,out,side=struct.unpack('>5i',f.read(20));layers=[]
  for i in range(4):
