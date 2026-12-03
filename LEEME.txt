@@ -1,3 +1,34 @@
+BANANA0.84 — AHORA TAMBIÉN ESCUCHA MIENTRAS MIRA
+
+«Mirá conmigo https://youtu.be/…» hace ahora dos cosas a la vez: lee el código de la pantalla (como en0.83) y escucha lo que se dice.
+
+CÓMO FUNCIONA
+• La primera vez Android te pide dos permisos: micrófono y captura de pantalla.
+• Dejá que el video suene por el parlante, a buen volumen. Con auriculares no escucha nada.
+• Va guardando cada frase con el momento en que la oyó.
+• Al terminar («Dejar de mirar» en el aviso, o a los 25 minutos), «qué viste» muestra el código que leyó y un resumen de lo que escuchó. Lo escuchado queda en la biblioteca con sus tiempos, igual que una transcripción: después preguntás normalmente.
+• Si no querés que escuche: «mirá conmigo https://… sin escuchar».
+• «Escuchá conmigo» o «escuchá y mirá este video: …» hacen lo mismo que «mirá conmigo».
+
+QUIÉN ESCUCHA: NO ES BANANA
+El reconocimiento de voz lo hace el reconocedor que trae tu teléfono (de Google o del fabricante). Es la primera pieza de Banana que no es propia: Banana sólo recibe el texto.
+• Si tu teléfono tiene reconocimiento dentro del aparato (Android 12 o posterior, según el modelo), usa ese y el informe lo dice.
+• Si no, usa el reconocedor común, que puede enviar el audio a su servicio en internet. El informe también lo dice. Banana le pide que trabaje sin conexión, pero no todos los teléfonos lo respetan.
+• Mientras escucha, el micrófono oye todo lo que suene cerca, no sólo el video.
+
+QUÉ ESPERAR
+• Se equivoca, sobre todo con términos técnicos, nombres de código, música de fondo o voces rápidas.
+• Algunos teléfonos hacen un sonido cada vez que el reconocedor vuelve a escuchar; no lo puedo evitar.
+• Si el reconocedor falla varias veces seguidas, deja de escuchar, sigue mirando y te dice por qué.
+• Para videos de YouTube que tienen transcripción, pegarla («Transcripción: …») sigue dando mejor texto que escuchar.
+
+SIN PROBAR EN UN TELÉFONO
+Nada de la escucha corrió en Android: el pedido de micrófono, el reconocedor, el reinicio frase a frase. Lo que sí está probado es qué hace Banana con lo que el reconocedor devuelve y con sus errores. Junto con «mirá conmigo» de0.83, es lo que más necesita una prueba real.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.83 — VE LOS VIDEOS DE LOS ENLACES Y LEE CÓDIGO DENTRO DE UNA VENTANA DE EDITOR
 
 1. «MIRÁ CONMIGO»: VE EL VIDEO MIENTRAS LO REPRODUCÍS

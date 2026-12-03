@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.84: escucha por micrófono con el reconocedor del sistema dentro de «mirá conmigo», sin ejecutar en Android. Pendiente: prueba real; audio interno (AudioPlaybackCapture + EXTRA_AUDIO_SOURCE, Android 13+) si la app de video lo permite.
+
 Estado tras0.83: zona de código en ventanas de editor (4 → 56 de 70 cuadros sintéticos), «mirá conmigo» por captura de pantalla y video por dirección, sin ejecutar en Android. Lo primero que hace falta es el resultado de una prueba real de WatchService; después, cuadros de videos reales para medir.
 
 Estado tras0.82: capturas enteras sin error 72/80 (tipografías vistas), 52/80 (no vistas de desarrollo), 59/80 (siete nuevas), 60/60 (Roboto Mono y Cousine). Falta lo mismo que en0.81: cuadros de videos reales, editores con barras y paneles, ligaduras, y usar el compilador para elegir entre candidatos.

@@ -1,3 +1,9 @@
+# Banana0.84: escucha en WatchService
+
+Manifest: RECORD_AUDIO, FOREGROUND_SERVICE_MICROPHONE, `<queries>` para android.speech.RecognitionService y WatchService con foregroundServiceType mediaProjection|microphone. BananaActivity pide RECORD_AUDIO (pedido 70) antes de la captura si la preferencia `listen` está activa, y sigue cualquiera sea la respuesta. WatchService arranca en primer plano con el tipo micrófono sólo si hay permiso. hear() corre en el hilo principal: usa SpeechRecognizer.createOnDeviceSpeechRecognizer cuando isOnDeviceRecognitionAvailable (API 31+) y si no createSpeechRecognizer; again() lanza ACTION_RECOGNIZE_SPEECH (idioma «es», EXTRA_PREFER_OFFLINE) tras cada resultado o error. WatchEars (sin Android) guarda las frases con su tiempo, descarta vacías y repetidas, y decide ante cada código de error si seguir (silencio y sin coincidencia siempre; ocupado y otros hasta 8 fallos seguidos; cliente hasta 3) o cortar con motivo (permiso, idioma). finish() guarda Subtitles.document(frases) en la biblioteca como «Lo que escuché: …» y agrega WatchEars.summary al informe.
+
+--- Arquitectura previa ---
+
 # Banana0.83: zona de código, lectura en paralelo, video por dirección y WatchService
 
 CodeEye.region(gray,w,h,clean): mosaicos de lado max(8, min(w,h)/48) con su gris mediano; mayor componente conexa de mosaicos de gris parecido (≤4 con el vecino, ≤8 con la semilla); la zona son las filas y columnas donde esa componente ocupa al menos la mitad de su máximo. Con `clean`, los bloques macizos (≥5×5 mosaicos, 70% llenos) de mosaicos ajenos y «ocupados» (≥45% de puntos lejos del fondo) se pintan con el fondo: fotos y cámara. lines() recorta, busca la grilla y, si no hay, prueba con la imagen entera. read() reparte las filas en el pool de Lector.judges(); row() sólo repite la lectura (VIEWS) si la certeza del primer vistazo es <0,985. CodeWords.Cell.could() (≥0,01) condiciona las reglas de sintaxis.

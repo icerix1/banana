@@ -1,0 +1,7 @@
+# Validación Banana0.84
+
+76 suites host aprobadas (nueva: `Stage92WatchEarsCheck`). APK firmada con el mismo certificado. **No se ejecutó en emulador ni en dispositivo.**
+
+`Stage92WatchEarsCheck`: frases guardadas con su tiempo, sin vacías ni repetidas, con tope; el documento resultante tiene el formato de transcripción con minutos; cincuenta silencios y «sin coincidencia» seguidos no detienen ni cuentan; falta de permiso e idioma no disponible detienen de inmediato con su motivo; fallos de red detienen al octavo; un acierto borra la cuenta; reconocedor ocupado se reintenta; el resumen dice cuántas frases, hasta qué minuto, si el reconocimiento fue dentro del aparato o pudo salir a internet, y que no es propio; los tres motivos de no haber escuchado; el pedido anuncia la escucha, de quién es el reconocedor y el permiso de micrófono; «sin escuchar» la desactiva y lo dice.
+
+No ejecutado: el pedido de permiso de micrófono en `BananaActivity`, el servicio en primer plano con tipo micrófono, `SpeechRecognizer` (creación, escucha, reinicio tras cada frase, cancelación) y el guardado de lo escuchado al terminar. Riesgos: en Android 14/15 el servicio con tipo micrófono exige el permiso ya concedido y la app visible al arrancar (se arranca desde la actividad, justo después del permiso); reconocedores que no admiten escucha continua o que emiten un tono en cada reinicio; el micrófono captando poco del parlante del propio teléfono; fabricantes sin reconocedor instalado.

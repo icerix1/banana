@@ -69,3 +69,6 @@ Los subtítulos y transcripciones que el usuario aporta son texto de terceros qu
 
 ACTUALIZACIÓN 0.82
 Ojo 2 reemplaza a Ojo 1: misma clase de red, más ancha, inicio aleatorio, entrenada sólo con texto dibujado por el script del proyecto, ahora con 47 archivos de tipografías abiertas (no se distribuyen con la app). La tabla assets/ojo2/gramas.txt son conteos de secuencias de 1 a 4 caracteres tomados de fuentes Java del compilador ECJ que ya acompañaba al proyecto (Eclipse Public License); es estadística de texto, no un modelo de terceros.
+
+ACTUALIZACIÓN 0.84
+Por primera vez Banana usa un componente que no es propio para entender algo: al «mirar con vos», lo que se dice lo transcribe el reconocedor de voz del sistema Android (de Google o del fabricante del teléfono), a pedido del usuario y con su permiso de micrófono. Banana no incluye ni entrena ese reconocedor: sólo recibe texto. Según el dispositivo, ese servicio puede procesar el audio en el aparato o enviarlo a internet; Banana prefiere el reconocimiento dentro del aparato cuando existe e informa cuál se usó. Con «sin escuchar» la función no se usa, y el resto de la app sigue sin depender de modelos ajenos.
