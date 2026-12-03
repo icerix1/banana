@@ -1,3 +1,13 @@
+# Banana0.83: zona de código, lectura en paralelo, video por dirección y WatchService
+
+CodeEye.region(gray,w,h,clean): mosaicos de lado max(8, min(w,h)/48) con su gris mediano; mayor componente conexa de mosaicos de gris parecido (≤4 con el vecino, ≤8 con la semilla); la zona son las filas y columnas donde esa componente ocupa al menos la mitad de su máximo. Con `clean`, los bloques macizos (≥5×5 mosaicos, 70% llenos) de mosaicos ajenos y «ocupados» (≥45% de puntos lejos del fondo) se pintan con el fondo: fotos y cámara. lines() recorta, busca la grilla y, si no hay, prueba con la imagen entera. read() reparte las filas en el pool de Lector.judges(); row() sólo repite la lectura (VIEWS) si la certeza del primer vistazo es <0,985. CodeWords.Cell.could() (≥0,01) condiciona las reglas de sintaxis.
+
+CodeSight: parse() distingue file (dirección que termina en extensión de video → remote(): MediaMetadataRetriever.setDataSource(url) y el mismo muestreo de cuadros), watch (cualquier otro enlace o ninguno, con verbo «mirá»), page (VideoNotes.pendingVideo, que PageReader.fetch llena con videoSource() al leer una página con <video>/<source> de archivo https), seen y stop. watch responde con modo knowledge_watch; BananaActivity pide MediaProjectionManager.createScreenCaptureIntent() (pedido 69, atendido antes del filtro general de onActivityResult), arranca WatchService con el resultado y abre el enlace con ACTION_VIEW.
+
+WatchService (foregroundServiceType mediaProjection; permiso FOREGROUND_SERVICE_MEDIA_PROJECTION): startForeground antes de getMediaProjection; registerCallback antes de createVirtualDisplay; ImageReader RGBA_8888 con lado mayor ≤1280; cada 3 s toma la última imagen, la saltea si una suma de puntos muestreados no cambió, y la lee con CodeSight.read; ante un giro redimensiona el display virtual. finish() (botón del aviso, «dejá de mirar», 25 minutos, 300 lecturas o fin de la proyección) arma el informe con CodeSight.screens/report, lo guarda en prefs banana-watch y deja un aviso final. No guarda imágenes.
+
+--- Arquitectura previa ---
+
 # Banana0.82: Ojo 2, lecturas repetidas, CodeGrams y reglas de sintaxis
 
 CodeEye.load acepta 0x424F4A31 (Ojo 1: 8/16/32 canales, 96 unidades) y 0x424F4A32, que trae los tamaños en la cabecera (Ojo 2: 12/24/48, 128; 137 mil parámetros; assets/ojo2/ojo2.bin). read(): una celda sólo se da por vacía sin consultar la red si su pico es <0,2; la red puede decir «espacio»; una marca tenue con certeza <0,4 se descarta (halo de compresión). Con VIEWS=3 promedia las probabilidades de la celda corrida ±7% del paso. text() conserva toda línea con letras entre la primera y la última leídas con certeza ≥0,6 si su certeza es ≥0,3.

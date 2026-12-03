@@ -1,7 +1,7 @@
 {
  "screensExactlyRight": 52,
  "characters": 20708,
- "secondsPerScreenHostJvm": 0.6126249948,
+ "secondsPerScreenHostJvm": 0.2476576751125,
  "characterAccuracy": 0.9969094069924667,
  "noGridFound": 0,
  "screens": 80,
@@ -24,7 +24,7 @@
  "seenFonts": {
   "screensExactlyRight": 72,
   "characters": 20527,
-  "secondsPerScreenHostJvm": 0.7393377272625,
+  "secondsPerScreenHostJvm": 0.23985847743750002,
   "characterAccuracy": 0.9966385735860087,
   "noGridFound": 0,
   "screens": 80,
@@ -165,20 +165,20 @@
   }
  },
  "newFontsUsedToWriteTwoRules": {
-  "screensExactlyRight": 59,
+  "screensExactlyRight": 58,
   "characters": 19419,
-  "secondsPerScreenHostJvm": 0.7027313403125001,
-  "characterAccuracy": 0.9486585303053711,
+  "secondsPerScreenHostJvm": 0.22608240725,
+  "characterAccuracy": 0.9484525464751017,
   "noGridFound": 0,
   "screens": 80,
-  "linesExactlyRight": 769,
-  "characterErrors": 997,
+  "linesExactlyRight": 767,
+  "characterErrors": 1001,
   "lines": 855,
   "byFont": {
    "B612Mono-Regular.ttf": {
     "screens": 12,
-    "characterAccuracy": 0.9962,
-    "screensExactlyRight": 6
+    "characterAccuracy": 0.995,
+    "screensExactlyRight": 5
    },
    "ChivoMono.ttf": {
     "screens": 12,
@@ -215,7 +215,7 @@
  "untouchedFonts": {
   "screensExactlyRight": 60,
   "characters": 15191,
-  "secondsPerScreenHostJvm": 0.7197299473666666,
+  "secondsPerScreenHostJvm": 0.23275002921666665,
   "characterAccuracy": 1,
   "noGridFound": 0,
   "screens": 60,
@@ -250,5 +250,95 @@
    "screensExactlyRight": 34,
    "screens": 80
   }
+ },
+ "editorWindows": {
+  "screensExactlyRight": 56,
+  "characters": 17589,
+  "secondsPerScreenHostJvm": 0.27285731501428573,
+  "characterAccuracy": 0.9819205185058844,
+  "noGridFound": 1,
+  "screens": 70,
+  "linesExactlyRight": 707,
+  "characterErrors": 318,
+  "lines": 756,
+  "byFont": {
+   "Cousine-Regular.ttf": {
+    "screens": 10,
+    "characterAccuracy": 1.0,
+    "screensExactlyRight": 10
+   },
+   "FiraMono-Regular.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9919,
+    "screensExactlyRight": 9
+   },
+   "OxygenMono-Regular.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9792,
+    "screensExactlyRight": 9
+   },
+   "PTM55FT.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9996,
+    "screensExactlyRight": 9
+   },
+   "RobotoMono.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9286,
+    "screensExactlyRight": 8
+   },
+   "SourceCodePro.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9813,
+    "screensExactlyRight": 2
+   },
+   "UbuntuMono-Regular.ttf": {
+    "screens": 10,
+    "characterAccuracy": 0.9987,
+    "screensExactlyRight": 9
+   }
+  },
+  "bySidebar": {
+   "False": {
+    "screens": 40,
+    "characterAccuracy": 0.9893,
+    "screensExactlyRight": 33
+   },
+   "True": {
+    "screens": 30,
+    "characterAccuracy": 0.9711,
+    "screensExactlyRight": 23
+   }
+  },
+  "byCamera": {
+   "False": {
+    "screens": 43,
+    "characterAccuracy": 0.9897,
+    "screensExactlyRight": 33
+   },
+   "True": {
+    "screens": 27,
+    "characterAccuracy": 0.968,
+    "screensExactlyRight": 23
+   }
+  },
+  "byScale": {
+   "0.75": {
+    "screens": 19,
+    "characterAccuracy": 0.9505,
+    "screensExactlyRight": 15
+   },
+   "0.84": {
+    "screens": 17,
+    "characterAccuracy": 0.9988,
+    "screensExactlyRight": 14
+   },
+   "1": {
+    "screens": 34,
+    "characterAccuracy": 0.9902,
+    "screensExactlyRight": 27
+   }
+  },
+  "note": "70 cuadros sintéticos de 1280×720 (algunos reducidos a 84% o 75%) con forma de ventana de editor: barra de título, pestañas, panel lateral con nombres de archivo en letra de ancho variable, barra de estado y, en 27, un recuadro de cámara. Siete tipografías con las que el lector anda bien en capturas simples. Antes de 0.83: 4 de 70 perfectas y 40 sin grilla."
  }
 }

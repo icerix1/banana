@@ -1,3 +1,44 @@
+BANANA0.83 — VE LOS VIDEOS DE LOS ENLACES Y LEE CÓDIGO DENTRO DE UNA VENTANA DE EDITOR
+
+1. «MIRÁ CONMIGO»: VE EL VIDEO MIENTRAS LO REPRODUCÍS
+Decile «mirá conmigo https://youtu.be/…» (o «mirá este video: …», o sólo «mirá la pantalla»).
+• Te explica qué va a hacer y Android te pide permiso para capturar la pantalla.
+• Abre el video. Vos lo reproducís, en pantalla completa y buena calidad.
+• Cada 3 segundos mira la pantalla y lee el código que aparezca. Saltea los momentos en que nada cambió. Si girás el teléfono, se adapta.
+• Mientras mira hay un aviso fijo con el botón «Dejar de mirar». Corta sola a los 25 minutos. También vale «dejá de mirar».
+• Al terminar te avisa. Volvé a Banana y decí «qué viste»: muestra cada pantalla de código con su minuto y guarda como ejemplo lo que parece Java.
+Qué tenés que saber:
+• No descarga nada del sitio del video. YouTube prohíbe descargar sus videos igual que sus subtítulos; esto es otra cosa: mira lo que tu teléfono ya está mostrando, como una captura de pantalla repetida.
+• Mientras está activa ve TODO lo que haya en pantalla, no sólo el video: si cambiás a otra app, también la ve. Sólo guarda el texto de código que lee, nunca las imágenes.
+• Sirve con cualquier app o sitio de video. Lo que una app protege contra capturas se ve negro.
+• No escucha: lo que se dice sigue entrando por la transcripción (ver0.81).
+
+2. VIDEOS QUE SÍ PUEDE VER SOLA
+• Un enlace directo a un archivo de video (.mp4, .webm, .m4v, .mov): «mirá https://sitio.com/clase1.mp4». Lee hasta 40 cuadros directo desde esa dirección, sin guardar el archivo.
+• Una página que trae su propio video (no un reproductor incrustado de otro sitio): al leerla te avisa «La página trae un video…» y con «mirá ese video» lo lee.
+«Leé https://…» sigue siendo leer la página; «mirá …» es ver el video.
+
+3. LEE CÓDIGO DENTRO DE UNA VENTANA DE EDITOR
+Hasta ahora sólo acertaba si la imagen era casi sólo código. En un video real el código está dentro de una ventana con panel de archivos, pestañas, barra de estado y a veces la cámara de quien explica. Ahora primero busca la zona de código (la mayor superficie de un mismo fondo) y tapa lo que sea una foto.
+Medido en 70 cuadros con forma de ventana de editor: antes 4 perfectos y 40 donde no encontraba nada; ahora 56 perfectos (98 de cada 100 letras). Con recuadro de cámara: 23 de 27.
+Las capturas simples dan lo mismo que en0.82.
+
+4. MÁS RÁPIDO Y REGLAS MÁS PRUDENTES
+• Lee las líneas en paralelo y sólo mira tres veces las letras dudosas: 0,25 segundos por captura en la PC (antes 0,7).
+• Las reglas de Java ya no corrigen una letra si el ojo no le daba al menos una chance en cien a la alternativa. Costo medido: una captura perfecta menos en las tipografías nuevas (58 de 80 en vez de 59).
+
+LO QUE NO SE RESOLVIÓ
+• Tipografías raras o decorativas siguen fallando; no encontré cómo arreglarlo sin entrenar con ellas.
+• «Mirá conmigo» depende de que la letra del video se vea grande: en un teléfono, un video de un editor a pantalla completa suele tener letra chica.
+• Los cuadros de prueba siguen siendo dibujados por mí. No hay un solo cuadro de video real en las mediciones.
+
+SIN PROBAR EN UN TELÉFONO (ES MUCHO ESTA VEZ)
+Todo «mirá conmigo»: el permiso de captura, el servicio en segundo plano, el giro de pantalla, el aviso y el corte. También abrir un video desde su dirección. Son partes de Android que no existen en mi entorno; están escritas siguiendo las reglas de Android 14 y 15, pero es lo más probable que falle en la primera prueba. Si falla, decime exactamente qué pasó.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.82 — LEE MUCHO MEJOR EL CÓDIGO DE UNA CAPTURA
 
 Mismos comandos que en0.81 («leé el código de una imagen», «leé el código de un video»). Cambió qué tan seguido una captura sale entera sin errores.

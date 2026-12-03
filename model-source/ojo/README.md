@@ -24,3 +24,7 @@ Tres corridas anteriores se descartaron y explican el diseño: con la celda sola
 `make_grams.py carpeta_java salida.txt 3` produce la tabla de secuencias que usa `CodeGrams.java`.
 
 Capturas enteras sin error con `CodeEyeReport` (lecturas triples, tabla con peso 0,1 y reglas de `CodeWords`): 72/80 en tipografías vistas, 52/80 en las apartadas, 59/80 en siete nuevas, 60/60 en Roboto Mono y Cousine. Detalle en `test/resources/ojo2-report.json`.
+
+## Ventanas de editor (0.83)
+
+`make_frames.py tipografias/ salida/ 70 5` dibuja cuadros de 1280×720 con barra de título, pestañas, panel lateral, barra de estado y a veces un recuadro de cámara. Con `CodeEye.region`: 56 de 70 cuadros sin error (antes 4, y 40 sin grilla). El modelo no cambió.
