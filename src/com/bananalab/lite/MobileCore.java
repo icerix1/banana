@@ -22,7 +22,8 @@ final class MobileCore{
   BananaEngine.Result invented=Inventor.handle(c,message);if(invented!=null)return invented;BananaEngine.Result skilled=LearnedSkills.handle(c,message);if(skilled!=null)return skilled;
   BananaEngine.Result coder=SelfCoder.handle(c,message);if(coder!=null)return coder;
   BananaEngine.Result examples=CodeBank.handle(c,message);if(examples!=null)return examples;BananaEngine.Result crawling=CrawlJob.handle(c,message);if(crawling!=null)return crawling;
-  BananaEngine.Result notebook=KnowledgeNotebook.handle(c,message);if(notebook!=null)return notebook;
+  BananaEngine.Result video=VideoNotes.handle(c,message);if(video!=null)return video;BananaEngine.Result sight=CodeSight.handle(c,message);if(sight!=null)return sight;
+  BananaEngine.Result notebook=KnowledgeNotebook.handle(c,message);if(notebook!=null){String about=VideoNotes.takeNotice();if(about!=null&&notebook.text!=null&&!notebook.text.startsWith("No "))notebook.text+="\n\n"+about;return notebook;}
   BananaEngine.Result general=GeneralSourceChat.handle(c,message);if(general!=null)return general;
   BananaEngine.Result improvement=ImprovementFlow.handle(c,message);if(improvement!=null)return improvement;
   BananaEngine.Result training=NeuralTraining.handle(c,message);if(training!=null)return training;

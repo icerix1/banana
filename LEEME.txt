@@ -1,3 +1,41 @@
+BANANA0.81 — APRENDE DE VIDEOS: LO QUE SE DICE, LO QUE TRAE LA PÁGINA Y EL CÓDIGO QUE SE VE
+
+Banana no mira un video como una persona. Aprende de tres cosas que el video trae, cada una por su camino.
+
+1. LO QUE SE DICE (subtítulos y transcripciones)
+Lee SRT, WebVTT y los formatos de subtítulos de los sitios de video, y también una transcripción pegada como la muestra YouTube (el tiempo en una línea, el texto en la siguiente). Guarda cada frase con su minuto: «[2:15] una clase es un molde para crear objetos.» Después preguntás normalmente y la oración que cita trae el minuto.
+Cómo dárselos:
+• Pegá la transcripción empezando con «Transcripción:» (o «Subtítulos:»). Admite textos largos.
+• «Importá subtítulos» abre el selector para un archivo .srt o .vtt.
+• Un enlace directo a un archivo .vtt o .srt se lee como cualquier enlace.
+• Si una página trae un video con subtítulos propios (la etiqueta de subtítulos del reproductor), los suma sola al leer la página, español primero.
+Si pegás la transcripción después de pasarle el enlace del video (hasta media hora después), la guarda bajo ese video.
+
+IMPORTANTE SOBRE YOUTUBE
+YouTube no permite que un programa baje los subtítulos: lo prohíbe en su archivo robots.txt, que Banana respeta desde siempre, y en sus condiciones de uso. Por eso NO los descarga sola, aunque te había dicho que lo iba a intentar. Lo que hace con un enlace de YouTube es guardar lo que la página sí muestra (ver punto 2) y explicarte cómo pasarle la transcripción: en el video, «…más» → «Mostrar transcripción», copiar y pegar.
+Además, YouTube a veces no muestra la página a programas (pide iniciar sesión). En ese caso te lo dice y podés pegar la transcripción igual.
+
+2. LO QUE TRAE LA PÁGINA DEL VIDEO
+Con un enlace de YouTube (watch, youtu.be, shorts) guarda: título, canal, duración, la descripción completa y los capítulos con sus tiempos. Los enlaces de la descripción quedan disponibles para el recorrido: «leé https://youtu.be/… y sus subenlaces» los sigue. Si la descripción trae un bloque de Java, lo guarda como ejemplo.
+
+3. EL CÓDIGO QUE SE VE EN PANTALLA (Ojo 1, modelo propio nuevo)
+• «Leé el código de una imagen»: elegís una captura de pantalla y transcribe el código.
+• «Leé el código de un video»: elegís un archivo de video del teléfono; mira hasta 40 cuadros repartidos en toda su duración, separa las distintas pantallas de código (si el código se va escribiendo, se queda con la versión más completa) y te las muestra con su minuto.
+Lo que parece Java lo guarda como ejemplo, junto a los de las páginas: después valen «probá el ejemplo N», las habilidades y el inventor.
+Para un video de YouTube: sacá capturas de los momentos con código, o usá el archivo del video si lo tenés.
+Qué tan bien lee, medido en 80 capturas de un editor con tipografías que nunca vio: 97 de cada 100 letras bien; 63 de cada 100 líneas sin ningún error; 12 de 80 capturas enteras perfectas. Con tipografías que sí vio: 98 letras, 78 líneas, 34 de 80.
+En la práctica: casi siempre vas a tener que corregir alguna letra antes de que compile. Los errores típicos son i con j o 1, la l con 1, y mayúsculas con minúsculas de igual forma.
+Límites: sólo lee letras de ancho fijo (las de los editores de código), derechas y nítidas. No lee fotos torcidas de una pantalla, texto común de ancho variable, letra chica en video de baja resolución, ni tipografías con ligaduras activadas (símbolos como -> o != unidos). No escucha el audio. Las capturas de prueba son dibujadas por mí, no cuadros de videos reales: en video real va a rendir menos.
+
+«¿PODÉS VER VIDEOS?» explica todo esto dentro de la app.
+
+SIN PROBAR EN UN TELÉFONO
+Elegir la imagen o el video, extraer los cuadros y la lectura dentro de Android. El reconocimiento y los subtítulos sí están probados acá.
+
+Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.80 — TODOS LOS SUBENLACES POSIBLES Y CLASES QUE SE COMPLETAN ENTRE PÁGINAS
 
 1. RECORRE MUCHO MÁS

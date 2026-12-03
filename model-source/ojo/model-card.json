@@ -1,0 +1,148 @@
+{
+ "name": "Banana Ojo 1",
+ "external_weights": false,
+ "initialization": "random",
+ "parameters": 71368,
+ "classes": 104,
+ "cell": [
+  48,
+  24
+ ],
+ "training": "texto renderizado con tipografías monoespaciadas abiertas (Google Fonts, DejaVu, Liberation, FreeFont, JetBrains Mono) sobre líneas del propio código de Banana y cadenas al azar; ninguna imagen ajena",
+ "training_fonts": [
+  "AnonymousPro-Regular.ttf",
+  "AzeretMono.ttf",
+  "CascadiaCode.ttf",
+  "CourierPrime-Regular.ttf",
+  "DMMono-Regular.ttf",
+  "FiraCode.ttf",
+  "IBMPlexMono-Regular.ttf",
+  "Inconsolata.ttf",
+  "MartianMono.ttf",
+  "NotoSansMono.ttf",
+  "OverpassMono.ttf",
+  "RedHatMono.ttf",
+  "ShareTechMono-Regular.ttf",
+  "SometypeMono.ttf",
+  "SpaceMono-Regular.ttf",
+  "VictorMono.ttf",
+  "DejaVuSansMono.ttf",
+  "DejaVuSansMono-Bold.ttf",
+  "LiberationMono-Regular.ttf",
+  "LiberationMono-Bold.ttf",
+  "FreeMono.ttf",
+  "JetBrainsMono-Regular.ttf",
+  "JetBrainsMono-Medium.ttf",
+  "JetBrainsMono-Light.ttf",
+  "JetBrainsMono-Bold.ttf"
+ ],
+ "held_out_fonts": [
+  "SourceCodePro.ttf",
+  "UbuntuMono-Regular.ttf"
+ ],
+ "glyphs_seen": 8958794,
+ "accuracy_seen_fonts": 0.9677419066429138,
+ "accuracy_held_out_fonts": 0.9481000900268555,
+ "top_confusions_held_out": [
+  [
+   "i→j",
+   140
+  ],
+  [
+   "1→l",
+   35
+  ],
+  [
+   "í→i",
+   23
+  ],
+  [
+   "e→c",
+   19
+  ],
+  [
+   "5→S",
+   14
+  ],
+  [
+   "O→o",
+   14
+  ],
+  [
+   "C→c",
+   12
+  ],
+  [
+   "i→1",
+   12
+  ],
+  [
+   "W→w",
+   10
+  ],
+  [
+   "S→s",
+   9
+  ],
+  [
+   "~→-",
+   9
+  ],
+  [
+   "c→ ",
+   9
+  ],
+  [
+   "P→p",
+   7
+  ],
+  [
+   "!→|",
+   7
+  ],
+  [
+   ".→ ",
+   6
+  ],
+  [
+   "G→C",
+   6
+  ],
+  [
+   "X→x",
+   6
+  ],
+  [
+   "s→S",
+   5
+  ],
+  [
+   ";→ ",
+   5
+  ],
+  [
+   "i→ ",
+   5
+  ],
+  [
+   "c→C",
+   5
+  ],
+  [
+   "f→ ",
+   5
+  ],
+  [
+   "V→v",
+   5
+  ],
+  [
+   "m→n",
+   5
+  ],
+  [
+   "i→í",
+   5
+  ]
+ ]
+}

@@ -1,0 +1,18 @@
+  1 public static int fibonacci(int n) {
+  2     int a = 0, b = 1;
+  3     while (n-- > 0) {
+  4         int t = a + b;
+  5         a = b;
+  6         b = t;
+  7     }
+  8     return a;
+  9 }
+ 10 
+ 11 // Devuelve true si el numero es primo
+ 12 public static boolean primo(int n) {
+ 13     if (n < 2) return false;
+ 14     for (int d = 2; d * d <= n; d++) {
+ 15         if (n % d == 0) return false;
+ 16     }
+ 17     return true;
+ 18 }

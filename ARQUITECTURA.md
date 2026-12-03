@@ -1,3 +1,17 @@
+# Banana0.81: videos (Subtitles, VideoNotes, CodeEye, CodeWords, CodeSight)
+
+Subtitles: parse() reconoce json3 (events/segs), XML (<text start> y <p t>), SRT/WebVTT (ARROW; rolled() quita la repetición de los subtítulos automáticos) y transcripción pegada (STAMP sola en una línea o al inicio); document() arma oraciones «[m:ss] texto.» que cierran en punto, a los 15 s o a los 200 caracteres.
+
+VideoNotes: PageReader.fetch deriva (a) archivos de subtítulos (subtitleAddress por tipo o extensión) a transcript(); (b) páginas de YouTube (youtubeId) a page(), que saca videoDetails y playabilityStatus del JSON incrustado por llaves balanceadas, capítulos y enlaces de la descripción, y NO usa captionTracks/timedtext ni /youtubei/ (robots.txt de YouTube los cierra); (c) páginas HTML con <track>: track() elige la pista (español primero) y fetch(…,1) la agrega al texto. El aviso al usuario viaja en VideoNotes.notice y MobileCore lo anexa a la respuesta del cuaderno. handle() atiende transcripciones pegadas (transcriptText) y las archiva bajo el último video leído (pendingUrl, 30 min). BananaActivity deja pasar transcripciones largas y el selector de archivos acepta .srt/.vtt (importFile detecta el formato mirando los primeros 8000 caracteres).
+
+CodeEye (assets/ojo1/ojo1.bin, 0x424F4A31, 71 mil parámetros): gray() como PIL; grid() umbraliza contra el fondo, y period() busca el alto de línea y el paso de carácter como el período cuyos bordes de celda caen donde hay menos tinta, toma el menor de los casi óptimos (evita el doble y el triple) y lo afina con repeats() (autocorrelación a 1–8 períodos, paso 0,02 px); centre() ubica el borde en el medio del hueco. cell() muestrea por interpolación bilineal la ventana de tres celdas (48×24) centrada en cada celda, como distancia al fondo de la franja (band(): mediana y percentil 98) con contraste propio por ventana. logits(): conv3×3(1→8)+pool, conv(8→16)+pool, conv(16→32)+pool, lineal 576→96→104. model-source/ojo reproduce la misma aritmética en numpy para generar las celdas de entrenamiento.
+
+CodeWords: por celda quedan los 5 caracteres más probables; repair() reemplaza una palabra dudosa por otra del léxico (palabras de Java y de su biblioteca usual, más las leídas con certeza en la misma imagen) si todas sus letras están entre los candidatos; trata el signo único de una línea como llave y el «1»/«l» suelto donde va un nombre.
+
+CodeSight: read() devuelve texto y certeza; screens() agrupa lecturas de un video por solapamiento de líneas ≥0,6 y conserva la más larga o segura; report() guarda en CodeBank lo que pasa looksJava, con la nota «visto en el video…, minuto…». video() usa MediaMetadataRetriever (hasta 40 cuadros, OPTION_CLOSEST_SYNC). Modos knowledge_code_image / knowledge_code_video → selectores 67 y 68 de BananaActivity.
+
+--- Arquitectura previa ---
+
 # Banana0.80: recorrido máximo y clases compañeras
 
 PageCrawl: DEFAULT_DEPTH 10, DEFAULT_PAGES 500, MANY_DEPTH 20, MANY_PAGES 1500, MAX_DEPTH 50, MAX_PAGES 4000; EVERYTHING reconoce «todos los subenlaces posibles» y afines y fija ambos máximos. CodeBank.MAX 300, TOTAL 900000; LearnedSkills.MAX 400, DAILY 12.
