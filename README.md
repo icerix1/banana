@@ -1,10 +1,10 @@
 # Banana
 
-App Android (`com.bananalab.lite`) en Java puro: chat con Transformer propio, creación de escenas animadas, biblioteca de conocimiento y entrenamiento en el dispositivo. Versión de estas fuentes: **0.85** (el código visto en un video se guarda con lo que se decía mientras estaba en pantalla, y se encuentra por esas palabras; ver `LEEME.txt`. Incluye la advertencia de 0.73 sobre instalar encima de una 0.72).
+App Android (`com.bananalab.lite`) en Java puro: chat con Transformer propio, creación de escenas animadas, biblioteca de conocimiento y entrenamiento en el dispositivo. Versión de estas fuentes: **0.86** (suma tres bibliotecas publicadas que no son modelos —JavaParser, Snowball y D8— y una lista fija de bibliotecas de Maven Central para ejecutar ejemplos; lee EPUB, .docx y .odt; la escucha queda apagada salvo pedido; ver `LEEME.txt`. Incluye la advertencia de 0.73 sobre instalar encima de una 0.72).
 
 - `LEEME.txt`: guía de uso. `ARQUITECTURA.md`: mapa técnico. `VALIDACION-*.md`: pruebas por versión.
 - `src/`: código Java. `assets/`: modelos y recursos. `model-source/`: scripts y registros de entrenamiento (`model-source/lector/` para el lector, `model-source/narrador/` para el narrador, `model-source/ojo/` para el lector de código en imágenes).
-- `dist/Banana-0.85-Android.apk`: APK de esta versión. `dist/Banana-0.66-Android.apk`: APK original 0.66.
+- `dist/Banana-0.86-Android.apk`: APK de esta versión. `dist/Banana-0.66-Android.apk`: APK original 0.66.
 
 ## Compilar
 
@@ -13,5 +13,7 @@ Requiere Android Build Tools 35.0.0, `android.jar` de API 35, Eclipse ECJ 3.38.0
 ```sh
 ANDROID_TOOLS=/ruta/build-tools ANDROID_JAR=/ruta/android.jar ECJ_JAR=/ruta/ecj-3.38.0.jar sh build.sh
 ```
+
+Los tres archivos de bibliotecas de `assets/java-tools` (`javaparser.jar`, `words.jar`, `d8.jar`) ya vienen armados. Para rehacerlos: `LIBS_DIR=/carpeta/con/los/tres/jar/publicados LIBS_JVM_OUT=/ruta/sdk/libs python3 tools/libs_dex.py` (verifica el SHA-256 de cada uno; las direcciones están en el script). Las pruebas host necesitan esas copias para la JVM en `sdk/libs/`; con los archivos de `ExampleLibs` en `sdk/mvn/`, `Stage93LibrariesCheck` prueba además la cadena con una biblioteca real.
 
 La carpeta `keys/` (clave de firma `release.p12` y su contraseña) **no está en el repositorio** a propósito. Hay que copiarla localmente antes de compilar para que la APK conserve la firma original.

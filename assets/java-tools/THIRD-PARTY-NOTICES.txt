@@ -7,3 +7,15 @@ Android API35 compilation stubs: android-api.jar includes upstream NOTICES/ entr
 apksig.jar (added in Banana0.50): com.android.apksig classes from Android SDK Build Tools35.0.0 apksigner.jar, converted toDEX by D8 for use on Android. Apache License2.0; see Apache-2.0.txt. Upstream: https://android.googlesource.com/platform/tools/apksig/ . Reproduction helper: tools/signer_dex.py. This is an APK signing/verification tool, not an AI model.
 
 For API23 compatibility only, Java8 utility references are redirected to small original helpers (tools/signcompat-src) by tools/signcompat_patch.py. The APK signing and verification algorithms remain upstream apksig. Utilities include eager streams, basic Base64, Comparator/List helpers and OptionalInt; test-signing/SigningCompatibilityCheck.java compares behavior and signs/verifies a real APK.
+
+Added in Banana0.86 — three published libraries, loaded only when first used. They are tools, not AI model weights; Banana's models remain its own.
+
+javaparser.jar: JavaParser core 3.28.2 (https://repo1.maven.org/maven2/com/github/javaparser/javaparser-core/3.28.2/), classes unchanged, converted to DEX by D8 (min-api24), plus the own bridge tools/libs-src/com/bananalab/tools/LibBridge.java. JavaParser is dual-licensed LGPL-3.0-or-later / Apache-2.0; it is used here under the Apache License 2.0 (see Apache-2.0.txt). It reads the structure of Java text; it never runs it.
+
+words.jar: Snowball runtime and Spanish stemmer from snowball-stemmer 1.3.0.581.1 (https://repo1.maven.org/maven2/com/github/rholder/snowball-stemmer/1.3.0.581.1/), four classes unchanged, converted to DEX by D8 (min-api23), plus the own bridge LibWords.java. BSD 3-Clause; see BSD-3-Clause.txt. Hand-written suffix rules for Spanish, not a trained model.
+
+d8.jar: R8/D8 4.0.63 (https://dl.google.com/dl/android/maven2/com/android/tools/r8/4.0.63/), classes unchanged, converted to DEX by D8 (min-api26); only com.android.tools.r8.D8 is called. BSD 3-Clause with third-party notices; the upstream LICENSE file is kept inside the archive and copied as R8-LICENSE.txt. It converts compiled Java classes to Android code, as the DX already included does for older Java.
+
+Reproduction helper for the three: tools/libs_dex.py (checks the SHA-256 of each published file). Provenance in javaparser-provenance.json, words-provenance.json and d8-provenance.json.
+
+Libraries for examples (never packaged): when an example read from a page imports one of the libraries listed in ExampleLibs.java, Banana can download that exact file from Maven Central, verify its SHA-256 and use it only to compile and run that example in the isolated process. Those files keep their own licences (Apache-2.0 for Gson, Apache Commons, Guava and Jackson) and are not redistributed with Banana.

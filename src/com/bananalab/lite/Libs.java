@@ -1,0 +1,30 @@
+package com.bananalab.lite;
+import android.content.Context;
+import org.json.*;import java.io.*;import java.util.*;
+/** Published libraries Banana carries beside its own code, each loaded only when first used: JavaParser (reads the structure of Java text), the Snowball
+ *  Spanish stemmer (the root of a word, by written rules) and D8 (Android's own converter of compiled Java). None is a model. When one cannot be
+ *  loaded, every caller keeps the way it had before, so nothing depends on them to work. */
+final class Libs{
+ /** Set when the app starts; host checks leave it empty and find the libraries in their own class path. */
+ static Context app;
+ static Class<?> parser,words;static ClassLoader converter;static boolean parserTried,wordsTried,converterTried;static String parserError="",wordsError="",converterError="";
+ static final Map<String,String> STEMS=new HashMap<>();static final LinkedHashMap<String,JSONObject> SHAPES=new LinkedHashMap<String,JSONObject>(32,.75f,true){protected boolean removeEldestEntry(Map.Entry<String,JSONObject> e){return size()>24;}};
+ static File tool(Context c,String name,int limit)throws Exception{JSONObject info=new JSONObject(AppJavaChat.asset(c,"java-tools/"+name+"-provenance.json",4000));String sha=info.getString("sha256");if(!sha.matches("[a-f0-9]{64}"))throw new IOException("Identidad de biblioteca inválida.");File f=new File(OnDeviceJava.home(c),name+"-"+sha.substring(0,16)+".jar");if(!f.exists())try(InputStream in=c.getAssets().open("java-tools/"+name+".jar")){OnDeviceJava.immutable(f,OnDeviceJava.bytes(in,limit));}if(!ProjectRuntime.digest(f).equals(sha))throw new IOException("La biblioteca "+name+" cambió.");return f;}
+ static ClassLoader loader(Context c,String name,int api,int limit)throws Exception{if(c==null)throw new IOException("la app todavía no arrancó");if(android.os.Build.VERSION.SDK_INT<api)throw new IOException("necesita Android "+(api>=26?"8":api>=24?"7":"6")+" o posterior");File opt=new File(OnDeviceJava.home(c),"libs-opt");opt.mkdirs();return new dalvik.system.DexClassLoader(tool(c,name,limit).getAbsolutePath(),opt.getAbsolutePath(),null,c.getClassLoader());}
+ static Class<?> load(String name,String type,int api)throws Exception{try{return Class.forName(type);}catch(ClassNotFoundException e){}catch(LinkageError e){}return loader(app,name,api,4000000).loadClass(type);}
+ static synchronized Class<?> parser(){if(!parserTried){parserTried=true;try{parser=load("javaparser","com.bananalab.tools.LibBridge",24);}catch(Throwable e){parserError=String.valueOf(e.getMessage());}}return parser;}
+ static synchronized Class<?> words(){if(!wordsTried){wordsTried=true;try{words=load("words","com.bananalab.tools.LibWords",23);}catch(Throwable e){wordsError=String.valueOf(e.getMessage());}}return words;}
+ /** The loader of D8, or null. Only from Android 8, which is also what running learned code needs. */
+ static synchronized ClassLoader converter(){if(!converterTried){converterTried=true;try{try{converter=Class.forName("com.android.tools.r8.D8").getClassLoader();}catch(ClassNotFoundException e){converter=loader(app,"d8",26,9000000);}}catch(Throwable e){converterError=String.valueOf(e.getMessage());}}return converter;}
+ static JSONObject call(String method,String text){Class<?> p=parser();if(p==null)return null;try{return new JSONObject((String)p.getMethod(method,String.class).invoke(null,text));}catch(Throwable e){return null;}}
+ /** What a block of Java is made of (see LibBridge.shape), or null when the reader is not available. «ok» false means it is not valid Java, with line and message. */
+ static JSONObject shape(String code){synchronized(SHAPES){JSONObject known=SHAPES.get(code);if(known!=null)return known;}JSONObject out=call("shape",code);if(out!=null)synchronized(SHAPES){SHAPES.put(code,out);}return out;}
+ /** A whole file rewritten with what Java 8 has (see LibBridge.lower), or null. */
+ static JSONObject lower(String source){return call("lower",source);}
+ /** The root of a normalized Spanish word by Snowball's rules, or the word itself when the stemmer is not available. */
+ static String stem(String word){if(word.length()<4)return word;synchronized(STEMS){String known=STEMS.get(word);if(known!=null)return known;}Class<?> w=words();if(w==null)return word;String out;try{out=(String)w.getMethod("stems",String.class).invoke(null,word);}catch(Throwable e){return word;}if(out==null||out.isEmpty())out=word;synchronized(STEMS){if(STEMS.size()>20000)STEMS.clear();STEMS.put(word,out);}return out;}
+ static boolean stems(){return words()!=null;}
+ /** True when two normalized words are forms of the same one: «invierte» and «invertir», «canciones» and «canción». The stemmer leaves the vowel change of some verbs, which is undone here. */
+ static boolean same(String a,String b){if(a.equals(b))return true;if(!stems())return false;String x=stem(a),y=stem(b);return x.equals(y)||x.length()>3&&y.length()>3&&x.replace("ie","e").replace("ue","o").equals(y.replace("ie","e").replace("ue","o"));}
+ static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+".";}
+}

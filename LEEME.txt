@@ -1,3 +1,42 @@
+BANANA0.86 — BIBLIOTECAS EXTERNAS (NINGUNA ES UN MODELO)
+
+Hasta0.85 todo el código de Banana era propio, salvo los compiladores. Ahora lleva tres bibliotecas publicadas por otros y puede bajar algunas más para los ejemplos. Ninguna es un modelo: los modelos siguen siendo sólo los propios.
+
+LAS TRES QUE VIENEN ADENTRO
+• JavaParser: lee Java «de verdad». Antes Banana encontraba los métodos de un ejemplo buscando renglones con cierta forma; ahora sabe qué es una clase, un método, un parámetro o un comentario aunque estén escritos en varios renglones.
+• Snowball: reduce las palabras en español a su raíz con reglas escritas («ordenan», «ordenar» y «ordenadas» son la misma palabra).
+• D8: el conversor moderno de Android. El que traía Banana no aceptaba el Java actual de los tutoriales.
+Suman unos 3,2 MB a la app. Se cargan recién cuando hacen falta, y si alguna no carga en tu teléfono todo sigue funcionando como en la0.85.
+
+QUÉ CAMBIA PARA VOS
+• Aprende más métodos de las páginas y los videos: también los que usan expresiones lambda («x -> x + 1») y referencias («String::length»), que antes dejaba afuera.
+• Entiende Java más nuevo: los bloques de texto, «var» y los «record» los reescribe sola con lo que el compilador del teléfono conoce.
+• Si un ejemplo se olvidó de un «import» de las clases de siempre (List, Map, Scanner…), lo agrega.
+• Cuando un ejemplo está mal escrito te dice en qué renglón, sin tener que compilar toda la app. Lo mismo cuando lee código de una captura: «el lector de Java encuentra un problema en la línea 2» suele ser una letra mal leída.
+• «Usá lo que aprendiste para ordenar "b a"» encuentra un método que la página describía con «así se ordenan…».
+
+BIBLIOTECAS PARA LOS EJEMPLOS
+Si un ejemplo usa Gson, Apache Commons (Lang, Collections, Math, Text, Codec, IO), Guava o Jackson, Banana baja esa biblioteca de Maven Central, comprueba que el archivo sea exactamente el publicado y la usa sólo para ejecutar ese ejemplo en el proceso aislado.
+• Es una lista fija: no busca bibliotecas por nombre ni baja otra cosa.
+• No pasan a formar parte de Banana: un ejemplo que las usa se puede ejecutar aparte, pero no sumar al código de la app.
+• «Qué bibliotecas tenés» muestra la lista y si las tres de adentro cargaron en tu teléfono.
+
+LIBROS Y DOCUMENTOS
+«Leé un libro» o «importá un documento de Word» abre el selector de archivos. Lee EPUB, .docx y .odt, en orden y sin estilos. Esto no usa ninguna biblioteca externa. Un libro protegido contra copia no se puede leer, y te lo dice.
+
+LA ESCUCHA QUEDA APAGADA
+Escuchar un video usa el reconocedor de voz del teléfono, que es de Google o del fabricante: un modelo ajeno. Desde esta versión «mirá conmigo» sólo mira. Si igual querés que escuche, pedilo: «mirá y escuchá conmigo».
+
+LO QUE NO SE PUDO O NO SE HIZO
+• Las raíces de palabras se usan para buscar habilidades y ejemplos, no en la biblioteca de lecturas: su índice guardado usa las palabras de antes y cambiarlo rompía respuestas que hoy funcionan.
+• El compilador del teléfono sigue siendo de Java 8. Lo más nuevo que no se reescribe («switch» con flechas, «instanceof» con patrón) no compila.
+• Algunas bibliotecas necesitan archivos internos que en el proceso aislado no están; partes de ellas pueden fallar.
+• No sumé lectores de PDF ajenos: pesan mucho y el propio alcanza para lo común.
+
+Nada de esto se probó en un teléfono. En la PC se comprobó toda la cadena menos el último paso, que es ejecutar dentro de Android. Sigue valiendo la advertencia sobre instalar encima de una0.72 (más abajo).
+
+--- Versión anterior ---
+
 BANANA0.85 — UNE LO QUE VE CON LO QUE OYE
 
 Hasta0.84, el código que veía en un video y lo que se decía quedaban guardados por separado. Ahora cada bloque de código se guarda junto con lo que se estaba diciendo mientras estaba en pantalla.

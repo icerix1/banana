@@ -19,7 +19,7 @@ final class MobileCore{
   BananaEngine.Result feedbackResult=ConversationFeedback.handle(c,message);if(feedbackResult!=null)return feedbackResult;
   BananaEngine.Result clarification=RequestDialogue.handle(c,message);if(clarification!=null)return clarification;
   String social=ChatBank.social(c,message);if(social!=null)return say(c,social,"conversacion");
-  BananaEngine.Result invented=Inventor.handle(c,message);if(invented!=null)return invented;BananaEngine.Result skilled=LearnedSkills.handle(c,message);if(skilled!=null)return skilled;
+  BananaEngine.Result invented=Inventor.handle(c,message);if(invented!=null)return invented;BananaEngine.Result skilled=LearnedSkills.handle(c,message);if(skilled!=null)return skilled;if(ExampleLibs.asks(message))return say(c,ExampleLibs.list(c),"app_ajuste");
   BananaEngine.Result coder=SelfCoder.handle(c,message);if(coder!=null)return coder;
   BananaEngine.Result examples=CodeBank.handle(c,message);if(examples!=null)return examples;BananaEngine.Result crawling=CrawlJob.handle(c,message);if(crawling!=null)return crawling;
   BananaEngine.Result video=VideoNotes.handle(c,message);if(video!=null)return video;BananaEngine.Result sight=CodeSight.handle(c,message);if(sight!=null)return sight;

@@ -1,3 +1,21 @@
+# Banana0.86: bibliotecas publicadas junto al código propio
+
+Tres archivos nuevos en assets/java-tools, cada uno un jar con classes.dex y su *-provenance.json (origen, licencia, SHA-256): javaparser.jar (javaparser-core 3.28.2 + puente propio LibBridge, min-api 24), words.jar (runtime y stemmer español de Snowball + LibWords, min-api 23), d8.jar (R8 4.0.63, sólo se llama a com.android.tools.r8.D8, min-api 26). Los arma tools/libs_dex.py verificando el SHA-256 de cada archivo publicado; los puentes están en tools/libs-src. Como son assets, viajan sin cambios en la reconstrucción de la APK dentro del teléfono.
+
+Libs los carga al primer uso: primero Class.forName (así los encuentran las pruebas host, que los llevan en el classpath) y si no DexClassLoader sobre una copia de sólo lectura nombrada con su hash, con el mismo control de identidad que source-lowerer. Todo acceso es por reflexión y devuelve null si falta: shape(código) (JSON con tipos, métodos, imports, nombres sin declarar, lambdas, formas nuevas, o línea y mensaje del error), lower(fuente) (bloques de texto, var con tipo a la vista y records reescritos para Java 8), stem/same(palabras), converter() (cargador de D8).
+
+LearnedSkills.extract usa shape cuando hay; sin él queda el patrón HEAD de antes. unit() agrega los imports olvidados de las clases usuales (USUAL), toma como nombre del archivo el tipo público, pasa por lower() si hay formas nuevas y ya no descarta lambdas ni referencias a métodos cuando el lector está. CodeBank.adapt hace lo mismo con los candidatos que van a las fuentes de Banana; CodeBank.early da el veredicto del lector antes de compilar (sintaxis, biblioteca conocida, biblioteca desconocida). CodeSight.verdict lo agrega a lo leído de imágenes.
+
+SandboxBuild.dex(c, fuentes, bibliotecas): ECJ con -classpath de las bibliotecas; después modern() (D8 por reflexión, --min-api 26, un solo classes.dex, hasta 12 MB) y, si D8 no está o falla y no hay bibliotecas, el camino anterior (JvmClass.legacy + DX). Sandbox.call manda el código por mensaje hasta 700 KB y por descriptor de archivo de sólo lectura si es mayor; SandboxService lo lee de ahí. Con bibliotecas el límite de tiempo es 15 s.
+
+ExampleLibs: tabla fija {id, nombre, paquete, ruta en Maven Central, SHA-256, dependencias}. provider() elige por el paquete más largo; needed() suma dependencias; unknown() lista imports que no son de Java/Android ni de la tabla (el ejemplo queda «no ejecutable» con el motivo). ensure() baja por HTTPS sin seguir redirecciones, con tope de tamaño, compara el SHA-256 y guarda de sólo lectura en el directorio privado example-libs; un archivo guardado con otro contenido se borra.
+
+BookFiles: zip → entradas de texto con topes; EPUB por container.xml → OPF → spine; .docx por word/document.xml; .odt por content.xml; plain() quita etiquetas con saltos en los bloques y traduce entidades. BananaActivity lo usa en el pedido 64 según la extensión.
+
+CodeSight: `listen` sólo es verdadero si el mensaje pide escuchar; los valores por defecto de la preferencia y del extra pasaron a false.
+
+--- Arquitectura previa ---
+
 # Banana0.85: código y habla unidos
 
 CodeSight.Reading lleva from/to; screens() los extiende al fundir lecturas de la misma pantalla. said(cues, from, to) junta las frases con inicio en [from−12 s, to+8 s] (hasta 260 caracteres). report(…, heard) las muestra y las agrega a la nota del ejemplo («…, minuto m:ss; mientras se decía: «…»»), de donde LearnedSkills.extract las toma para `words`. WatchService.finish pasa las frases de WatchEars. attach(c, fuente, cues) hace lo mismo a posteriori sobre los ejemplos de CodeBank con esa fuente y un minuto en su nota, y LearnedSkills.refresh actualiza las palabras de las habilidades ya extraídas; VideoNotes.save lo llama al archivar una transcripción bajo el video recién leído.

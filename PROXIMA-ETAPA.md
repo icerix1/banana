@@ -1,5 +1,7 @@
 # Mejoras propuestas después de0.69
 
+Estado tras0.86: JavaParser, Snowball y D8 integrados por reflexión con respaldo al camino anterior; lista fija de bibliotecas de Maven Central para ejemplos; EPUB/.docx/.odt; escucha apagada salvo pedido. Pendiente: ejecutar en Android la carga de los tres jars (DexClassLoader), D8 dentro de ART y el paso del dex por descriptor al proceso aislado; reindexar la biblioteca de lecturas con raíces de palabras (hoy rompe 10 suites porque el índice en disco usa las formas anteriores); un compilador de Java más nuevo que ECJ 4.6.1 para switch con flechas e instanceof con patrón; recursos internos de las bibliotecas en el proceso aislado.
+
 Estado tras0.85: código y habla de un video unidos por tiempo. Sigue pendiente, antes que nada, una prueba real de «mirá conmigo» (0.83–0.85 no se ejecutaron en Android).
 
 Estado tras0.84: escucha por micrófono con el reconocedor del sistema dentro de «mirá conmigo», sin ejecutar en Android. Pendiente: prueba real; audio interno (AudioPlaybackCapture + EXTRA_AUDIO_SOURCE, Android 13+) si la app de video lo permite.
