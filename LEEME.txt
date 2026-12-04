@@ -1,3 +1,34 @@
+BANANA0.89 — DATOS SIN CONEXIÓN, MÁS PALABRAS, VERBOS, MEJOR LECTURA Y JAVA MODERNO
+
+Todo viene adentro del instalador (sin descargas) y nada de lo agregado es un modelo: son datos y bibliotecas publicadas. El costo: el instalador pasa de 31,5 MB a 60,9 MB.
+
+DATOS SIN INTERNET
+• «Quién fue San Martín», «qué es la fotosíntesis», «hablame de Messi», «contame sobre la Segunda Guerra Mundial»: responde con el comienzo del artículo de Wikipedia en español. Tiene los 200.000 artículos más leídos y 430.000 «otros nombres» (EEUU, ONU, Borges, perro → su artículo).
+• «Capital de Francia», «cuántos habitantes tiene Argentina», «población de Rosario», «qué moneda se usa en Japón», «qué idioma se habla en Brasil», «en qué continente queda Kenia», «símbolo químico del oro», «número atómico del hierro»: datos exactos de Wikidata (197 países, 2.251 ciudades, 143 elementos).
+• Cada respuesta dice de dónde sale y de cuándo es. La copia de Wikipedia es de noviembre de 2023: lo que cambió después no está (un club nuevo de un jugador, un presidente nuevo). Los datos de Wikidata se copian como están, con sus rarezas (por ejemplo, la moneda de Argentina figura como «peso argentino convertible»).
+• Si el nombre tiene varios sentidos («Mercurio») muestra el más leído y nombra los otros. Si preguntás «qué es un gato», contesta el diccionario y nombra los artículos que llevan ese nombre.
+• La primera consulta copia el archivo (26 MB) al almacenamiento de la app; después cada búsqueda lee sólo un pedacito.
+
+MÁS PALABRAS
+• «Sinónimos de feliz», «otra forma de decir grande», «antónimo de grande», «lo contrario de feliz». Sinónimos: Wikcionario y el tesauro de LibreOffice (55.241 palabras). Antónimos hay muchos menos (sólo los del Wikcionario): a veces dirá que no tiene.
+• «Cómo se dice mariposa en inglés», «qué significa dog en español»: diccionario palabra por palabra del Wikcionario (unas 30.000 palabras). No traduce oraciones.
+• «Conjugá tener», «conjugá cantar en futuro», «pasado de hacer», «cómo se conjuga dormir en subjuntivo», «conjugá ir en todos los tiempos»: incluye el «vos». Lo arma con reglas escritas (no salió del Wikcionario, que no publica sus tablas como datos). Medido contra la lista de LibreOffice: 99,91 % de 105.849 formas de 1.857 verbos son válidas. Fallan verbos raros (argüir, prever, pudrir).
+• Arreglo: en 0.88 unas 860 definiciones del diccionario mostraban «Es» en lugar de una palabra enlazada.
+
+LECTURA DE PÁGINAS
+Se sumó Readability4J (las reglas de la «vista de lectura» de Firefox). Cuando una página no marca cuál es su artículo, elige el bloque del texto principal y deja afuera menús, comentarios y publicidad.
+
+JAVA MODERNO
+Se sumó un compilador más nuevo (Eclipse 3.26, Java 16). Cuando un ejemplo no compila con el de siempre, Banana prueba con éste: entiende «switch» con flechas, «record» e «instanceof» con nombre. Necesita Android 8 o posterior. No entiende «sealed» ni lo de Java 17 en adelante.
+
+COMPRESIÓN
+La base de Wikipedia va comprimida con XZ (87 MB de texto en 26 MB). El diccionario y la ortografía NO se pasaron a XZ: medido, el ahorro era de 0,8 MB y a cambio dejaban de funcionar si la biblioteca XZ no cargaba en algún teléfono. Preferí que sigan funcionando siempre.
+
+LO QUE NO SE PUDO O NO SE HIZO
+• Los antónimos son pocos. • El conjugador no cubre todos los verbos irregulares raros. • Wikipedia sólo trae el comienzo de cada artículo, no el artículo entero. • No hay datos de personas en tabla (fechas de nacimiento salen del texto de Wikipedia).
+
+No se probó en un teléfono. Tres cosas dependen de que el teléfono cargue las bibliotecas nuevas (lector de artículos, compilador nuevo, XZ para la base de Wikipedia); si alguna no carga, esa función no responde y el resto sigue como antes. «Qué bibliotecas tenés» muestra cuáles cargaron. Sigue valiendo la advertencia de 0.73 sobre instalar encima de una 0.72 o anterior: hacer copia antes.
+
 BANANA0.88 — HERRAMIENTAS EXACTAS, DICCIONARIO, MEJOR LECTURA DE PÁGINAS Y UN MODELO PROPIO NUEVO
 
 Todo funciona sin conexión y ningún agregado es un modelo ajeno.

@@ -4,7 +4,8 @@ Uso: wikcionario.py eswiktionary-latest-pages-articles.xml.bz2 salida.jsonl"""
 import sys,bz2,re,json,html
 def template(m):
     parts=m.group(1).split('|');name=parts[0].strip().lower();args=[p for p in parts[1:] if '=' not in p]
-    if name in('plm','l','l+','ucf','mayúscula'):return (args[0][:1].upper()+args[0][1:]) if args else ''
+    if name in('l','l+'):return args[2] if len(args)>2 else args[1] if len(args)>1 else ''  # {{l|es|palabra}}: el primer dato es el idioma
+    if name in('plm','ucf','mayúscula'):return (args[0][:1].upper()+args[0][1:]) if args else ''
     if name in('csem','ámbito','ambito','uso','sinónimo','antónimo','relacionado','hipónimo','hiperónimo','ejemplo','clear','arcoiris','inflect.es.sust.reg','marcar sin referencias','referencia','dlc1914','drae1914'):return ''
     if name.startswith('forma') or name.startswith('f.') or name in('gentilicio','gentilicio2','adjetivo de sustantivo','sustantivo de verbo','sustantivo de adjetivo','adverbio de adjetivo','variante','grafía','grafía obsoleta','contracción','participio','gerundio','infinitivo','diminutivo','aumentativo','superlativo','apócope','comparativo'):
         return '\u0001'+name+'\u0002'+(args[0] if args else '')+('\u0002'+args[1] if len(args)>1 else '')+'\u0003'

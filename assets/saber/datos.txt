@@ -1,0 +1,2591 @@
+P	Zambia	Lusaka	19610769	kuacha zambiano	inglés	África	752618
+P	Zimbabue	Harare	15178979	rand sudafricano	xhosa|Ndau|tsonga|sesotho|setsuana|chitonga	África	390757
+P	Sudán del Sur	Yuba	12575714	libra sursudanesa	inglés	África	644329
+P	Benín	Porto Novo	14111034	franco CFA de África Occidental	francés	África	114763
+P	Sudáfrica	Bloemfontein|Ciudad del Cabo|Pretoria	62027503	rand sudafricano	Lenguaje de Signos Sudafricano|suazi|ndebele del Sur|sesotho|idioma sotho septentrional|tsonga	África	1220813
+P	Argelia	Argel	46164219	dinar argelino	árabe	África	2381741
+P	Chad	Yamena	19319064	franco CFA de África Central	árabe|francés	África	1284000
+P	Mali	Bamako	22395489	franco CFA de África Occidental	Idioma tamashek|Lenguas dogón|hassanía|Lenguas songhay|Idioma soninké|fula	África	1241231
+P	Angola	Luanda	36749906	Kwanza angoleño	portugués	África	1246700
+P	Tanzania	Dodoma	57310019	chelín tanzano	suajili|inglés	África	947303
+P	República Centroafricana	Bangui	5152421	franco CFA de África Central	idioma sango|francés	África	622984
+P	Togo	Lomé	7797694	franco CFA de África Occidental	francés	África	56785
+P	Túnez	Túnez	11565204	dinar tunecino	árabe	África	163610
+P	Noruega		5627400	corona noruega	lenguas sami|bokmål|nynorsk|noruego	Europa	385207
+P	Irlanda	Dublín	5149139	Euro	irlandés|inglés	Europa	69797
+P	Hungría	Budapest	9603634	forinto húngaro	húngaro	Europa	93011
+P	España	Madrid	48592909	Euro	español	Europa	505990
+P	Bélgica	Bruselas	11825551	Euro	neerlandés|alemán|francés	Europa	30688
+P	Luxemburgo	Luxemburgo	690959	Euro	luxemburgués|alemán|francés	Europa	2593
+P	Finlandia	Helsinki	5652881	Euro	sueco|finés	Europa	338478
+P	Suecia	Estocolmo	10609460	corona sueca	sueco	Europa	447425
+P	Polonia	Varsovia	37563071	złoty	polaco	Europa	312683
+P	Lituania	Vilna	2860002	Euro	lituano	Europa	65300
+P	Italia	Roma	58850717	Euro	italiano	Europa	302068
+P	Suiza	Berna	9104063	franco suizo	romanche|italiano|alemán|francés	Europa	41291
+P	Austria	Viena	8979894	Euro	lengua austríaca de signos|alemán	Europa	83879
+P	Grecia	Atenas	10482487	Euro	griego	Europa	131957
+P	Turquía	Ankara	85372377	lira turca	turco	Europa	783562
+P	Portugal	Lisboa	10347892	Euro	portugués	Europa	92225
+P	Francia	París	68605616	Euro	francés	Europa	643801
+P	Reino Unido	Londres	67326569	libra esterlina	inglés	Europa	242495
+P	Rusia	Moscú	146119928	rublo ruso	ruso	Europa	17098246
+P	Alemania	Berlín	83467117	Euro	alemán	Europa	357588
+P	Bielorrusia	Minsk	9056080	rublo bierlorruso	bielorruso|ruso	Europa	207597
+P	Islandia	Reikiavik	364260	corona islandesa	islandés	Europa	103004
+P	Estonia	Tallin	1369995	Euro	estonio	Europa	45335
+P	Letonia	Riga	1845096	Euro	letón	Europa	64594
+P	Ucrania	Kiev	41167335	grivna	ucraniano	Europa	603550
+P	República Checa	Praga	10909500	corona checa	checo	Europa	78871
+P	Eslovaquia	Bratislava	5409407	Euro	eslovaco	Europa	49034
+P	Eslovenia	Liubliana	2066880	Euro	esloveno	Europa	20271
+P	Moldavia	Chisináu	2409207	leu moldavo	rumano	Europa	33844
+P	Rumania	Bucarest	19053815	leu rumano	rumano	Europa	238397
+P	Bulgaria	Sofía	6423207	Euro	búlgaro	Europa	110994
+P	Macedonia del Norte	Skopie	1836713	denar macedonio	macedonio|albanés	Europa	25713
+P	Albania	Tirana	2811655	lek albanés	albanés	Europa	28748
+P	Croacia	Zagreb	3871833	Euro	croata	Europa	56594
+P	Bosnia y Herzegovina	Sarajevo	3816459	marco bosnioherzegovino	bosnio|serbio|croata	Europa	51209
+P	Andorra	Andorra la Vieja	89752	Euro	catalán	Europa	468
+P	Chipre	Nicosia	1344976	Euro	griego|turco	Europa	9242
+P	Georgia	Tiflis	3929581	lari georgiano	georgiano	Europa	69700
+P	Kazajistán	Astaná	20139914	tenge kazajo	kazajo|ruso	Europa	2724910
+P	Malta	La Valeta	553214	Euro	maltés|inglés	Europa	316
+P	Mónaco	Mónaco	38857	Euro	francés	Europa	2
+P	Montenegro	Podgorica	617213	Euro	montenegrino	Europa	13883
+P	Ciudad del Vaticano	Ciudad del Vaticano	949	Euro	latín|italiano	Europa	0
+P	San Marino	San Marino	34167	Euro	italiano	Europa	61
+P	Kosovo	Pristina	1586659	Euro	serbio|albanés	Europa	10909
+P	Uzbekistán	Taskent	34915100	som	uzbeko	Asia	448978
+P	Singapur	Singapur	5866139	dólar de Singapur	mandarín estándar|tamil|malayo|inglés	Asia	719
+P	Baréin	Manama	1569666	dinar bareiní	árabe	Asia	786
+P	Armenia	Ereván	2930450	dram armenio	armenio	Asia	29743
+P	Corea del Norte	Pionyang	26418204	wŏn norcoreano	norcoreano estándar|coreano	Asia	120540
+P	Camboya	Nom Pen	17423880	riel camboyano	camboyano	Asia	181035
+P	Timor Oriental	Dili	1400638	dólar estadounidense	Idioma tetun|portugués	Asia	14919
+P	India	Nueva Delhi	1326093247	rupia india	inglés|hindi	Asia	3287593
+P	Mongolia	Ulán Bator	3409939	tugrik mongol	mongol	Asia	1564116
+P	Irán	Teherán	92417700	rial iraní	persa	Asia	1648195
+P	Irak	Bagdad	38274618	dinar iraquí	kurdo|árabe	Asia	437072
+P	Israel	Jerusalén	9840000	nuevo séquel	hebreo	Asia	20770
+P	Yemen	Adén|Saná	28250420	rial yemení	árabe	Asia	455503
+P	Jordania	Amán	10428241	dinar jordano	árabe	Asia	89341
+P	Kirguistán	Biskek	7281800	som kirguís	kirguís	Asia	199951
+P	Kuwait	Ciudad de Kuwait	4464000	dinar kuwaití	árabe	Asia	17818
+P	Laos	Vientián	6858160	kip laosiano	lao	Asia	236800
+P	Líbano	Beirut	6100075	libra libanesa	árabe	Asia	10452
+P	Maldivas	Malé	436330	rupia maldiva	maldivo	Asia	298
+P	Malasia	Kuala Lumpur	34231700	ringgit	malayo	Asia	330803
+P	Birmania	Naipyidó	53370609	Kyat birmano	idioma birmano	Asia	676577
+P	Nepal	Katmandú	29164578	rupia nepalí	nepalí	Asia	147181
+P	Omán	Mascate	4829480	Rial omaní	árabe	Asia	309500
+P	Pakistán	Islamabad	223773700	rupia pakistaní	urdu|inglés	Asia	881913
+P	Catar	Doha	2639211	riyal catarí	árabe	Asia	11437
+P	Arabia Saudí	Riad	33000000	riyal saudí	árabe	Asia	2250000
+P	Sri Lanka	Sri Jayawardenapura Kotte|Colombo	21444000	rupia esrilanquesa	cingalés|tamil	Asia	65610
+P	Siria	Damasco	23865423	libra siria	árabe	Asia	185180
+P	Tayikistán	Dusambé	9504000	somoni tayiko	tayiko	Asia	143100
+P	República de China	Taipéi	23262544	nuevo dólar taiwanés	Idioma sakizaya|idioma kanakanabu|Hakka taiwanés|Idioma saisiyat|Idioma puyuma|Idioma bunun	Asia	36197
+P	Tailandia	Bangkok	66188503	baht tailandés	tailandés	Asia	513120
+P	Turkmenistán	Asjabad	6117933	manat turkmeno	turcomano	Asia	491210
+P	Emiratos Árabes Unidos	Abu Dhabi	9890400	dírham de los Emiratos Árabes Unidos	árabe	Asia	83600
+P	Vietnam	Hanói	96208984	đồng vietnamita	vietnamita	Asia	331690
+P	Corea del Sur	Seúl	51466201	won surcoreano	lengua de señas coreana|coreano	Asia	100295
+P	Afganistán	Kabul	41454761	afgani afgano	Lenguas pamir|Lenguas nuristaníes|dari|pastún|Pashayi|baluchi	Asia	652230
+P	Bangladés	Daca	171466990	taka bangladesí	bengalí	Asia	147570
+P	Bután	Timbu	787424	ngultrum butanés	idioma dzongkha	Asia	38394
+P	Brunéi	Bandar Seri Begawan	458949	dólar de Brunéi	malayo|inglés británico	Asia	5765
+P	Filipinas	Manila	112729484	peso filipino	Taglish|idioma filipino|inglés	Asia	343448
+P	Egipto	El Cairo	114535772	libra egipcia	árabe	África	1010408
+P	Kenia	Nairobi	48468138	Chelín keniano	suajili|inglés	África	581309
+P	Etiopía	Adís Abeba	128691692	bir etíope	amhárico	África	1129819
+P	Ghana	Acra	32833031	cedi	inglés	África	238535
+P	Botsuana	Gaborone	2480244	pula	inglés	África	581737
+P	Burkina Faso	Uagadugú	23025776	franco CFA de África Occidental	mossi|bissa|diula	África	274200
+P	Burundi	Guitega	13689450	franco burundés	kirundi|inglés|francés	África	27834
+P	Comoras	Moroni	902348	franco comorense	comorense|árabe|francés	África	2034
+P	Congo	Brazzaville	6142180	franco CFA de África Central	francés	África	342000
+P	República Democrática del Congo	Kinsasa	105789731	franco congoleño	francés	África	2345410
+P	Yibuti	Ciudad de Yibuti	1152944	franco yibutiano	árabe|francés	África	23200
+P	Guinea Ecuatorial	Ciudad de la Paz	1847549	franco CFA de África Central	portugués|español|francés	África	28051
+P	Eritrea	Asmara	3497000	nakfa	idioma tigriña|árabe|inglés	África	117600
+P	Gabón	Libreville	2025137	franco CFA de África Central	francés	África	267667
+P	Gambia	Banjul	2639916	dalasi	inglés	África	11300
+P	Guinea	Conakri	17521167	Franco guineano	francés	África	245857
+P	Guinea-Bisáu	Bisáu	1861283	franco CFA de África Occidental	portugués	África	36125
+P	Costa de Marfil	Yamusukro	31165654	franco CFA de África Occidental	francés	África	322463
+P	Camerún	Yaundé	28372687	franco CFA de África Central	inglés|francés	África	475442
+P	Cabo Verde	Praia	555988	escudo caboverdiano	criollo caboverdiano|portugués	África	4033
+P	Lesoto	Maseru	2007201	rand sudafricano	sesotho|inglés	África	30355
+P	Liberia	Monrovia	5214030	dólar liberiano	inglés	África	111369
+P	Reino de los Países Bajos	Ámsterdam	17100715	Euro	neerlandés	Europa	42201
+P	Reino de Dinamarca	Copenhague	5930987	corona danesa	feroés|groenlandés|danés	Europa	2220930
+P	Palestina	Jerusalén Este|Ramala	5227193	nuevo séquel	árabe	Asia	6020
+P	Libia	Trípoli	7381023	dinar libio	árabe	África	1759540
+P	Madagascar	Antananarivo	31964956	ariary	malgache|francés	África	587295
+P	Malaui	Lilongüe	17563749	kuacha malauí	Idioma tumbuka|chichewa|inglés	África	118484
+P	Mauritania	Nuakchot	4736139	uguiya	árabe|francés	África	1030700
+P	Mauricio	Port Louis	1264613	rupia mauricia	inglés|francés	África	2040
+P	Marruecos	Rabat	36828330	dírham marroquí	Amazig estándar marroquí|árabe	África	446550
+P	Mozambique	Maputo	29668834	Metical mozambiqueño	portugués	África	801590
+P	Namibia	Windhoek	2533794	rand sudafricano	inglés	África	825615
+P	Níger	Niamey	21477348	franco CFA de África Occidental	hausa	África	1267000
+P	Nigeria	Abuya	211400708	naira	inglés	África	923768
+P	Uganda	Kampala	47123531	chelín ugandés	suajili|inglés	África	241038
+P	Ruanda	Kigali	14569341	franco ruandés	kiñaruanda|suajili|inglés|francés	África	26338
+P	Santo Tomé y Príncipe	Santo Tomé	204327	dobra santotomense	portugués	África	1001
+P	Senegal	Dakar	16876720	franco CFA de África Occidental	wólof|Badyara|Lenguaje Balanta|francés	África	196722
+P	Seychelles	Victoria	119773	rupia seychelense	criollo seychelense|inglés|francés	África	459
+P	Sierra Leona	Freetown	7557212	leone	Criollo sierraleonés|inglés	África	71740
+P	Somalia	Mogadiscio	11031386	chelín somalí	árabe|somalí	África	637657
+P	Sudán	Jartum	40533330	libra sudanesa	árabe|inglés	África	1878000
+P	Suazilandia	Lobamba|Mbabane	1230506	lilangeni	suazi|inglés	África	17364
+P	Chile	Santiago de Chile	19458000	peso	español	América del Sur	756102
+P	Argentina	Buenos Aires	47327407	peso argentino convertible	español	América del Sur	2780085
+P	Perú	Lima	34157732	sol	lenguas quechuas|aymara|español	América del Sur	1285216
+P	Venezuela	Caracas	31250306	bolívar soberano	lengua de señas venezolana|español	América del Sur	912050
+P	Surinam	Paramaribo	563402	Dólar surinamés	neerlandés	América del Sur	163270
+P	Paraguay	Asunción	6811297	guaraní	guaraní|español	América del Sur	406756
+P	Guyana	Georgetown	878674	Dólar guyanés	inglés	América del Sur	214970
+P	Ecuador	Quito	16938986	dólar estadounidense	quichua norteño|shuar|español	América del Sur	257204
+P	Colombia	Bogotá	52321152	peso	español	América del Sur	1141748
+P	Bolivia	Sucre|La Paz	12244159	boliviano	guaraní|lenguas quechuas|aymara|español	América del Sur	1098581
+P	Liechtenstein	Vaduz	37922	franco suizo	alemán	Europa	160
+P	Serbia	Belgrado	6605168	dinar serbio	serbio	Europa	88499
+P	Uruguay	Montevideo	3444263	Peso uruguayo		América del Sur	176215
+P	Brasil	Brasilia	214211951	real brasileño	portugués	América del Sur	8509361
+P	Japón	Tokio	123802000	yen	japonés	Asia	377974
+P	República Popular China	Pekín	1404890000	yuan chino	putonghua	Asia	9562910
+P	Azerbaiyán	Bakú	10180770	manat azerbaiyano	lengua de signos azerbaiyana|azerí	Asia	86600
+P	Indonesia	Yakarta	275439000	rupia indonesia	indonesio	Asia	1916907
+P	Canadá	Ottawa	36991981	dólar canadiense	inglés|francés	América del Norte	9984670
+P	Estados Unidos	Washington D. C.	340110988	dólar estadounidense	carolinio|hawaiano|idioma chamorro|samoano|español	América del Norte	9833517
+P	México	Ciudad de México	132274416	peso	náhuatl|maya|español	América del Norte	1960647
+P	Cuba	La Habana	10985974	peso	español	América del Norte	109884
+P	Belice	Belmopán	411106	Dólar beliceño	inglés	América del Norte	22966
+P	Barbados	Bridgetown	303431	dólar de Barbados	inglés	América del Norte	439
+P	Trinidad y Tobago	Puerto España	1369125	dólar trinitense	inglés	América del Norte	5128
+P	San Vicente y las Granadinas	Kingstown	109296	dólar del Caribe Oriental	inglés	América del Norte	389
+P	Santa Lucía	Castries	167591	dólar del Caribe Oriental	inglés	América del Norte	617
+P	San Cristóbal y Nieves	Basseterre	46922	dólar del Caribe Oriental	inglés	América del Norte	272
+P	Jamaica	Kingston	2697983	Dólar jamaiquino	criollo jamaicano|inglés	América del Norte	10992
+P	Granada	Saint George	114299	dólar del Caribe Oriental	Inglés criollo granadino|inglés	América del Norte	348
+P	Guatemala	Ciudad de Guatemala	17263239	Quetzal	español	América del Norte	108889
+P	Bahamas	Nasáu	399440	dólar bahameño	inglés	América del Norte	13878
+P	Antigua y Barbuda	Saint John	101489	dólar del Caribe Oriental	inglés|español	América del Norte	440
+P	Honduras	Tegucigalpa	8303771	lempira	español	América del Norte	112492
+P	Dominica	Roseau	74656	dólar del Caribe Oriental	inglés	América del Norte	751
+P	República Dominicana	Santo Domingo	10760028	peso dominicano	español	América del Norte	48671
+P	Haití	Puerto Príncipe	10981229	gourde	criollo haitiano|francés	América del Norte	27750
+P	El Salvador	San Salvador	6029976	dólar estadounidense	español	América del Norte	21041
+P	Costa Rica	San José	5265575	colón costarricense	español	América del Norte	51180
+P	Panamá	Ciudad de Panamá	4570133	dólar estadounidense	español	América del Norte	74177
+P	Nicaragua	Managua	5142098	córdoba	español	América del Norte	120340
+P	Tuvalu	Funafuti	10643	dólar tuvaluano	tuvaluano|inglés	Oceanía insular	26
+P	Islas Salomón	Honiara	611343	dólar de las Islas Salomón	inglés	Oceanía insular	28400
+P	Vanuatu	Port Vila	300019	vatu	Bislama|inglés|francés	Oceanía insular	12190
+P	Palaos	Ngerulmud	21729	dólar estadounidense	palauano|japonés|inglés	Oceanía insular	466
+P	Kiribati	Tarawa Sur	134518	dólar australiano	gilbertino|inglés	Oceanía insular	811
+P	Fiyi	Suva	926276	dólar fiyiano	hindi de Fiyi|fiyiano|inglés	Oceanía insular	18274
+P	Australia	Canberra	27614411	dólar australiano	inglés	Oceanía	7688287
+P	Nueva Zelanda	Wellington	5307800	dólar neozelandés	maorí|lengua de señas neozelandesa|inglés	Oceanía	268021
+P	Tonga	Nukualofa	108020	pa'anga	tongano|inglés	Oceanía	749
+P	Samoa	Apia	200010	tālā	samoano|inglés	Oceanía	2842
+P	Papúa Nueva Guinea	Puerto Moresby	8935000	kina	Lengua de signos de Papúa Nueva Guinea|tok pisin|Hiri motu|inglés	Oceanía	462840
+P	Nauru	Yaren	13650	dólar australiano	nauruano|inglés	Oceanía	21
+P	Estados Federados de Micronesia	Palikir	75817	dólar estadounidense	inglés	Oceanía	702
+P	Islas Marshall	Majuro	53127	dólar estadounidense	marshalés|inglés	Oceanía	181
+C	Chongqing	32054159	República Popular China
+C	Delhi	26495000	India
+C	Shanghái	24870895	República Popular China
+C	Zona Metropolitana del Valle de México	21905000	México
+C	Pekín	21893095	República Popular China
+C	Chengdu	20937757	República Popular China
+C	Área metropolitana de Nueva York	19940274	Estados Unidos
+C	Cantón	18676605	República Popular China
+C	Shenzhen	17494398	República Popular China
+C	Daca	16800000	Bangladés
+C	Estambul	15655924	Turquía
+C	Bombay	15414288	India
+C	Lagos	15070000	Nigeria
+C	Karachi	14910352	Pakistán
+C	Kinsasa	14565700	República Democrática del Congo
+C	Tokio	14264798	Japón
+C	Ciudad Ho Chi Minh	14002598	Vietnam
+C	Gran Manila	14001751	Filipinas
+C	Área metropolitana de Buenos Aires	13985794	Argentina
+C	Tianjin	13866009	República Popular China
+C	Moscú	13274285	Rusia
+C	Xi'an	12952907	República Popular China
+C	Suzhou	12748262	República Popular China
+C	Zhengzhou	12600574	República Popular China
+C	Bangalore	12327000	India
+C	Wuhan	12326518	República Popular China
+C	Hangzhou	11936010	República Popular China
+C	Región Metropolitana de Río de Janeiro	11900000	Brasil
+C	Baoding	11544036	República Popular China
+C	São Paulo	11451999	Brasil
+C	Yakarta	11135191	Indonesia
+C	Lahore	11126285	Pakistán
+C	Linyi	11018365	República Popular China
+C	Shijiazhuang	10640458	República Popular China
+C	Dongguan	10466625	República Popular China
+C	Qingdao	10071722	República Popular China
+C	Changsha	10047914	República Popular China
+C	Harbin	10009854	República Popular China
+C	Lima	9943800	Perú
+C	El Cairo	9801536	Egipto
+C	Nanyang	9713112	República Popular China
+C	Seúl	9668465	Corea del Sur
+C	Wenzhou	9572903	República Popular China
+C	Foshan	9498863	República Popular China
+C	Handan	9413990	República Popular China
+C	Ningbo	9404283	República Popular China
+C	Weifang	9386705	República Popular China
+C	Hefei	9369881	República Popular China
+C	Nankín	9314685	República Popular China
+C	Ciudad de México	9209944	México
+C	Jinan	9202432	República Popular China
+C	Haidrābād	9191000	India
+C	Xuzhou	9083790	República Popular China
+C	Shenyang	9070093	República Popular China
+C	Changchun	9066906	República Popular China
+C	Zhoukou	9026015	República Popular China
+C	Kuala Lumpur	9000280	Malasia
+C	Ganzhou	8970014	República Popular China
+C	Nueva York	8804190	Estados Unidos
+C	Londres	8799728	Reino Unido
+C	Heze	8795939	República Popular China
+C	Quanzhou	8782285	República Popular China
+C	Nanning	8741584	República Popular China
+C	Hanói	8717600	Vietnam
+C	Teherán	8693706	Irán
+C	Kunming	8460088	República Popular China
+C	Jining	8357897	República Popular China
+C	Fuzhou	8291268	República Popular China
+C	Fuyang	8200264	República Popular China
+C	Bagdad	8126755	Irak
+C	Veracruz	8062579	México
+C	Bogotá	8034649	Colombia
+C	Shangqiu	7816831	República Popular China
+C	Nantong	7726635	República Popular China
+C	Tangshan	7717983	República Popular China
+C	Ahmedabad	7645000	India
+C	Wuxi	7462135	República Popular China
+C	Dalian	7450785	República Popular China
+C	Hong Kong	7413070	República Popular China
+C	Cangzhou	7300783	República Popular China
+C	Xingtai	7111106	República Popular China
+C	Yantai	7102116	República Popular China
+C	Luoyang	7056699	República Popular China
+C	Jinhua	7050683	República Popular China
+C	Riad	7009100	Arabia Saudí
+C	Zhumadian	7008427	República Popular China
+C	Zhanjiang	6981236	República Popular China
+C	Bijie	6899636	República Popular China
+C	Rangún	6874000	Birmania
+C	Yancheng	6709629	República Popular China
+C	Hengyang	6645243	República Popular China
+C	Taizhou	6622888	República Popular China
+C	Zunyi	6606675	República Popular China
+C	Chennai	6599000	India
+C	Shaoyang	6563520	República Popular China
+C	Shangrao	6491088	República Popular China
+C	Huanggang	6333000	República Popular China
+C	Santiago de Chile	6257516	Chile
+C	Nanchang	6255007	República Popular China
+C	Xinxiang	6251929	República Popular China
+C	Xinyang	6234401	República Popular China
+C	Río de Janeiro	6211223	Brasil
+C	Pune	6200000	India
+C	Maoming	6174050	República Popular China
+C	Huizhou	6042852	República Popular China
+C	Guiyang	5987018	República Popular China
+C	Allahabad	5954391	India
+C	Liaocheng	5952128	República Popular China
+C	Surat	5935000	India
+C	Singapur	5866139	Singapur
+C	Yulin	5849700	República Popular China
+C	Changde	5827200	República Popular China
+C	Ankara	5803482	Turquía
+C	Yueyang	5797100	República Popular China
+C	Qujing	5765775	República Popular China
+C	Adís Abeba	5704000	Etiopía
+C	Pudong	5681512	República Popular China
+C	Xiangyang	5680000	República Popular China
+C	Bangkok	5676648	Tailandia
+C	San Petersburgo	5652922	Rusia
+C	Abiyán	5616633	Costa de Marfil
+C	Dezhou	5611194	República Popular China
+C	Nanchong	5607565	República Popular China
+C	Jieyang	5577814	República Popular China
+C	Jingzhou	5570100	República Popular China
+C	Nairobi	5545000	Kenia
+C	Shantou	5502031	República Popular China
+C	Anyang	5477614	República Popular China
+C	Tai'an	5472217	República Popular China
+C	Dazhou	5468097	República Popular China
+C	Langfang	5464087	República Popular China
+C	Sídney	5450496	Australia
+C	Suihua	5418153	República Popular China
+C	Jiaxing	5400868	República Popular China
+C	Qiqihar	5367003	República Popular China
+C	Alejandría	5362517	Egipto
+C	Melbourne	5350705	Australia
+C	Jartum	5345000	Sudán
+C	Kabul	5333284	Afganistán
+C	Taiyuan	5304061	República Popular China
+C	Yongzhou	5289824	República Popular China
+C	Changzhou	5278121	República Popular China
+C	Shaoxing	5270977	República Popular China
+C	Xiamen	5163970	República Popular China
+C	Yuncheng	5134779	República Popular China
+C	Zhaotong	5092611	República Popular China
+C	Guilin	5085500	República Popular China
+C	Zhangzhou	5054328	República Popular China
+C	Yichun	5007702	República Popular China
+C	Bozhou	4996844	República Popular China
+C	Pingdingshan	4987137	República Popular China
+C	Suqian	4986192	República Popular China
+C	Huaihua	4979600	República Popular China
+C	Municipio Metropolitano de la Ciudad de Johannesburgo	4949347	Sudáfrica
+C	Xiaogan	4921000	República Popular China
+C	Yibin	4887242	República Popular China
+C	Mianyang	4868243	República Popular China
+C	Kaifeng	4824016	República Popular China
+C	Johannesburgo	4803262	Sudáfrica
+C	Jiangmen	4798090	República Popular China
+C	Chenzhou	4744500	República Popular China
+C	Dar es-Salaam	4715000	Tanzania
+C	Zibo	4704138	República Popular China
+C	Yeda	4697000	Arabia Saudí
+C	Weinan	4688744	República Popular China
+C	Jiujiang	4600276	República Popular China
+C	Lianyungang	4599360	República Popular China
+C	Kanpur	4581268	India
+C	Yangzhou	4559797	República Popular China
+C	Huai'an	4556230	República Popular China
+C	Calcuta	4496694	India
+C	Esmirna	4493242	Turquía
+C	Hengshui	4472000	República Popular China
+C	Ji'an	4469176	República Popular China
+C	Guiza	4458135	Egipto
+C	Đồng Nai	4427700	Vietnam
+C	Zhongshan	4418060	República Popular China
+C	Yiyang	4413800	República Popular China
+C	Ciudad de Jilin	4413157	República Popular China
+C	Guigang	4409200	República Popular China
+C	Lu'an	4393699	República Popular China
+C	Xuchang	4379998	República Popular China
+C	Lanzhou	4359446	República Popular China
+C	Kano	4348000	Nigeria
+C	Zhangjiakou	4345485	República Popular China
+C	Ulanhad	4341245	República Popular China
+C	Luzhou	4254149	República Popular China
+C	Bamako	4227569	Mali
+C	Anqing	4165284	República Popular China
+C	Liuzhou	4157934	República Popular China
+C	Guang'an	4124100	República Popular China
+C	Zhaoqing	4113594	República Popular China
+C	Urumqi	4054369	República Popular China
+C	Nuevo Taipéi	4046037	República de China
+C	Zhuzhou	4020800	República Popular China
+C	Yichang	4017607	República Popular China
+C	Amán	4007526	Jordania
+C	Chuzhou	3987054	República Popular China
+C	Linfen	3976481	República Popular China
+C	Qingyuan	3969473	República Popular China
+C	Xianyang	3959842	República Popular China
+C	Dubái	3944751	Emiratos Árabes Unidos
+C	Loudi	3931800	República Popular China
+C	Binzhou	3928568	República Popular China
+C	Kumasi	3903480	Ghana
+C	Deyang	3877000	República Popular China
+C	Meizhou	3873239	República Popular China
+C	Zaozhuang	3855601	República Popular China
+C	Ciudad del Cabo	3776313	Sudáfrica
+C	Puyang	3772088	República Popular China
+C	Yokohama	3757630	Japón
+C	Lüliang	3727068	República Popular China
+C	Neijiang	3702847	República Popular China
+C	Municipio Metropolitano de eThekwini	3702231	Sudáfrica
+C	Berlín	3700577	Alemania
+C	Baise	3669400	República Popular China
+C	Wuhu	3644420	República Popular China
+C	Jiaozuo	3590700	República Popular China
+C	Hechi	3545700	República Popular China
+C	Bắc Ninh	3509200	Vietnam
+C	Port Harcourt	3480000	Nigeria
+C	Chengde	3473201	República Popular China
+C	Busan	3453198	Corea del Sur
+C	Hohhot	3446100	República Popular China
+C	Shiyan	3398000	República Popular China
+C	Siping	3385156	República Popular China
+C	Lucknow	3382000	India
+C	Jinzhong	3379498	República Popular China
+C	Ekurhuleni	3379104	Sudáfrica
+C	Huzhou	3367579	República Popular China
+C	Changzhi	3334565	República Popular China
+C	Ciudad de Madrid	3332035	España
+C	Anshan	3325372	República Popular China
+C	Baoji	3321853	República Popular China
+C	Datong	3318054	República Popular China
+C	Qinzhou	3304400	República Popular China
+C	Tong'ren	3298468	República Popular China
+C	Bengbu	3296408	República Popular China
+C	Bazhong	3283148	República Popular China
+C	Tshwane	3275152	Sudáfrica
+C	Suining	3252619	República Popular China
+C	Leshan	3235759	República Popular China
+C	Chitagón	3230507	Bangladés
+C	Casablanca	3215935	Marruecos
+C	Hanzhong	3211462	República Popular China
+C	Putian	3210714	República Popular China
+C	Zhenjiang	3210418	República Popular China
+C	Cần Thơ	3207000	Vietnam
+C	Faisalabad	3203846	Pakistán
+C	Ningde	3146789	República Popular China
+C	Tongliao	3139153	República Popular China
+C	Qinhuangdao	3136879	República Popular China
+C	Jinzhou	3126463	República Popular China
+C	Santa Cruz de la Sierra	3122605	Bolivia
+C	Buenos Aires	3121707	Argentina
+C	Vadodara	3100260	India
+C	Ciudad Quezon	3084270	Filipinas
+C	Jaipur	3073350	India
+C	Xinzhou	3067501	República Popular China
+C	Wuzhou	3061100	República Popular China
+C	Incheon	3049315	Corea del Sur
+C	Taichung	3033885	República de China
+C	Huainan	3033528	República Popular China
+C	Liupanshui	3031602	República Popular China
+C	Surabaya	3009286	Indonesia
+C	Brasilia	2996899	Brasil
+C	Ciudad de Kuwait	2989000	Kuwait
+C	Tianshui	2984659	República Popular China
+C	Rizhao	2968365	República Popular China
+C	Saná	2957000	Yemen
+C	Taskent	2956384	Uzbekistán
+C	Meishan	2955219	República Popular China
+C	Kiev	2952301	Ucrania
+C	Weihai	2906548	República Popular China
+C	Daqing	2904532	República Popular China
+C	Bursa	2901396	Turquía
+C	Jingmen	2897500	República Popular China
+C	Mbuji-Mayi	2892000	República Democrática del Congo
+C	Bandung	2875673	Indonesia
+C	Haikou	2873358	República Popular China
+C	Chaoyang	2872857	República Popular China
+C	Xiangtan	2864800	República Popular China
+C	Pionyang	2863000	Corea del Norte
+C	Yinchuan	2859074	República Popular China
+C	Shaoguan	2855131	República Popular China
+C	Heyuan	2837686	República Popular China
+C	San Luis Potosí	2822255	México
+C	Đà Nẵng	2819900	Vietnam
+C	Omdurmán	2805396	Sudán
+C	Mudanjiang	2798723	República Popular China
+C	Toronto	2794356	Canadá
+C	Duala	2768436	Camerún
+C	Osaka	2751862	Japón
+C	Songyuan	2750000	República Popular China
+C	Chicago	2746388	Estados Unidos
+C	Roma	2743851	Italia
+C	Shanwei	2738482	República Popular China
+C	Longyan	2723637	República Popular China
+C	Tieling	2717732	República Popular China
+C	Baotou	2709378	República Popular China
+C	Brisbane	2706966	Australia
+C	Dingxi	2698624	República Popular China
+C	Damasco	2685360	Siria
+C	Nanping	2680645	República Popular China
+C	Zigong	2678899	República Popular China
+C	Xianning	2658316	República Popular China
+C	Guayaquil	2650288	Ecuador
+C	Huludao	2623541	República Popular China
+C	Yangjiang	2602959	República Popular China
+C	Ziyang	2593843	República Popular China
+C	Chaozhou	2568387	República Popular China
+C	Ibadán	2559853	Nigeria
+C	Jiamusi	2552097	República Popular China
+C	Hulun Buir	2549252	República Popular China
+C	Zona Metropolitana de Juárez y El Paso	2539946	México
+C	Medellín	2529403	Colombia
+C	Lishui	2507396	República Popular China
+C	Xuancheng	2500063	República Popular China
+C	Khatumo	2500000	Somalia
+C	Ankang	2493436	República Popular China
+C	La Habana	2492618	Cuba
+C	Luanda	2487444	Angola
+C	Sanming	2486450	República Popular China
+C	Guangyuan	2484122	República Popular China
+C	Huangshi	2471700	República Popular China
+C	Cali	2471474	Colombia
+C	Anshun	2470630	República Popular China
+C	Xining	2467965	República Popular China
+C	Lusaka	2467563	Zambia
+C	Uagadugú	2453496	Burkina Faso
+C	Dandong	2444697	República Popular China
+C	Daegu	2444412	Corea del Sur
+C	Taipéi	2442991	República de China
+C	Yaundé	2440462	Camerún
+C	Zhuhai	2439585	República Popular China
+C	Baoshan	2431211	República Popular China
+C	Yingkou	2428534	República Popular China
+C	Antalya	2426356	Turquía
+C	Beirut	2421354	Líbano
+C	Salvador	2417678	Brasil
+C	Longnan	2407272	República Popular China
+C	Nagpur	2405665	India
+C	Pu'er	2404954	República Popular China
+C	Yunfu	2383350	República Popular China
+C	Bekasi	2381053	Indonesia
+C	Ghaziabad	2375820	India
+C	Luohe	2367490	República Popular China
+C	Argel	2364230	Argelia
+C	Taoyuan	2356795	República de China
+C	Mogadiscio	2330708	Somalia
+C	Depok	2330333	Indonesia
+C	Nagoya	2326844	Japón
+C	Belo Horizonte	2315560	Brasil
+C	Houston	2304580	Estados Unidos
+C	Manaos	2303732	Brasil
+C	Bakú	2300500	Azerbaiyán
+C	Provincia de Konya	2296347	Turquía
+C	Yan'an	2282581	República Popular China
+C	Quzhou	2276184	República Popular China
+C	Lincang	2257991	República Popular China
+C	Yuxi	2249502	República Popular China
+C	Caracas	2245744	Venezuela
+C	Tangerang	2237006	Indonesia
+C	Laibin	2233900	República Popular China
+C	Konya	2232374	Turquía
+C	Almaty	2228675	Kazajistán
+C	Suizhou	2221000	República Popular China
+C	Qingyang	2211191	República Popular China
+C	Santo Domingo	2201941	República Dominicana
+C	Jincheng	2194545	República Popular China
+C	Dongying	2193518	República Popular China
+C	Lomé	2188376	Togo
+C	Maanshan	2159930	República Popular China
+C	Ciudad de Ordos	2153638	República Popular China
+C	Harare	2150000	Zimbabue
+C	Brazzaville	2145783	Congo
+C	Perth	2141834	Australia
+C	Nom Pen	2129371	Camboya
+C	Hải Phòng	2124500	Vietnam
+C	Medan	2109330	Indonesia
+C	París	2103778	Francia
+C	Chongzuo	2099400	República Popular China
+C	Rawalpindi	2098231	Pakistán
+C	Hezhou	2072600	República Popular China
+C	Pingliang	2068033	República Popular China
+C	Rajkot	2043000	India
+C	Shangluo	2041231	República Popular China
+C	Visakhapatnam	2035922	India
+C	Sanmenxia	2034872	República Popular China
+C	Baicheng	2032356	República Popular China
+C	Viena	2028289	Austria
+C	Gujranwala	2027001	Pakistán
+C	Alepo	2003671	Siria
+C	Puning	1998619	República Popular China
+C	Minsk	1995091	Bielorrusia
+C	Sanliurfa	1985753	Turquía
+C	Binhai	1973752	República Popular China
+C	Kananga	1971704	República Democrática del Congo
+C	Huaibei	1970265	República Popular China
+C	Peshawar	1970042	Pakistán
+C	Tijuana	1964788	México
+C	Isfahán	1961260	Irán
+C	Sapporo	1959313	Japón
+C	Provincia de Kocaeli	1953035	Turquía
+C	Irbid	1911600	Jordania
+C	Área urbana de Silesia Superior	1903000	Polonia
+C	Manila	1902590	Filipinas
+C	Montreal	1895211	Canadá
+C	Thane	1886941	India
+C	Tainan	1874686	República de China
+C	Multan	1871843	Pakistán
+C	Hamburgo	1869473	Alemania
+C	Varsovia	1862402	Polonia
+C	Jixi	1862165	República Popular China
+C	Fushun	1861372	República Popular China
+C	Liaoyang	1858768	República Popular China
+C	Beihai	1853227	República Popular China
+C	Dávao	1848947	Filipinas
+C	Fuxin	1819339	República Popular China
+C	Wuwei	1815059	República Popular China
+C	Pingxiang	1804805	República Popular China
+C	Bhopal	1798218	India
+C	Mosul	1792000	Irak
+C	Lubumbashi	1786397	República Democrática del Congo
+C	Acra	1782150	Ghana
+C	Ciudad de Benín	1780000	Nigeria
+C	Curitiba	1773718	Brasil
+C	Adana	1765981	Turquía
+C	Quito	1763275	Ecuador
+C	Monrovia	1761032	Liberia
+C	Garua	1750000	Camerún
+C	Kigali	1745555	Ruanda
+C	Hyderabad	1732693	Pakistán
+C	Diyarbakır	1732396	Turquía
+C	Barcelona	1717247	España
+C	Bucarest	1716961	Rumania
+C	Shuozhou	1714857	República Popular China
+C	Caloocan	1712945	Filipinas
+C	Benxi	1709538	República Popular China
+C	Baiyin	1708751	República Popular China
+C	Ulanqab	1706328	República Popular China
+C	Abuya	1693400	Nigeria
+C	Patna	1684222	India
+C	Gaziantep	1680723	Turquía
+C	Kampala	1680600	Uganda
+C	Budapest	1675777	Hungría
+C	Heihe	1673899	República Popular China
+C	Bayannur	1669915	República Popular China
+C	Conakri	1667864	Guinea
+C	Tangerang del Sur	1644899	Indonesia
+C	Masvingo	1638528	Zimbabue
+C	Novosibirsk	1637266	Rusia
+C	Semarang	1621384	Indonesia
+C	Jingdezhen	1618979	República Popular China
+C	Ludhiāna	1618879	India
+C	Phoenix	1608139	Estados Unidos
+C	Fukuoka	1603043	Japón
+C	Agra	1585705	India
+C	León de Los Aldama	1579803	México
+C	Meerut	1571434	India
+C	Abu Dhabi	1570000	Emiratos Árabes Unidos
+C	Hebi	1569208	República Popular China
+C	Madurai	1561129	India
+C	Jamshedpur	1558000	India
+C	Maracaibo	1551539	Venezuela
+C	Ciudad de Panamá	1540000	Panamá
+C	Kawasaki	1539522	Japón
+C	Zhangjiajie	1537900	República Popular China
+C	Palembang	1535952	Indonesia
+C	Kōbe	1521707	Japón
+C	Rui'an	1520386	República Popular China
+C	Guiping	1511011	República Popular China
+C	Ya'an	1507258	República Popular China
+C	Córdoba	1505250	Argentina
+C	Múnich	1505036	Alemania
+C	Ciudad Juárez	1501551	México
+C	New Cairo	1500000	Egipto
+C	Niamey	1496260	Níger
+C	Gwangju	1490092	Corea del Sur
+C	Recife	1488920	Brasil
+C	Nashik	1486053	India
+C	Valencia	1484430	Venezuela
+C	Onitsha	1483000	Nigeria
+C	Daejeon	1475221	Corea del Sur
+C	Auckland	1470100	Nueva Zelanda
+C	Ekaterimburgo	1468833	Rusia
+C	Kioto	1463723	Japón
+C	Shuangyashan	1462626	República Popular China
+C	Nuakchot	1446761	Mauritania
+C	Dakar	1438725	Senegal
+C	Goiânia	1437366	Brasil
+C	Metrópoli de Lyon	1436354	Francia
+C	Guyuan	1426000	República Popular China
+C	Mascate	1421409	Omán
+C	Járkov	1421125	Ucrania
+C	Pointe-Noire	1420612	Congo
+C	Wenling	1416199	República Popular China
+C	Medina	1411599	Arabia Saudí
+C	Faridabad	1404653	India
+C	Praga	1397880	República Checa
+C	Haidong	1396845	República Popular China
+C	Quảng Ninh	1396500	Vietnam
+C	Ulán Bator	1396288	Mongolia
+C	Panjin	1392493	República Popular China
+C	Kayseri	1389680	Turquía
+C	Porto Alegre	1388794	Brasil
+C	Adelaida	1387290	Australia
+C	San Diego	1386932	Estados Unidos
+C	Guadalajara	1385621	México
+C	Wuzhong	1382713	República Popular China
+C	Samsun	1368488	Turquía
+C	Kisangani	1366000	República Democrática del Congo
+C	Milán	1363093	Italia
+C	Chizhou	1342764	República Popular China
+C	Macasar	1338663	Indonesia
+C	Tiflis	1331485	Georgia
+C	Huangshan	1330565	República Popular China
+C	Kazán	1329825	Rusia
+C	Gaozhou	1328657	República Popular China
+C	Barranquilla	1326588	Colombia
+C	Basora	1326564	Irak
+C	Saitama	1325843	Japón
+C	Guarulhos	1324781	Brasil
+C	Yangquan	1318505	República Popular China
+C	Tongling	1311726	República Popular China
+C	Taguig	1308085	Filipinas
+C	Calgary	1306784	Canadá
+C	Dallas	1304379	Estados Unidos
+C	Belém	1303403	Brasil
+C	Montevideo	1302954	Uruguay
+C	Tonghua	1302778	República Popular China
+C	Nova Iguaçu	1297704	Brasil
+C	Baishan	1296127	República Popular China
+C	Trípoli	1293016	Libia
+C	Tánger	1275428	Marruecos
+C	Antananarivo	1275207	Madagascar
+C	Soweto	1271628	Sudáfrica
+C	Jabalpur	1267564	India
+C	Municipalidad Metropolitana Nelson Mandela	1263051	Sudáfrica
+C	Zapopan	1257547	México
+C	Yongcheng	1256409	República Popular China
+C	Yuyao	1254032	República Popular China
+C	Lijiang	1253878	República Popular China
+C	Balıkesir	1250610	Turquía
+C	Sarja	1247749	Emiratos Árabes Unidos
+C	Huế	1236393	Vietnam
+C	Lufeng	1235827	República Popular China
+C	Suwon	1234300	Corea del Sur
+C	Hargeisa	1227620	Somalilandia
+C	Mandalay	1225546	Birmania
+C	Vasai-Virar	1222390	India
+C	Panzhihua	1214121	República Popular China
+C	Campinas	1213792	Brasil
+C	Sofía	1213134	Bulgaria
+C	Mombasa	1208333	Kenia
+C	Xinyu	1202499	República Popular China
+C	Zhangye	1199515	República Popular China
+C	Benarés	1198491	India
+C	Nizhni Nóvgorod	1198245	Rusia
+C	Hiroshima	1198021	Japón
+C	Chiang Mai	1198000	Tailandia
+C	Belgrado	1197714	Serbia
+C	Maiduguri	1197497	Nigeria
+C	Bátam	1196396	Indonesia
+C	Rosario	1193605	Argentina
+C	Shymkent	1191877	Kazajistán
+C	Biskek	1191000	Kirguistán
+C	Doha	1186023	Catar
+C	Ahvaz	1184788	Irán
+C	Srinagar	1180570	India
+C	Liaoyuan	1176239	República Popular China
+C	Malang	1175282	Indonesia
+C	Aurangabad	1175116	India
+C	Fez	1167842	Marruecos
+C	Bandar Lampung	1166761	Indonesia
+C	Naipyidó	1160242	Birmania
+C	Aba	1160000	Nigeria
+C	Amritsar	1159227	India
+C	Zhoushan	1157817	República Popular China
+C	Krasnodar	1154885	Rusia
+C	Adén	1154410	Yemen
+C	Samara	1154223	Rusia
+C	Yingtan	1154223	República Popular China
+C	Leiyang	1151554	República Popular China
+C	Yichun (Heilongjiang)	1148126	República Popular China
+C	Rostov del Don	1143123	Rusia
+C	Monterrey	1142952	México
+C	Birmingham	1137100	Reino Unido
+C	Maputo	1133200	Mozambique
+C	Van	1127612	Turquía
+C	Ulsan	1127553	Corea del Sur
+C	Quilamba Quiaxi	1120781	Angola
+C	Navi Mumbai	1119477	India
+C	Guwahati	1116267	India
+C	Ereván	1106300	Armenia
+C	Biên Hòa	1104000	Vietnam
+C	Maracay	1102088	Venezuela
+C	Omsk	1101367	Rusia
+C	Jiuquan	1095947	República Popular China
+C	Krasnoyarsk	1092851	Rusia
+C	Yamena	1092066	Chad
+C	Yongin	1084817	Corea del Sur
+C	Mexicali	1080000	México
+C	Ezhou	1079353	República Popular China
+C	Astaná	1078362	Kazajistán
+C	Ranchi	1073440	India
+C	Gwalior	1069276	India
+C	Zhongwei	1067336	República Popular China
+C	Goyang	1061929	Corea del Sur
+C	Sendai	1061177	Japón
+C	Barquisimeto	1059092	Venezuela
+C	Hegang	1058665	República Popular China
+C	Tegucigalpa	1055729	Honduras
+C	Chandigarh	1055450	India
+C	Jerusalén	1050151	Palestina
+C	Vijayawada	1048240	India
+C	Fangchenggang	1046068	República Popular China
+C	Vorónezh	1041722	Rusia
+C	Mersin	1040507	Turquía
+C	São Luís	1037775	Brasil
+C	Jodhpur	1033918	India
+C	Matola	1032197	Mozambique
+C	Ogbomosho	1032000	Nigeria
+C	Sanya	1031396	República Popular China
+C	Asjabad	1030063	Turkmenistán
+C	Enugu	1029400	Nigeria
+C	Santo Domingo	1029110	Chile
+C	Denizli	1027782	Turquía
+C	Perm	1027518	Rusia
+C	Shubrā al-Khaymah	1025569	Egipto
+C	Colonia	1025523	Alemania
+C	Zamboanga	1018849	Filipinas
+C	Ottawa	1017449	Canadá
+C	Islamabad	1014825	Pakistán
+C	San José	1013240	Estados Unidos
+C	Volgogrado	1012219	Rusia
+C	Edmonton	1010899	Canadá
+C	Odesa	1010537	Ucrania
+C	Raipur	1010087	India
+C	Changwon	1009998	Corea del Sur
+C	Arequipa	1008290	Perú
+C	Hwaseong	1004079	Corea del Sur
+C	Marrakech	1002697	Marruecos
+C	Kotah	1001694	India
+C	Quetta	1001205	Pakistán
+C	Bareilly	1000000	India
+C	Ciudad de Guatemala	994938	Guatemala
+C	Lilongüe	989318	Malaui
+C	Puerto Príncipe	987310	Haití
+C	Estocolmo	984748	Suecia
+C	Pekanbaru	983356	Indonesia
+C	Bógor	982469	Indonesia
+C	Chiba	975014	Japón
+C	Kirkuk	975000	Irak
+C	Ruzhou	974541	República Popular China
+C	Dnipró	968502	Ucrania
+C	Narayanganj	967951	Bangladés
+C	Cebú	965332	Filipinas
+C	Charlotte	964784	Estados Unidos
+C	Asmara	963000	Eritrea
+C	Campo Grande	962883	Brasil
+C	Austin	961855	Estados Unidos
+C	Coimbatore	959823	India
+C	Danzhou	954259	República Popular China
+C	Solapur	951558	India
+C	Freetown	951000	Sierra Leona
+C	Seongnam	948757	Corea del Sur
+C	Vientián	948487	Laos
+C	Dusambé	948251	Tayikistán
+C	Kermanshah	946651	Irán
+C	Salé	945101	Marruecos
+C	Yingde	941325	República Popular China
+C	Kingston	937700	Jamaica
+C	Luoding	936931	República Popular China
+C	Jartum Norte	936349	Sudán
+C	Kitakyūshū	935084	Japón
+C	Aguascalientes	934424	México
+C	Khulna	928891	Bangladés
+C	Chihuahua	925762	México
+C	Ámsterdam	921468	Países Bajos
+C	Mysore	920550	India
+C	Qitaihe	920471	República Popular China
+C	Trujillo	919899	Perú
+C	Fort Worth	918915	Estados Unidos
+C	Tiruchirappalli	916857	India
+C	Cartagena de Indias	914552	Colombia
+C	Padang	909040	Indonesia
+C	Owerri	908109	Nigeria
+C	Columbus	905748	Estados Unidos
+C	Bobo-Dioulasso	903887	Burkina Faso
+C	Lubango	903564	Angola
+C	Dammam	903312	Arabia Saudí
+C	Nápoles	901747	Italia
+C	Donetsk	901645	Ucrania
+C	Libreville	899000	Gabón
+C	São Gonçalo	896744	Brasil
+C	Mérida	892363	México
+C	Bangui	889231	República Centroafricana
+C	Abeokuta	888924	Nigeria
+C	Cancún	888797	México
+C	Moradabad	887871	India
+C	Indianápolis	887642	Estados Unidos
+C	Duque de Caxias	886917	Brasil
+C	Tabuk	886036	Arabia Saudí
+C	El Alto	885035	Bolivia
+C	Solimania	878146	Irak
+C	Klang	878000	Malasia
+C	Jamnagar	877000	India
+C	Gurugram	876824	India
+C	Yangchun	875896	República Popular China
+C	Ramadi	874543	Irak
+C	Aligarh	874408	India
+C	San Francisco	873965	Estados Unidos
+C	Barinas	873962	Venezuela
+C	Jalandhar	873725	India
+C	Eskişehir	871187	Turquía
+C	Teresina	868075	Brasil
+C	Lhasa	867891	República Popular China
+C	Ipoh	866772	Malasia
+C	Viana	865863	Angola
+C	Saltillo	864431	México
+C	Ikeja	861300	Nigeria
+C	Turín	856087	Italia
+C	Hermosillo	855563	México
+C	Pásig	853050	Filipinas
+C	Cheongju	848000	Corea del Sur
+C	Akure	847903	Nigeria
+C	Ilorin	847582	Nigeria
+C	Erbil	846000	Irak
+C	Katmandú	845767	Nepal
+C	Huambo	844000	Angola
+C	Sarátov	838042	Rusia
+C	Bhubaneshwar	837737	India
+C	Municipalidad Metropolitana de Buffalo City	834997	Sudáfrica
+C	Tongchuan	834437	República Popular China
+C	João Pessoa	833932	Brasil
+C	Samarinda	831460	Indonesia
+C	Sakai	827277	Japón
+C	Trebisonda	824352	Turquía
+C	Cazenga	823025	Angola
+C	Jos	821618	Nigeria
+C	Mira Bhayandar	814655	India
+C	São Bernardo do Campo	810729	Brasil
+C	Culiacán	808416	México
+C	Cracovia	804237	Polonia
+C	Orán	803329	Argelia
+C	Blantire	800264	Malaui
+C	Shigatse	798153	República Popular China
+C	Johor Bahru	797882	Malasia
+C	Bordeaux Métropole	796273	Francia
+C	Laiyang	794986	República Popular China
+C	Santiago de Querétaro	794789	México
+C	George Town	794313	Malasia
+C	Puerto Saíd	791749	Egipto
+C	Niigata	790646	Japón
+C	Hamamatsu	788211	Japón
+C	Municipio Metropolitano de Mangaung	787803	Sudáfrica
+C	Gongyi	785242	República Popular China
+C	Kasgar	782662	República Popular China
+C	Goma	781875	República Democrática del Congo
+C	Cotonú	780000	Benín
+C	Xingning	779411	República Popular China
+C	Homs	775404	Siria
+C	Bucheon	772450	Corea del Sur
+C	Valencia	769128	España
+C	Hamhung	768551	Corea del Norte
+C	Erzurum	767848	Turquía
+C	Zagreb	767131	Croacia
+C	Al Ain	766936	Emiratos Árabes Unidos
+C	Zaria	766007	Nigeria
+C	Pikine	764597	Senegal
+C	Bahawalpur	762111	Pakistán
+C	Uberlândia	761835	Brasil
+C	Chamdo	760966	República Popular China
+C	Fráncfort del Meno	760656	Alemania
+C	Kaduna	760084	Nigeria
+C	La Paz	755732	Bolivia
+C	Maturín	753254	Venezuela
+C	Shizuishan	751389	República Popular China
+C	Ciudad Guayana	751331	Venezuela
+C	Natal	751300	Brasil
+C	Winnipeg	749607	Canadá
+C	Santo André	748919	Brasil
+C	Dasmariñas	744511	Filipinas
+C	Thiruvananthapuram	743691	India
+C	Nampula	743000	Mozambique
+C	Pretoria	741651	Sudáfrica
+C	Cagayán de Oro	741617	Filipinas
+C	Calabar	741000	Nigeria
+C	Bouaké	740000	Costa de Marfil
+C	Cabinda	739182	Angola
+C	Kumamoto	738385	Japón
+C	São José dos Campos	737310	Brasil
+C	Seattle	737015	Estados Unidos
+C	Urmía	736224	Irán
+C	Dispur	734577	India
+C	Namyangju	732376	Corea del Sur
+C	Ribeirão Preto	731639	Brasil
+C	Osogbo	731000	Nigeria
+C	Tamale	729768	Ghana
+C	Jiyuan	727265	República Popular China
+C	Sagamihara	725696	Japón
+C	Náyaf	724700	Irak
+C	Sorocaba	723574	Brasil
+C	General Santos	722059	Filipinas
+C	Okayama	720043	Japón
+C	San Pedro Sula	719064	Honduras
+C	Mississauga	717961	Canadá
+C	Leópolis	717273	Ucrania
+C	Shihezi	717000	República Popular China
+C	Suez	716458	Egipto
+C	Denver	715522	Estados Unidos
+C	Jaboatão dos Guararapes	711330	Brasil
+C	Zaporiyia	710052	Ucrania
+C	Zanzíbar	709809	Tanzania
+C	Bhiwandi	709665	India
+C	Latakia	709000	Siria
+C	Subang Jaya	708296	Malasia
+C	Bukavu	707053	República Democrática del Congo
+C	Mwanza	706453	Tanzania
+C	Saharanpur	705478	India
+C	Warangal	704570	India
+C	Parachinar	700000	Pakistán
+C	Jeju	698358	Corea del Sur
+C	Hama	696863	Siria
+C	Helsinki	694392	Finlandia
+C	Turfán	693988	República Popular China
+C	Bauchi	693700	Nigeria
+C	Salem	693236	India
+C	Bremen	693204	Alemania
+C	Lokoja	692050	Nigeria
+C	Guadalupe	691931	México
+C	Cuiabá	691875	Brasil
+C	Reynosa	691557	México
+C	Torreón	690193	México
+C	Kerbala	690100	Irak
+C	Washington D. C.	689545	Estados Unidos
+C	Nashville	689447	Estados Unidos
+C	San José del Monte	685688	Filipinas
+C	Shizuoka	685589	Japón
+C	Ciudad de Sevilla	684025	España
+C	Macao	682100	República Popular China
+C	Oklahoma City	681054	Estados Unidos
+C	Pontianak	680880	Indonesia
+C	Rasht	679995	Irán
+C	El Paso	678815	Estados Unidos
+C	Tasikmalaya	678027	Indonesia
+C	Cochín	677381	India
+C	Boston	675647	Estados Unidos
+C	Gotemburgo	674529	Suecia
+C	Contagem	673849	Brasil
+C	Breslavia	673531	Polonia
+C	Acapulco de Juárez	673478	México
+C	Gorakhpur	673446	India
+C	Kumul	673383	República Popular China
+C	Denpasar	670210	Indonesia
+C	Vitarte	668592	Perú
+C	Ch'ŏngjin	667929	Corea del Norte
+C	Copenhague	667099	Dinamarca
+C	Zaragoza	666880	España
+C	Bulawayo	665940	Zimbabue
+C	Róterdam	664311	Países Bajos
+C	Villavicencio	664148	Colombia
+C	Toliatti	662683	Rusia
+C	Majachkalá	662660	Rusia
+C	Vancouver	662248	Canadá
+C	Banjarmasin	662230	Indonesia
+C	Catia La Mar	661897	Venezuela
+C	Bacoor	661381	Filipinas
+C	Jalingo	660213	Nigeria
+C	Sargodha	659862	Pakistán
+C	Buyumbura	658859	Burundi
+C	Cheonan	656583	Corea del Sur
+C	Brampton	656480	Canadá
+C	Victoria de Durango	654876	México
+C	Jeonju	653055	Corea del Sur
+C	Portland	652503	Estados Unidos
+C	Tlaquepaque	650123	México
+C	Lodz	648711	Polonia
+C	Colombo	647557	Sri Lanka
+C	Guntur	647508	India
+C	Atenas	643452	Grecia
+C	Las Vegas	641903	Estados Unidos
+C	Funabashi	641499	Japón
+C	Detroit	639111	Estados Unidos
+C	Petaling Jaya	638516	Malasia
+C	Noida	637272	India
+C	Memphis	633104	Estados Unidos
+C	Aracaju	632744	Brasil
+C	Bidhannagar	632107	India
+C	Cochabamba	632013	Bolivia
+C	Bengasi	631555	Libia
+C	Glasgow	626410	Reino Unido
+C	Namangán	626120	Uzbekistán
+C	Bhilai	625700	India
+C	Kitwe	625000	Zambia
+C	Bacólod	624787	Filipinas
+C	Palermo	624618	Italia
+C	Mangalore	623841	India
+C	Ansan	623256	Corea del Sur
+C	El Mansurá	621953	Egipto
+C	Barnaúl	621598	Rusia
+C	Düsseldorf	619444	Alemania
+C	Vilna	619405	Lituania
+C	Helwan	619293	Egipto
+C	Al Hudayda	617871	Yemen
+C	Joinville	616317	Brasil
+C	Izhevsk	616297	Rusia
+C	Leipzig	615932	Alemania
+C	Jabárovsk	615600	Rusia
+C	Las Piñas	615549	Filipinas
+C	Taiz	615467	Yemen
+C	Bucaramanga	614860	Colombia
+C	Kandahar	614254	Afganistán
+C	Serang	613356	Indonesia
+C	Uliánovsk	612516	Rusia
+C	Jambi	612162	Indonesia
+C	Stuttgart	609365	Alemania
+C	Kozhikode	609224	India
+C	Kuantan	607778	Malasia
+C	Gold Coast	607665	Australia
+C	Pyeongtaek	607435	Corea del Sur
+C	Cuttack	606007	India
+C	Irkutsk	605708	Rusia
+C	Malanje	604215	Angola
+C	Krivói Rog	603904	Ucrania
+C	Ciudad de Yibuti	603900	Yibuti
+C	Tianchang	603780	República Popular China
+C	Túnez	602560	Túnez
+C	San Miguel de Tucumán	601888	Argentina
+C	Dortmund	600880	Alemania
+C	Málaga	599063	España
+C	Balikpapan	598043	Indonesia
+C	Durban	595061	Sudáfrica
+C	Salta	594772	Argentina
+C	Kagoshima	593754	Japón
+C	Mar del Plata	593337	Argentina
+C	Irapuato	592953	México
+C	Dublín	592713	Irlanda
+C	El-Mahalla El-Kubra	592573	Egipto
+C	Sialkot	591668	Pakistán
+C	Vladivostok	591628	Rusia
+C	Pereira	590554	Colombia
+C	Gaza	590481	Palestina
+C	Riga	588911	Letonia
+C	Zahedán	587730	Irán
+C	Florianópolis	587486	Brasil
+C	Cimahi	586580	Indonesia
+C	Mbale	586300	Uganda
+C	Baltimore	585708	Estados Unidos
+C	Biñán	584479	Filipinas
+C	Shah Alam	584340	Malasia
+C	Londrina	581382	Brasil
+C	Taif	579970	Arabia Saudí
+C	Puerto Sudán	579942	Sudán
+C	Serra	579720	Brasil
+C	Tuxtla Gutiérrez	578830	México
+C	Dehradun	578420	India
+C	Milwaukee	577222	Estados Unidos
+C	Malegaon	576642	India
+C	Hachiōji	575721	Japón
+C	Calambá	575046	Filipinas
+C	Quebec	574482	Canadá
+C	Puente Alto	573935	Chile
+C	Essen	573618	Alemania
+C	Kabinda	572000	República Democrática del Congo
+C	Hamilton	569353	Canadá
+C	Surrey	568322	Canadá
+C	Ciudad Bolívar	567953	Venezuela
+C	Callao	567702	Perú
+C	Dār as-Salām	567516	Egipto
+C	Génova	567362	Italia
+C	Chisináu	567038	Moldavia
+C	Durgapur	566517	India
+C	Albuquerque	564559	Estados Unidos
+C	Asansol	563917	India
+C	Yaroslavl	563717	Rusia
+C	Dresde	562764	Alemania
+C	Asiut	562061	Egipto
+C	Benguela	561775	Angola
+C	El Obeid	560471	Sudán
+C	Ensenada	557430	México
+C	Wuhai	556621	República Popular China
+C	Herat	556205	Afganistán
+C	Aparecida de Goiânia	556021	Brasil
+C	Hamadán	554406	Irán
+C	Rourkela	552970	India
+C	Chiclayo	552508	Perú
+C	Muntinlupa	552225	Filipinas
+C	Surakarta	552118	Indonesia
+C	Mequinez	551503	Marruecos
+C	Amravati	549370	India
+C	La Haya	548320	Países Bajos
+C	Náberezhnye Chelny	548221	Rusia
+C	Andijon	547800	Uzbekistán
+C	Nellore	547621	India
+C	Samarcanda	546303	Uzbekistán
+C	Ibagué	546003	Colombia
+C	Lisboa	545796	Portugal
+C	Tomsk	544566	Rusia
+C	Valledupar	544134	Colombia
+C	ciudad de Málaga	543392	España
+C	Kémerovo	542928	Rusia
+C	Tucson	542629	Estados Unidos
+C	Ajmer	542321	India
+C	Fresno	542107	Estados Unidos
+C	Heroica Matamoros	541979	México
+C	Mbeya	541603	Tanzania
+C	Nasiriya	541600	Irak
+C	Al-Hillah	541034	Irak
+C	Juiz de Fora	540756	Brasil
+C	Sekondi-Takoradi	539548	Ghana
+C	Sahiwal	538344	Pakistán
+C	Agadir	538000	Marruecos
+C	Kermán	537718	Irán
+C	Oremburgo	536515	Rusia
+C	Leeds	536280	Reino Unido
+C	Kasala	536009	Sudán
+C	Gimhae	534124	Corea del Sur
+C	Núremberg	531159	Alemania
+C	Beira	530604	Mozambique
+C	Yazd	529673	Irán
+C	Amberes	529247	Bélgica
+C	Touba	529176	Senegal
+C	Bikaner	529007	India
+C	Kosti	528458	Sudán
+C	Ndola	528330	Zambia
+C	Mixco	527828	Guatemala
+C	Himeji	527596	Japón
+C	Bandar Abbas	526648	Irán
+C	Santa Teresa del Tuy	525321	Venezuela
+C	Sacramento	524943	Estados Unidos
+C	Caxias do Sul	523716	Brasil
+C	Hannover	522803	Alemania
+C	Agartala	522613	India
+C	Arak	520944	Irán
+C	Paju	520803	Corea del Sur
+C	Pohang	520305	Corea del Sur
+C	Riazán	519315	Rusia
+C	Campos dos Goytacazes	519259	Brasil
+C	Lyon	519127	Francia
+C	Fayún	519047	Egipto
+C	Utsunomiya	518197	Japón
+C	Sheffield	518090	Reino Unido
+C	Porto Velho	517709	Brasil
+C	Makurdi	517342	Nigeria
+C	Karagandá	515632	Kazajistán
+C	Rabat	515619	Marruecos
+C	Ujjain	515215	India
+C	Toulouse	514819	Francia
+C	Siheung	514274	Corea del Sur
+C	Liverpool	513441	Reino Unido
+C	Patan	513200	Nepal
+C	Sodo	512498	Etiopía
+C	Amara	511500	Irak
+C	Carrefour	511345	Haití
+C	Kansas City	508090	Estados Unidos
+C	Kenitra	507736	Marruecos
+C	Jhansi	507000	India
+C	Matsuyama	506743	Japón
+C	Raleigh	506306	Estados Unidos
+C	Uchda	506224	Marruecos
+C	Ulhasnagar	506098	India
+C	Santiago de Cuba	506037	Cuba
+C	Santa Marta	505915	Colombia
+C	Nagqu	504838	República Popular China
+C	Mesa	504258	Estados Unidos
+C	São José do Rio Preto	504166	Brasil
+C	Jammu	502197	India
+C	Ife	501952	Nigeria
+C	Mazatlán	501441	México
+C	Duisburgo	500810	Alemania
+C	Yuba	500088	Sudán del Sur
+C	Ciudad del Ramadon 10	500000	Egipto
+C	Ctesifonte	500000	Irak
+C	Sukkur	499900	Pakistán
+C	Gómel	499853	Bielorrusia
+C	Hsinchu	499348	República de China
+C	Atlanta	498715	Estados Unidos
+C	Lapulapu	497813	Filipinas
+C	Matsudo	497514	Japón
+C	Cheboksari	497061	Rusia
+C	Niterói	496696	Brasil
+C	Ichikawa	495768	Japón
+C	Nyala	492984	Sudán
+C	Villa Nueva	492480	Guatemala
+C	Bisáu	492004	Guinea-Bisáu
+C	Kota Bharu	491237	Malasia
+C	Higashiōsaka	490819	Japón
+C	Larkana	490508	Pakistán
+C	Karamay	490348	República Popular China
+C	Ajman	490035	Emiratos Árabes Unidos
+C	Kaliningrado	488690	Rusia
+C	Belgaum	488157	India
+C	Edimburgo	488050	Reino Unido
+C	Penza	487978	Rusia
+C	Gdansk	487834	Polonia
+C	Nishinomiya	487010	Japón
+C	Windhoek	486169	Namibia
+C	Omaha	486051	Estados Unidos
+C	Sebastopol	485386	Ucrania
+C	Vellore	484690	India
+C	Ángeles	483452	Filipinas
+C	Belford Roxo	483087	Brasil
+C	General Trias	482453	Filipinas
+C	Zarqa	481300	Jordania
+C	Bratislava	480902	Eslovaquia
+C	Bafoussam	480000	Camerún
+C	Sylhet	479837	Bangladés
+C	Colorado Springs	478961	Estados Unidos
+C	Ananindeua	478778	Brasil
+C	East London	478676	Sudáfrica
+C	Chiniot	477781	Pakistán
+C	Ōita	477186	Japón
+C	Kírov	475871	Rusia
+C	Kurashiki	474862	Japón
+C	Gaya	474093	India
+C	Iloílo	473728	Filipinas
+C	Sheikhupura	473129	Pakistán
+C	Piura	473025	Perú
+C	Vila Velha	472762	Brasil
+C	Russeifa	472604	Jordania
+C	Bristol	472465	Reino Unido
+C	Morogoro	471409	Tanzania
+C	San Juan	471389	Argentina
+C	Mariquina	471323	Filipinas
+C	Sib	470878	Omán
+C	Mbandaka	470307	República Democrática del Congo
+C	Nicolaiev	470011	Ucrania
+C	Mazari Sharif	469247	Afganistán
+C	Kadıköy	467919	Turquía
+C	Baquba	467900	Irak
+C	Tel Aviv	467875	Israel
+C	Mactán	467824	Filipinas
+C	Buraidá	467410	Arabia Saudí
+C	Long Beach	466742	Estados Unidos
+C	Kupang	466632	Indonesia
+C	Astracán	465990	Rusia
+C	Mandalúyong	465902	Filipinas
+C	Constantina	465138	Argelia
+C	Junagadh	465000	India
+C	Jinchang	464050	República Popular China
+C	Uijeongbu	463324	Corea del Sur
+C	Esna	462787	Egipto
+C	Kanazawa	462479	Japón
+C	Asunción	462241	Paraguay
+C	Manado	461636	Indonesia
+C	Jalgaon	460468	India
+C	Fukuyama	459576	Japón
+C	Virginia Beach	459470	Estados Unidos
+C	Lanús	459263	Argentina
+C	Kurnool	457633	India
+C	Tallin	457572	Estonia
+C	Tula	456813	Rusia
+C	Kolwezi	456446	República Democrática del Congo
+C	Amagasaki	455555	Japón
+C	Malaca	455300	Malasia
+C	Manizales	454494	Colombia
+C	Pásay	453186	Filipinas
+C	Udaipur	451100	India
+C	Mogi das Cruzes	450785	Brasil
+C	Stávropol	450680	Rusia
+C	Laval	450629	Canadá
+C	Betim	450024	Brasil
+C	Sirajganj	450000	Bangladés
+C	Maheshtala	448317	India
+C	Islamshahr	448129	Irán
+C	Rajshahi	448087	Bangladés
+C	Ado Ekiti	446749	Nigeria
+C	Batman	445874	Turquía
+C	Kahramanmaraş	443575	Turquía
+C	Xalapa-Enríquez	443063	México
+C	Macapá	442933	Brasil
+C	Tonalá	442440	México
+C	São João de Meriti	440962	Brasil
+C	Zúrich	440935	Suiza
+C	Korhogo	440926	Costa de Marfil
+C	Oakland	440646	Estados Unidos
+C	Montes Claros	437601	Brasil
+C	Provincia de Phrae	437350	Tailandia
+C	Sunchon	437000	Corea del Norte
+C	Fujisawa	436744	Japón
+C	Sangli	436639	India
+C	Siguiri	436555	Guinea
+C	Lobito	436467	Angola
+C	Ulán-Udé	435067	Rusia
+C	Palma de Mallorca	434786	España
+C	Kursk	434696	Rusia
+C	Machida	434414	Japón
+C	Surgut	432875	Rusia
+C	Dutse	431800	Nigeria
+C	Santa Rosa	430920	Filipinas
+C	Zanjan	430871	Irán
+C	Khamis Mushait	430828	Arabia Saudí
+C	Letópolis	430609	Egipto
+C	Awka	430200	Nigeria
+C	Corrientes	430170	Argentina
+C	Minneapolis	429954	Estados Unidos
+C	Uyo	429900	Nigeria
+C	Masan	429612	Corea del Sur
+C	Tanta	429503	Egipto
+C	Ismailía	429465	Egipto
+C	Cusco	428450	Perú
+C	Sokoto	427760	Nigeria
+C	Kashiwa	427603	Japón
+C	Malatya	426381	Turquía
+C	Motihari	426158	India
+C	Aomori	425962	Japón
+C	Tepic	425942	México
+C	Akola	425817	India
+C	Piracicaba	423323	Brasil
+C	Tetuán	422757	Marruecos
+C	Yogyakarta	422732	Indonesia
+C	Sumqayit	422600	Azerbaiyán
+C	Skopie	422540	Macedonia del Norte
+C	Likasi	422535	República Democrática del Congo
+C	London	422324	Canadá
+C	Toyota	422106	Japón
+C	Elazığ	421726	Turquía
+C	Pa-An	421525	Birmania
+C	Gumi	421075	Corea del Sur
+C	Rahim Yar Khan	420419	Pakistán
+C	Manisa	420015	Turquía
+C	Seremban	419536	Malasia
+C	Campina Grande	419379	Brasil
+C	Santos	418608	Brasil
+C	Petrolina	418444	Brasil
+C	Taraz	418368	Kazajistán
+C	Mauá	418261	Brasil
+C	Lugansk	417990	Rusia
+C	Takamatsu	417814	Japón
+C	Arusha	416442	Tanzania
+C	Nuevo Laredo	416055	México
+C	Jhang	414131	Pakistán
+C	Boa Vista	413486	Brasil
+C	Jayapura	413283	Indonesia
+C	Tulsa	413066	Estados Unidos
+C	Toyama	413028	Japón
+C	Tver	412806	Rusia
+C	Sanandaj	412767	Irán
+C	Tirunelveli	411298	India
+C	Pasto	410835	Colombia
+C	Bellary	410445	India
+C	Sebennitos	410388	Egipto
+C	Maringá	409657	Brasil
+C	Kom Ombo	409311	Egipto
+C	Mataram	408900	Indonesia
+C	Santa Fe	408572	Argentina
+C	Magnitogorsk	408487	Rusia
+C	Patiala	406192	India
+C	Đà Lạt	406105	Vietnam
+C	Carapicuíba	405375	Brasil
+C	Bakersfield	403455	Estados Unidos
+C	Qazvin	402748	Irán
+C	Brno	402739	República Checa
+C	Caruaru	402290	Brasil
+C	Jundiaí	401896	Brasil
+C	Tarlac	401892	Filipinas
+C	Asuán	401890	Egipto
+C	Bogra	400983	Bangladés
+C	Wah Cantonment	400733	Pakistán
+C	Bhagalpur	400146	India
+C	Gifu	400118	Japón
+C	Montería	400000	Colombia
+C	Duma	400000	Siria
+C	Toyonaka	399263	Japón
+C	Dera Ghazi Khan	399064	Pakistán
+C	Anápolis	398869	Brasil
+C	Kisumu	397957	Kenia
+C	Kikwit	397737	República Democrática del Congo
+C	Wichita	397532	Estados Unidos
+C	Miyazaki	397476	Japón
+C	Kollam	397419	India
+C	Hirakata	396694	Japón
+C	Vitória da Conquista	396613	Brasil
+C	Sandakan	396290	Malasia
+C	Chimbote	395100	Perú
+C	Deir ez-Zor	395000	Siria
+C	Arlington	394266	Estados Unidos
+C	Diadema	393237	Brasil
+C	Bauru	392947	Brasil
+C	Yola	392854	Nigeria
+C	Muzaffarnagar	392768	India
+C	Nha Trang	392279	Vietnam
+C	Sejong	391984	Corea del Sur
+C	Diwaniya	391600	Irak
+C	Thiès	391253	Senegal
+C	San-Pédro	390654	Costa de Marfil
+C	Yokosuka	390275	Japón
+C	Hafar Al-Batin	389993	Arabia Saudí
+C	Malabon	389929	Filipinas
+C	Tirana	389323	Albania
+C	Aktobe	387807	Kazajistán
+C	Szczecin	387700	Polonia
+C	Cilegon	387543	Indonesia
+C	Lipá	387392	Filipinas
+C	Oyo	386723	Nigeria
+C	Aurora	386261	Estados Unidos
+C	Bhatpara	386019	India
+C	Butuán	385530	Filipinas
+C	Okazaki	385376	Japón
+C	Tampa	384959	Estados Unidos
+C	Suita	384953	Japón
+C	Arua	384656	Uganda
+C	Yidu	384598	República Popular China
+C	Kakinada	384182	India
+C	Nueva Orleans	383997	Estados Unidos
+C	Ciudad de Cotabato	383383	Filipinas
+C	Christchurch	383200	Nueva Zelanda
+C	Gusau	383162	Nigeria
+C	Hancheng	383097	República Popular China
+C	Belas	381861	Angola
+C	Canberra	381488	Australia
+C	Neiva	380019	Colombia
+C	Jubail	378949	Arabia Saudí
+C	Huancayo	378203	Perú
+C	Ichinomiya	378108	Japón
+C	Antioquía	377793	Turquía
+C	Iquitos	377609	Perú
+C	Kut	377600	Irak
+C	San Fernando	377534	Filipinas
+C	Panihati	377347	India
+C	Lianzhou	377220	República Popular China
+C	Pétion-Ville	376834	Haití
+C	Seis de Octubre	376302	Egipto
+C	Cariacica	376200	Brasil
+C	İzmit	376056	Turquía
+C	Ponta Grossa	375632	Brasil
+C	Dhule	375559	India
+C	Osh	375400	Kirguistán
+C	Itaquaquecetuba	375011	Brasil
+C	Cumaná	374706	Venezuela
+C	Rohtak	374292	India
+C	Bhawana	373841	Pakistán
+C	Jorramabad	373416	Irán
+C	Takasaki	372639	Japón
+C	Cleveland	372624	Estados Unidos
+C	Ambon	372249	Indonesia
+C	Briansk	372123	Rusia
+C	Malakwal	371869	Pakistán
+C	Toyohashi	371507	Japón
+C	Az Zubayr	370000	Irak
+C	Vínnitsa	369739	Ucrania
+C	Leicester	368600	Reino Unido
+C	Baguió	368426	Filipinas
+C	Iligan	368132	Filipinas
+C	Nagano	367184	Japón
+C	Namp'o	366815	Corea del Norte
+C	Alicante	366221	España
+C	Avellaneda	366117	Argentina
+C	Bilaspur (Chhattisgarh)	365579	India
+C	Franca	365494	Brasil
+C	Iseyin	365300	Nigeria
+C	Sivas	365274	Turquía
+C	Cabúyao	365202	Filipinas
+C	Grodno	364902	Bielorrusia
+C	Rio Branco	364756	Brasil
+C	Mandaue	364482	Filipinas
+C	Mardan	363788	Pakistán
+C	Wŏnsan	363127	Corea del Norte
+C	Coventry	362690	Reino Unido
+C	Geita	361671	Tanzania
+C	Cuenca	361524	Ecuador
+C	Blumenau	361261	Brasil
+C	Santarém	360871	Brasil
+C	Florencia	360603	Italia
+C	Sucre	360544	Bolivia
+C	Bengkulu	360495	Indonesia
+C	Keelung	360429	República de China
+C	Bhilwara	359483	India
+C	Utrecht	359370	Países Bajos
+C	Palu	359350	Indonesia
+C	Sinuiju	359341	Corea del Norte
+C	Umuahia	359230	Nigeria
+C	Bochum	358880	Alemania
+C	Ciudad Ondo	358430	Nigeria
+C	Batangas	358267	Filipinas
+C	Vítebsk	357899	Bielorrusia
+C	Niza	357737	Francia
+C	Luena	357413	Angola
+C	Wuppertal	357243	Alemania
+C	Muar	357148	Malasia
+C	Vũng Tàu	357124	Vietnam
+C	Uberaba	356781	Brasil
+C	Kunduz	356536	Afganistán
+C	Les Gonaïves	356324	Haití
+C	Ulanhot	356035	República Popular China
+C	Caucaia	355679	Brasil
+C	Gadarif	354927	Sudán
+C	Kawagoe	354598	Japón
+C	Shannan	354035	República Popular China
+C	Pokhara	353841	Nepal
+C	Wakayama	353299	Japón
+C	Mahilióu	352891	Bielorrusia
+C	Gimpo	352683	Corea del Sur
+C	Nara	352377	Japón
+C	Yenagoa	352285	Nigeria
+C	Nam Định	352108	Vietnam
+C	Cabimas	351735	Venezuela
+C	Honolulu	350964	Estados Unidos
+C	Ibb	350864	Yemen
+C	Ahmednagar	350859	India
+C	Gorgán	350676	Irán
+C	Sarıyer	350454	Turquía
+C	Burao	350211	Somalilandia
+C	Semey	350201	Kazajistán
+C	Holguín	350191	Cuba
+C	Ciudad del Este	350000	Paraguay
+C	Olinda	349976	Brasil
+C	Praia Grande	349935	Brasil
+C	São José dos Pinhais	349880	Brasil
+C	Quelimane	349842	Mozambique
+C	Bamenda	348766	Camerún
+C	Antofagasta	348517	Chile
+C	Cascavel	348051	Brasil
+C	Canoas	347657	Brasil
+C	Takatsuki	347496	Japón
+C	Brest	347138	Bielorrusia
+C	Anaheim	346824	Estados Unidos
+C	Tarso	346715	Turquía
+C	Tanch'ŏn	345875	Corea del Norte
+C	Pelotas	345181	Brasil
+C	Belfast	345006	Reino Unido
+C	Kadapa	344893	India
+C	Cabanatúan	343672	Filipinas
+C	Maseru	343541	Lesoto
+C	Vitória	343378	Brasil
+C	Makéyevka	343158	Ucrania
+C	Ōtsu	342607	Japón
+C	Gómez Palacio	342286	México
+C	San Juan	342259	Estados Unidos
+C	Paulista	342167	Brasil
+C	Rajahmundry	341831	India
+C	Koshigaya	341784	Japón
+C	Vladímir	341579	Rusia
+C	Jinju	341545	Corea del Sur
+C	Alwar	341422	India
+C	Owo	341400	Nigeria
+C	Cirebon	341235	Indonesia
+C	Yamusukro	340234	Costa de Marfil
+C	Villahermosa	340060	México
+C	Ash-Shurūq	340000	Egipto
+C	Buôn Ma Thuột	340000	Vietnam
+C	Malmö	339316	Suecia
+C	Markham	338503	Canadá
+C	Chitá	337063	Rusia
+C	Randburg	337053	Sudáfrica
+C	Iwaki	336111	Japón
+C	Simferópol	335009	Ucrania
+C	San José	335007	Costa Rica
+C	Orlando	334854	Estados Unidos
+C	Santo Domingo	334826	Ecuador
+C	Lublin	334681	Polonia
+C	Plovdiv	333994	Bulgaria
+C	Barueri	333737	Brasil
+C	Muzaffarpur	333200	India
+C	Pavlodar	333190	Kazajistán
+C	Öskemen	333113	Kazajistán
+C	Viña del Mar	332875	Chile
+C	Los Teques	332725	Venezuela
+C	Salalah	331949	Omán
+C	Maebashi	331849	Japón
+C	Bielefeld	331419	Alemania
+C	Asahikawa	331392	Japón
+C	Kendari	331013	Indonesia
+C	Wonju	330854	Corea del Sur
+C	Lafia	330712	Nigeria
+C	Nohadra	330600	Irak
+C	San Salvador	330543	El Salvador
+C	Kamarhati	330211	India
+C	Territorio libre de Trieste	330000	Italia
+C	São Vicente	329911	Brasil
+C	Hanam	329822	Corea del Sur
+C	Ribeirão das Neves	329794	Brasil
+C	Damanhur	329572	Egipto
+C	Ciudad Obregón	329404	México
+C	Ganyá	328800	Azerbaiyán
+C	Barisal	328278	Bangladés
+C	Aral	328241	República Popular China
+C	Nizhni Tagil	328157	Rusia
+C	Bunia	327837	República Democrática del Congo
+C	Bijapur	327427	India
+C	Kōriyama	327040	Japón
+C	Roodepoort	326416	Sudáfrica
+C	Pucallpa	326040	Perú
+C	Espoo	325716	Finlandia
+C	Kōchi	325535	Japón
+C	Kuching	325132	Malasia
+C	Kaluga	324989	Rusia
+C	Bydgoszcz	324984	Polonia
+C	Adama	324000	Etiopía
+C	Gondar	323900	Etiopía
+C	Mekele	323700	Etiopía
+C	Bonn	323587	Alemania
+C	Atyrau	323295	Kazajistán
+C	Vaughan	323103	Canadá
+C	Varna	322683	Bulgaria
+C	Lexington	322570	Estados Unidos
+C	Minna	322163	Nigeria
+C	Camagüey	321992	Cuba
+C	Bélgorod	321761	Rusia
+C	Camaçari	321636	Brasil
+C	Sukabumi	320970	Indonesia
+C	Stockton	320804	Estados Unidos
+C	Wau	320752	Sudán del Sur
+C	Suzano	320261	Brasil
+C	Okene	320260	Nigeria
+C	Asan	319929	Corea del Sur
+C	Nukus	319583	Uzbekistán
+C	Kaech'ŏn	319554	Corea del Norte
+C	Mannheim	319536	Alemania
+C	Gitarama	319141	Ruanda
+C	Várzea Grande	318922	Brasil
+C	Hafizabad	318621	Pakistán
+C	Katsina	318459	Nigeria
+C	Taubaté	317915	Brasil
+C	Corpus Christi	317863	Estados Unidos
+C	Henderson	317610	Estados Unidos
+C	Ortahisar	317520	Turquía
+C	Puerto Moresby	317374	Papúa Nueva Guinea
+C	Kira	317157	Uganda
+C	Puerto Princesa	316384	Filipinas
+C	Naha	316048	Japón
+C	Thrissur	315596	India
+C	Bor	315351	Sudán del Sur
+C	Cà Mau	315270	Vietnam
+C	San Miguelito	315019	Panamá
+C	Riverside	314998	Estados Unidos
+C	Kasur	314617	Pakistán
+C	Bardhaman	314265	India
+C	Volzhski	313034	Rusia
+C	Jiayuguan	312663	República Popular China
+C	San Salvador de Jujuy	312446	Argentina
+C	Jhelum	312426	Pakistán
+C	Puerto Elizabeth	312392	Sudáfrica
+C	Warri	311970	Nigeria
+C	Newark	311549	Estados Unidos
+C	Saint Paul	311527	Estados Unidos
+C	Ciudad de Santiago del Estero	311487	Argentina
+C	Guarujá	311230	Brasil
+C	Nizamabad	311152	India
+C	Hail	310897	Arabia Saudí
+C	Purnia	310817	India
+C	Limeira	310783	Brasil
+C	Smolensk	310460	Rusia
+C	Yokkaichi	310263	Japón
+C	Montpellier	310240	Francia
+C	Santa Ana	310227	Estados Unidos
+C	Sarí	309820	Irán
+C	Macati	309770	Filipinas
+C	Salónica	309617	Grecia
+C	Saransk	309349	Rusia
+C	Cincinnati	309317	Estados Unidos
+C	Karlsruhe	309247	Alemania
+C	Tabora	308741	Tanzania
+C	Greensboro	308667	Estados Unidos
+C	Sariwŏn	307764	Corea del Norte
+C	Irvine	307670	Estados Unidos
+C	Hisar	307024	India
+C	Graz	306971	Austria
+C	Mabalácat	306594	Filipinas
+C	Kasugai	306449	Japón
+C	Münster	306368	Alemania
+C	Puerto La Cruz	306261	Venezuela
+C	Matadi	306053	República Democrática del Congo
+C	Parauapebas	305771	Brasil
+C	Durham	305561	Estados Unidos
+C	Kaunas	305120	Lituania
+C	Kashan	304487	Irán
+C	Akita	302984	Japón
+C	Pittsburgh	302971	Estados Unidos
+C	Kurume	302858	Japón
+C	Zaqaziq	302840	Egipto
+C	Palmas	302692	Brasil
+C	Augsburgo	301786	Alemania
+C	San Luis	301578	Estados Unidos
+C	San Bernardo	301313	Chile
+C	Armenia	301226	Colombia
+C	Popayán	300837	Colombia
+C	Kurgán	300763	Rusia
+C	Resistencia	300640	Argentina
+C	San Pablo	300166	Filipinas
+C	Awasa	300100	Etiopía
+C	Tágum	300042	Filipinas
+C	Al Raqa	299824	Siria
+C	Chakwal	299751	Pakistán
+C	Akashi	299699	Japón
+C	Afyonkarahisar	299673	Turquía
+C	Kabwe	299206	Zambia
+C	Bahía Blanca	299000	Argentina
+C	Yanbu	298675	Arabia Saudí
+C	Pekalongan	298386	Indonesia
+C	Naŷrán	298288	Arabia Saudí
+C	Gatineau	298126	Canadá
+C	Ar Ramtha	297830	Jordania
+C	Las Palmas de Gran Canaria	297682	España
+C	Yangsan	297532	Corea del Sur
+C	Manama	297502	Baréin
+C	Oruro	297497	Bolivia
+C	Temara	297098	Marruecos
+C	Malabo	297000	Guinea Ecuatorial
+C	Valparaíso	296655	Chile
+C	Catania	296349	Italia
+C	Cumilla	296010	Bangladés
+C	Sorong	295809	Indonesia
+C	São José	295658	Brasil
+C	Rufisque	295459	Senegal
+C	Durán	295211	Ecuador
+C	Las Condes	294838	Chile
+C	Divo	294559	Costa de Marfil
+C	Siliguri	294546	India
+C	Bailundo	294494	Angola
+C	Rangpur	294265	Bangladés
+C	Masaka	294166	Uganda
+C	Beni Suef	294125	Egipto
+C	Estrasburgo	293771	Francia
+C	Aizawl	293416	India
+C	Bally	293373	India
+C	Nizhnevártovsk	293130	Rusia
+C	Ciudad de Valladolid	292426	España
+C	Gandhinagar	292167	India
+C	Grozni	291687	Rusia
+C	Farrukhabad	291374	India
+C	Anchorage	291247	Estados Unidos
+C	Bergen	291189	Noruega
+C	Lincoln	291082	Estados Unidos
+C	Marabá	290975	Brasil
+C	Batna	290645	Argelia
+C	Aarhus	290598	Dinamarca
+C	Morioka	290553	Japón
+C	Białystok	290386	Polonia
+C	Çorlu	290155	Turquía
+C	Córdoba	290022	España
+C	Bata	290000	Guinea Ecuatorial
+C	Karimnagar	289821	India
+C	Hospitalet de Llobregat	289510	España
+C	Cotia	289493	Brasil
+C	Mawlamyaing	289388	Birmania
+C	Eldoret	289380	Kenia
+C	Nottingham	289301	Reino Unido
+C	Neuquén	288896	Argentina
+C	Al-Ma'ṣarah	288880	Egipto
+C	Ferganá	288850	Uzbekistán
+C	Wiesbaden	288584	Alemania
+C	Sétif	288461	Argelia
+C	Machala	288072	Ecuador
+C	Ichalkaranji	287570	India
+C	Punto Fijo	287558	Venezuela
+C	Tirupati	287482	India
+C	Pathein	287071	Birmania
+C	Cherníhiv	286899	Ucrania
+C	Sincelejo	286716	Colombia
+C	Cluj-Napoca	286598	Rumania
+C	Songea	286285	Tanzania
+C	El Fasher	286277	Sudán
+C	Tacna	286240	Perú
+C	Juazeiro do Norte	286120	Brasil
+C	Yangju	285930	Corea del Sur
+C	San Cristóbal	285872	Venezuela
+C	Bathinda	285813	India
+C	Jalna	285577	India
+C	Gravataí	285564	Brasil
+C	Plano	285494	Estados Unidos
+C	Foz do Iguaçu	285415	Brasil
+C	Bolton	285372	Reino Unido
+C	Yoshkar-Olá	285219	Rusia
+C	Santa Maria	285159	Brasil
+C	Pyongsong	284386	Corea del Norte
+C	Liubliana	284293	Eslovenia
+C	Fukushima	284282	Japón
+C	M'Bour	284189	Senegal
+C	Pegu	284179	Birmania
+C	Delmas	284079	Haití
+C	Poltava	283402	Ucrania
+C	Ostrava	283187	República Checa
+C	Satna	283004	India
+C	Haifa	282831	Israel
+C	Temuco	282415	Chile
+C	Ica	282407	Perú
+C	La Vega	282055	República Dominicana
+C	Khanewal	281890	Pakistán
+C	Chuncheon	281596	Corea del Sur
+C	Adapazarı	281489	Turquía
+C	İnegöl	281384	Turquía
+C	Bujará	280187	Uzbekistán
+C	Volta Redonda	279971	Brasil
+C	Sumbe	279968	Angola
+C	Mingora	279914	Pakistán
+C	Jinja	279184	Uganda
+C	Jersón	279131	Ucrania
+C	Petrópolis	278881	Brasil
+C	Mamuju	278764	Indonesia
+C	Mytishchi	278693	Rusia
+C	Barasat	278435	India
+C	Búfalo	278349	Estados Unidos
+C	Katowice	278090	Polonia
+C	Pematangsiantar	278055	Indonesia
+C	Gwangmyeong	277564	Corea del Sur
+C	Sunderland	277417	Reino Unido
+C	Sterlitamak	277410	Rusia
+C	Brighton & Hove	277103	Reino Unido
+C	Gagnoa	277044	Costa de Marfil
+C	Dire Dawa	277000	Etiopía
+C	Embu das Artes	276535	Brasil
+C	Juliaca	276110	Perú
+C	Posadas	275988	Argentina
+C	Chandler	275987	Estados Unidos
+C	Tegal	275789	Indonesia
+C	Sarajevo	275524	Bosnia y Herzegovina
+C	Chula Vista	275487	Estados Unidos
+C	Kızıltepe	275460	Turquía
+C	Gunsan	275155	Corea del Sur
+C	Qarshi	274891	Uzbekistán
+C	Jmelnitski	274452	Ucrania
+C	Ratlam	273892	India
+C	Yeosu	273761	Corea del Sur
+C	Taboão da Serra	273542	Brasil
+C	Oporto	273476	Portugal
+C	Haeju	273300	Corea del Norte
+C	Tsu	273267	Japón
+C	Imperatriz	273110	Brasil
+C	Soubré	272773	Costa de Marfil
+C	Gante	272657	Bélgica
+C	Iași	271692	Rumania
+C	Kyzylorda	271309	Kazajistán
+C	Paraná	271304	Argentina
+C	Southampton	271173	Reino Unido
+C	Toledo	270871	Estados Unidos
+C	Mito	270823	Japón
+C	Iksan	270758	Corea del Sur
+C	Tabou	270482	Costa de Marfil
+C	Gunpo	270443	Corea del Sur
+C	Talcahuano	270000	Chile
+C	Madison	269840	Estados Unidos
+C	Cherkasy	269836	Ucrania
+C	Malolos	269809	Filipinas
+C	Çorum	269595	Turquía
+C	Binjai	269053	Indonesia
+C	Durg	268806	India
+C	Turbat	268625	Pakistán
+C	Imfal	268243	India
+C	Ichihara	268038	Japón
+C	Burdeos	267991	Francia
+C	Shibin el-Kom	267945	Egipto
+C	Plymouth	267918	Reino Unido
+C	Ruili	267638	República Popular China
+C	Maradi	267249	Níger
+C	Mönchengladbach	267176	Alemania
+C	Anantapur	267161	India
+C	Adıyaman	267131	Turquía
+C	Latur	266955	India
+C	Kütahya	266784	Turquía
+C	San Marcos	266642	Haití
+C	Governador Valadares	266561	Brasil
+C	Gelsenkirchen	266199	Alemania
+C	Saskatoon	266141	Canadá
+C	Sumaré	265955	Brasil
+C	Nagaoka	265868	Japón
+C	Djelfa	265833	Argelia
+C	Sumy	265758	Ucrania
+C	Coro	265569	Venezuela
+C	Chernivetsi	265471	Ucrania
+C	Suncheon	265390	Corea del Sur
+C	Antsirabe	265018	Madagascar
+C	Yao	264913	Japón
+C	Olóngapo	264903	Filipinas
+C	Taunggyi	264804	Birmania
+C	Gyeongsan	264754	Corea del Sur
+C	Dezful	264709	Irán
+C	Mossoró	264577	Brasil
+C	Formosa	264452	Argentina
+C	Mbarara	264425	Uganda
+C	Nishapur	264375	Irán
+C	Milton Keynes	264349	Reino Unido
+C	Reno	264165	Estados Unidos
+C	Dumai	264084	Indonesia
+C	Itajaí	264054	Brasil
+C	Dourados	264017	Brasil
+C	Fort Wayne	263886	Estados Unidos
+C	Talísay	263832	Filipinas
+C	Rondonópolis	263708	Brasil
+C	Constanza	263707	Rumania
+C	Aquisgrán	263703	Alemania
+C	Yalalabad	263312	Afganistán
+C	Tumshuke	263245	República Popular China
+C	Nawabshah	263102	Pakistán
+C	Fuchū	263093	Japón
+C	Berbera	263000	Somalilandia
+C	El Aaiún	262791	República Árabe Saharaui Democrática
+C	North Las Vegas	262527	Estados Unidos
+C	Quilmes	262379	Argentina
+C	Novorosíisk	261973	Rusia
+C	Wollongong	261896	Australia
+C	Chiayi	261626	República de China
+C	Zhitómir	261624	Ucrania
+C	Fukui	261474	Japón
+C	Gilgit	261440	Pakistán
+C	Arrah	261430	India
+C	Hamburgo-Altona	261213	Alemania
+C	Heroica Nogales	261137	México
+C	Viamão	260740	Brasil
+C	Kakogawa	260595	Japón
+C	Novi Sad	260438	Serbia
+C	Kingston upon Hull	260200	Reino Unido
+C	Marahui	259993	Filipinas
+C	Kotri	259358	Pakistán
+C	Tacloban	259353	Filipinas
+C	Misurata	259056	Libia
+C	Aydin	259027	Turquía
+C	Kostanái	258990	Kazajistán
+C	Sreepur	258973	Bangladés
+C	Taloqan	258758	Afganistán
+C	Manta	258697	Ecuador
+C	Saint Louis	258592	Senegal
+C	San Petersburgo	258308	Estados Unidos
+C	Stoke-on-Trent	258300	Reino Unido
+C	Mymensingh	258040	Bangladés
+C	Hiratsuka	257662	Japón
+C	Annaba	257359	Argelia
+C	Winston-Salem	257271	Estados Unidos
+C	Lubbock	257141	Estados Unidos
+C	Kitchener	256885	Canadá
+C	Jórlivka	256714	Ucrania
+C	Irving	256684	Estados Unidos
+C	Indaiatuba	256223	Brasil
+C	Bloemfontein	256185	Sudáfrica
+C	Juazeiro	256122	Brasil
+C	Nonthaburi	255671	Tailandia
+C	Derby	255394	Reino Unido
+C	Verona	255335	Italia
+C	Tampere	255333	Finlandia
+C	Laredo	255205	Estados Unidos
+C	Kuala Terengganu	255109	Malasia
+C	Gijón	255070	España
+C	Chingola	255000	Zambia
+C	Moçâmedes	255000	Angola
+C	Tambov	254940	Rusia
+C	Turmero	254880	Venezuela
+C	Tokushima	254510	Japón
+C	São Carlos	254484	Brasil
+C	Gregorio de Laferrere	253993	Argentina
+C	Araraquara	253474	Brasil
+C	Palhoça	253469	Brasil
+C	Aksaray	253113	Turquía
+C	Quena	252883	Egipto
+C	Navotas	252878	Filipinas
+C	Shimonoseki	252844	Japón
+C	Brunswick	252811	Alemania
+C	Narnaul	252786	India
+C	Ongole	252739	India
+C	Kokand	252731	Uzbekistán
+C	Parnamirim	252716	Brasil
+C	Bharatpur	252342	India
+C	Osmaniye	252186	Turquía
+C	Begusarai	252008	India
+C	Kediri	252000	Indonesia
+C	Kanggye	251971	Corea del Norte
+C	Hakodate	251891	Japón
+C	Kiel	251842	Alemania
+C	Alejandreta	251682	Turquía
+C	Sōka	251390	Japón
+C	Higüey	251243	República Dominicana
+C	Wolverhampton	250970	Reino Unido
+C	Faluya	250884	Irak
+C	Timișoara	250849	Rumania
+C	Santa Ana	250760	El Salvador
+C	La Paz	250141	México
+C	Valera	250000	Venezuela
+C	Unaizah	250000	Arabia Saudí
+C	Mariúpol	250000	Ucrania
+C	Al Baida	250000	Libia
+C	Rayy	250000	Irán
+C	Nueva Delhi	249998	India
+C	Sri Ganganagar	249914	India
+C	Venecia	249881	Italia
+C	Rishon LeZion	249860	Israel
+C	San Francisco de Campeche	249623	México
+C	Manzhouli	249472	República Popular China
+C	Palangkaraya	249434	Indonesia
+C	Chesapeake	249422	Estados Unidos
+C	Geoje	249290	Corea del Sur
+C	Colombo	249277	Brasil
+C	Burnaby	249125	Canadá
+C	Hortolândia	248842	Brasil
+C	Portsmouth	248440	Reino Unido
+C	Glendale	248325	Estados Unidos
+C	Vantaa	248199	Finlandia
+C	Mérida	248192	Venezuela
+C	Sibu	247995	Malasia
+C	Beykoz	247875	Turquía
+C	Isparta	247580	Turquía
+C	Americana	247571	Brasil
+C	Santa Clara	247436	Cuba
+C	Chemnitz	247252	Alemania
+C	Yamagata	247234	Japón
+C	Khomeini Shahr	247128	Irán
+C	Tsukuba	246647	Japón
+C	Macaé	246391	Brasil
+C	Louisville	246161	Estados Unidos
+C	Garland	246018	Estados Unidos
+C	Gyeongju	245365	Corea del Sur
+C	Águas Lindas de Goiás	245352	Brasil
+C	Rivne	245289	Ucrania
+C	Gdynia	245222	Polonia
+C	Baranagar	245213	India
+C	São José de Ribamar	244579	Brasil
+C	Magdeburgo	244494	Alemania
+C	Merlo	244168	Argentina
+C	Portoviejo	244129	Ecuador
+C	Fuji	243739	Japón
+C	Eindhoven	243730	Países Bajos
+C	Sabzevar	243700	Irán
+C	Bahir Dar	243300	Etiopía
+C	Myitkyina	243031	Birmania
+C	Tuy Hòa	242840	Vietnam
+C	Sasebo	242664	Japón
+C	Biratnagar	242548	Nepal
+C	Chigasaki	242347	Japón
+C	Kahama	242208	Tanzania
+C	Al-Muqaṭṭam	242009	Egipto
+C	Man	241969	Costa de Marfil
+C	Sete Lagoas	241835	Brasil
+C	Ciudad de Colón	241817	Panamá
+C	Scottsdale	241361	Estados Unidos
+C	Cibinong	241232	Indonesia
+C	Nizhnekamsk	240842	Rusia
+C	Düzce	240633	Turquía
+C	Marília	240590	Brasil
+C	Tarapoto	240453	Perú
+C	São Leopoldo	240378	Brasil
+C	Chōfu	240359	Japón
+C	Jacareí	240275	Brasil
+C	Anju-si	240117	Corea del Norte
+C	Andimeshk	240113	Irán
+C	Taganrog	240055	Rusia
+C	Hunchun	239359	República Popular China
+C	Yamato	239146	Japón
+C	Matsumoto	239115	Japón
+C	Chimoio	238976	Mozambique
+C	Nyingchi	238936	República Popular China
+C	Osan	238788	Corea del Sur
+C	Ormoc	238545	Filipinas
+C	Cabo Frío	238438	Brasil
+C	Friburgo de Brisgovia	238299	Alemania
+C	Lille	238246	Francia
+C	Ivano-Frankivsk	238196	Ucrania
+C	Groninga	238147	Países Bajos
+C	González Catán	238067	Argentina
+C	Brașov	237589	Rumania
+C	Amol	237528	Irán
+C	Tokchon	237133	Corea del Norte
+C	Mirpur Khas	236961	Pakistán
+C	Centurion	236580	Sudáfrica
+C	Petaj Tikva	236169	Israel
+C	Abha	236157	Arabia Saudí
+C	Menia	236043	Egipto
+C	Gaborone	235884	Botsuana
+C	Novo Hamburgo	235802	Brasil
+C	Oral	235764	Kazajistán
+C	Boise	235684	Estados Unidos
+C	El-Yadida	235681	Marruecos
+C	Batumi	235668	Georgia
+C	Zinder	235605	Níger
+C	Uluberia	235345	India
+C	Banda Aceh	235305	Indonesia
+C	Uvira	235136	República Democrática del Congo
+C	Bayamo	235107	Cuba
+C	Georgetown	235017	Guyana
+C	Boruyerd	234997	Irán
+C	Arapiraca	234696	Brasil
+C	Petrozavodsk	234577	Rusia
+C	Miri	234541	Malasia
+C	Maracanaú	234509	Brasil
+C	Kasulu	234452	Tanzania
+C	Porto Novo	234168	Benín
+C	Craiova	234140	Rumania
+C	Purwokerto	233865	Indonesia
+C	Bo	233684	Sierra Leona
+C	Tarrasa	233270	España
+C	Anyang	233172	Corea del Sur
+C	Ipswich	232930	Australia
+C	San Miguel	232887	El Salvador
+C	Kigoma	232388	Tanzania
+C	Okara	232386	Pakistán
+C	Mandi Bahauddin	232361	Pakistán
+C	Saga	232359	Japón
+C	Talca	232131	Chile
+C	Beni	232000	República Democrática del Congo
+C	Santa Luzia	231607	Brasil
+C	Badalona	231542	España
+C	Abadán	231476	Irán
+C	Rancagua	231370	Chile
+C	Divinópolis	231091	Brasil
+C	Matrah	230881	Omán
+C	Türkmenabat	230861	Turkmenistán
+C	Krefeld	230738	Alemania
+C	Fremont	230504	Estados Unidos
+C	Singkawang	230376	Indonesia
+C	Merca	230100	Somalia
+C	Pali	229956	India
+C	Windsor	229660	Canadá
+C	Ordu	229214	Turquía
+C	Spokane	228989	Estados Unidos
+C	Kasukabe	228975	Japón
+C	Bojnord	228931	Irán
+C	Uşak	228881	Turquía
+C	Vizianagaram	228720	India
+C	Santa Clarita	228673	Estados Unidos
+C	Phan Thiet	228536	Vietnam
+C	Guantánamo	228436	Cuba
+C	Magé	228127	Brasil
+C	Mecabayan	228023	Filipinas
+C	Neyagawa	227997	Japón
+C	Nasáu	227940	Bahamas
+C	Trece Mártires	227892	Filipinas
+C	Trípoli	227857	Líbano
+C	Ipatinga	227731	Brasil
+C	Tilburg	227707	Países Bajos
+C	Baton Rouge	227470	Estados Unidos
+C	Pristina	227466	Kosovo
+C	Turkestan	227098	Kazajistán
+C	Kamianské	226845	Ucrania
+C	Santo Tomás	226772	Filipinas
+C	Ageo	226616	Japón
+C	Richmond	226610	Estados Unidos
+C	Regina	226404	Canadá
+C	Halle	226186	Alemania
+C	Chilpancingo de los Bravo	225728	México
+C	Rio Verde	225696	Brasil
+C	Presidente Prudente	225668	Brasil
+C	Padang Sidempuan	225544	Indonesia
+C	San Lorenzo	225395	Paraguay
+C	Sabadell	225368	España
+C	Ternópil	225238	Ucrania
+C	Nadiad	225132	India
+C	Toamasina	225116	Madagascar
+C	Daura	224884	Nigeria
+C	Mutare	224804	Zimbabue
+C	Carlos Manuel de Céspedes	224488	Cuba
+C	Niğde	224289	Turquía
+C	Itaboraí	224267	Brasil
+C	Puerto Vallarta	224166	México
+C	Chapecó	224013	Brasil
+C	Maguncia	223888	Alemania
+C	Toluca de Lerdo	223876	México
+C	Atsugi	223815	Japón
+C	Sinop	223780	Brasil
+C	Paramaribo	223757	Surinam
+C	Ilhéus	223750	Brasil
+C	Valencia	223620	Filipinas
+C	Bushehr	223504	Irán
+C	Itapevi	223404	Brasil
+C	Probolinggo	223159	Indonesia
+C	Hialeah	223109	Estados Unidos
+C	Thanjavur	222943	India
+C	Ōta	222806	Japón
+C	Hachinohe	222799	Japón
+C	Nóvgorod	222669	Rusia
+C	Petropavl	222636	Kazajistán
+C	Riohacha	222541	Colombia
+C	Cork	222333	Irlanda
+C	Dili	222323	Timor Oriental
+C	Košice	222286	Eslovaquia
+C	Swindon	222193	Reino Unido
+C	Engels	222115	Rusia
+C	San Bernardino	222101	Estados Unidos
+C	Myeik	222056	Birmania
+C	Katni	221883	India
+C	Golmud	221863	República Popular China
+C	Gueckedou	221715	Guinea
+C	Pakpattan	221280	Pakistán
+C	Luziânia	221262	Brasil
+C	Tanga	221127	Tanzania
+C	Changhua	221048	República de China
+C	Duékoué	220953	Costa de Marfil
+C	Sambhal	220813	India
+C	San Felipe	220786	Venezuela
+C	Menemen	220510	Turquía
+C	La Plata	220184	Argentina
+C	Asdod	220174	Israel
+C	Thatta	220000	Pakistán
+C	Khobar	219679	Arabia Saudí
+C	Kropyvnytsky	219676	Ucrania
+C	Lauro de Freitas	219564	Brasil
+C	Tacoma	219346	Estados Unidos
+C	Yacobabad	219315	Pakistán
+C	Sohar	219264	Omán
+C	Shajty	219111	Rusia
+C	Siktivkar	219094	Rusia
+C	Zakho	219006	Irak
+C	Pangkal Pinang	218569	Indonesia
+C	Bitung	218520	Indonesia
+C	Modesto	218464	Estados Unidos
+C	Babylon	218223	Estados Unidos
+C	Cabo de Santo Agostinho	218049	Brasil
+C	Naihati	217900	India
+C	Galați	217851	Rumania
+C	Apapa	217661	Nigeria
+C	Butembo	217625	República Democrática del Congo
+C	Tapachula de Córdova y Ordóñez	217550	México
+C	Concepción	217537	Chile
+C	Oulu	217469	Finlandia
+C	Netanya	217200	Israel
+C	Érfurt	217159	Alemania
+C	San Pedro de Macorís	217141	República Dominicana
+C	Lübeck	217061	Alemania
+C	Alor Setar	217000	Malasia
+C	José C. Paz	216637	Argentina
+C	Banjarbaru	216600	Indonesia
+C	Ayacucho	216444	Perú
+C	Wellington	216200	Nueva Zelanda
+C	Mesina	216103	Italia
+C	Lutsk	215986	Ucrania
+C	Stari Oskol	215937	Rusia
+C	Hebrón	215452	Palestina
+C	Marg‘ilon	215400	Uzbekistán
+C	Kremenchuk	215271	Ucrania
+C	San Rafael	215020	Argentina
+C	Huntsville	215006	Estados Unidos
+C	Samawah	215000	Irak
+C	Ziguinchor	214874	Senegal
+C	Cúa	214823	Venezuela
+C	Móstoles	214817	España
+C	Passo Fundo	214811	Brasil
+C	Almere	214715	Países Bajos
+C	Mokpo	214701	Corea del Sur
+C	La Victoria	214492	Venezuela
+C	Hurgada	214247	Egipto
+C	Warnes	214216	Bolivia
+C	Des Moines	214133	Estados Unidos
+C	Sikasso	213977	Mali
+C	Bouaflé	213967	Costa de Marfil
+C	Dodoma	213636	Tanzania
+C	El Tigre	213524	Venezuela
+C	Munger	213303	India
+C	Oberhausen	213178	Alemania
+C	Sidi Bel Abbes	212935	Argelia
+C	Mallawi	212628	Egipto
+C	Tenochtitlán	212500	México
+C	Maricá	212470	Brasil
+C	Dinajpur	212275	Bangladés
+C	Kure	212159	Japón
+C	Linz	211944	Austria
+C	La Rioja	211651	Argentina
+C	Menouf	211635	Egipto
+C	Criciúma	211369	Brasil
+C	Ciudad de Westminster	211365	Reino Unido
+C	Rochester	211328	Estados Unidos
+C	Panabo	211242	Filipinas
+C	Ginebra	211152	Suiza
+C	Chungju	211005	Corea del Sur
+C	Cabancalán	210893	Filipinas
+C	Legazpi	210616	Filipinas
+C	Isesaki	210332	Japón
+C	Ilesa	210141	Nigeria
+C	Richmond	209937	Canadá
+C	Tanauan	209697	Filipinas
+C	Burutu	209666	Nigeria
+C	Turku	209633	Finlandia
+C	Castanhal	209126	Brasil
+C	Fayetteville	209120	Estados Unidos
+C	Puerto Cabello	209080	Venezuela
+C	Padua	209006	Italia
+C	Icheon	209003	Corea del Sur
+C	Beerseba	209000	Israel
+C	Belaya Tserkov	208944	Ucrania
+C	Guarenas	208663	Venezuela
+C	Moreno Valley	208634	Estados Unidos
+C	Araçatuba	208415	Brasil
+C	York	208400	Reino Unido
+C	Fontana	208393	Estados Unidos
+C	Lubuklinggau	208225	Indonesia
+C	Zamora de Hidalgo	207860	México
+C	Quetzaltenango	207620	Guatemala
+C	Kharagpur	207604	India
+C	Monywa	207489	Birmania
+C	Nishitōkyō	207436	Japón
+C	Bishoftu	207400	Etiopía
+C	Dindigul	207327	India
+C	Kimch'aek	207299	Corea del Norte
+C	San Luis	206921	Argentina
+C	Gangneung	206780	Corea del Sur
+C	Toledo	206692	Filipinas
+C	Solihull	206674	Reino Unido
+C	Damieta	206664	Egipto
+C	Shimla	206575	India
+C	Worcester	206518	Estados Unidos
+C	Pagadían	206483	Filipinas
+C	Nacala	206449	Mozambique
+C	English Bazar	205521	India
+C	Jan Yunis	205125	Palestina
+C	Qaem Shahr	204953	Irán
+C	Rostock	204929	Alemania
+C	Port St. Lucie	204851	Estados Unidos
+C	Częstochowa	204730	Polonia
+C	Córdoba	204721	México
+C	Biskra	204661	Argelia
+C	Bingerville	204656	Costa de Marfil
+C	El Arish	204391	Egipto
+C	Mpanda	204338	Tanzania
+C	Charleroi	204322	Bélgica
+C	Ternate	204215	Indonesia
+C	Babruisk	204103	Bielorrusia
+C	Coquimbo	204068	Chile
+C	Tekirdağ	204001	Turquía
+C	Eluru	203780	India
+C	Biryand	203636	Irán
+C	La Guaira	203520	Venezuela
+C	Loja	203496	Ecuador
+C	Burevala	203454	Pakistán
+C	Banjar	203417	Indonesia
+C	Nova Friburgo	203417	Brasil
+C	Deoghar	203116	India
+C	Sobral	203023	Brasil
+C	Tanjung Pinang	203008	Indonesia
+C	Baure	202941	Nigeria
+C	Cabo San Lucas	202694	México
+C	Little Rock	202591	Estados Unidos
+C	Iringa	202490	Tanzania
+C	Debrecen	202331	Hungría
+C	Luxor	202232	Egipto
+C	Arica	202131	Chile
+C	Las Tunas	202105	Cuba
+C	Oxnard	202063	Estados Unidos
+C	Richmond Hill	202022	Canadá
+C	Comodoro Rivadavia	201854	Argentina
+C	Koronadal	201844	Filipinas
+C	Matsue	201802	Japón
+C	Tarakan	201635	Indonesia
+C	Radom	201601	Polonia
+C	Lashkar Gah	201546	Afganistán
+C	Río Claro	201418	Brasil
+C	Maroua	201371	Camerún
+C	Cajamarca	201329	Perú
+C	Mai'adua	201178	Nigeria
+C	Daşoguz	201142	Turkmenistán
+C	Puri	201026	India
+C	Haldia	200827	India
+C	Kamsar	200748	Guinea
+C	Birmingham	200733	Estados Unidos
+C	Aberdeen	200680	Reino Unido
+C	Montgomery	200603	Estados Unidos
+C	Huacho	200585	Perú
+C	Yachiyo	200538	Japón
+C	Frisco	200509	Estados Unidos
+C	Amarillo	200393	Estados Unidos
+C	Nagareyama	200298	Japón
+C	Guacara	200212	Venezuela
+C	Basilea-Ciudad	200031	Suiza
+C	Río Cuarto	200000	Argentina
+C	Sidón	200000	Líbano
+E	hidrógeno	H	1
+E	helio	He	2
+E	litio	Li	3
+E	berilio	Be	4
+E	boro	B	5
+E	carbono	C	6
+E	nitrógeno	N	7
+E	oxígeno	O	8
+E	flúor	F	9
+E	neón	Ne	10
+E	sodio	Na	11
+E	magnesio	Mg	12
+E	aluminio	Al	13
+E	silicio	Si	14
+E	fósforo	P	15
+E	azufre	S	16
+E	cloro	Cl	17
+E	argón	Ar	18
+E	potasio	K	19
+E	calcio	Ca	20
+E	escandio	Sc	21
+E	titanio	Ti	22
+E	vanadio	V	23
+E	cromo	Cr	24
+E	manganeso	Mn	25
+E	hierro	Fe	26
+E	cobalto	Co	27
+E	níquel	Ni	28
+E	cobre	Cu	29
+E	zinc	Zn	30
+E	galio	Ga	31
+E	germanio	Ge	32
+E	arsénico	As	33
+E	selenio	Se	34
+E	bromo	Br	35
+E	kriptón	Kr	36
+E	rubidio	Rb	37
+E	estroncio	Sr	38
+E	itrio	Y	39
+E	circonio	Zr	40
+E	niobio	Nb	41
+E	molibdeno	Mo	42
+E	tecnecio	Tc	43
+E	rutenio	Ru	44
+E	rodio	Rh	45
+E	paladio	Pd	46
+E	plata	Ag	47
+E	cadmio	Cd	48
+E	indio	In	49
+E	estaño	Sn	50
+E	antimonio	Sb	51
+E	telurio	Te	52
+E	yodo	I	53
+E	xenón	Xe	54
+E	cesio	Cs	55
+E	bario	Ba	56
+E	lantano	La	57
+E	cerio	Ce	58
+E	praseodimio	Pr	59
+E	neodimio	Nd	60
+E	prometio	Pm	61
+E	samario	Sm	62
+E	europio	Eu	63
+E	gadolinio	Gd	64
+E	terbio	Tb	65
+E	disprosio	Dy	66
+E	holmio	Ho	67
+E	erbio	Er	68
+E	tulio	Tm	69
+E	iterbio	Yb	70
+E	lutecio	Lu	71
+E	hafnio	Hf	72
+E	tántalo	Ta	73
+E	wolframio	W	74
+E	renio	Re	75
+E	osmio	Os	76
+E	iridio	Ir	77
+E	platino	Pt	78
+E	oro	Au	79
+E	mercurio	Hg	80
+E	talio	Tl	81
+E	plomo	Pb	82
+E	bismuto	Bi	83
+E	polonio	Po	84
+E	ástato	At	85
+E	radón	Rn	86
+E	francio	Fr	87
+E	radio	Ra	88
+E	actinio	Ac	89
+E	torio	Th	90
+E	protactinio	Pa	91
+E	uranio	U	92
+E	neptunio	Np	93
+E	plutonio	Pu	94
+E	americio	Am	95
+E	curio	Cm	96
+E	berkelio	Bk	97
+E	californio	Cf	98
+E	einstenio	Es	99
+E	fermio	Fm	100
+E	mendelevio	Md	101
+E	nobelio	No	102
+E	lawrencio	Lr	103
+E	rutherfordio	Rf	104
+E	dubnio	Db	105
+E	seaborgio	Sg	106
+E	bohrio	Bh	107
+E	hasio	Hs	108
+E	meitnerio	Mt	109
+E	darmstatio	Ds	110
+E	roentgenio	Rg	111
+E	copernicio	Cn	112
+E	nihonio	Nh	113
+E	flerovio	Fl	114
+E	moscovio	Mc	115
+E	livermorio	Lv	116
+E	teneso	Ts	117
+E	oganesón	Og	118
+E	ununenio	Uue	119
+E	Unbinilio	Ubn	120
+E	Unbiunio	Ubu	121
+E	Unbibio	Ubb	122
+E	Unbitrio	Ubt	123
+E	Unbiquadio	Ubq	124
+E	Unbipentio	Ubp	125
+E	unbihexio	Ubh	126
+E	unbiseptio	Ubs	127
+E	unbioctio	Ubo	128
+E	unbiennio	Ube	129
+E	untrinilio	Utn	130
+E	untriunio	Utu	131
+E	untribio	Utb	132
+E	Untritrio	Utt	133
+E	untriquadio	Utq	134
+E	untripentio	Utp	135
+E	untrihexio	Uth	136
+E	untriseptio	Uts	137
+E	untrioctio	Uto	138
+E	untrienio	Ute	139
+E	unquadnilio	Uqn	140
+E	Unquadunio	Uqu	141
+E	unquadtrium	Uqt	143
+E	Unpenttrium	Upt	153

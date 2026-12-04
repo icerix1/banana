@@ -2,13 +2,14 @@ PALABRAS DE BANANA — DE DÓNDE SALEN Y BAJO QUÉ LICENCIA
 
 Ninguno de estos archivos es un modelo ni trae pesos: son listas de palabras y definiciones que la app consulta.
 
-diccionario.txt — 51150 palabras con su clase y hasta dos definiciones.
+diccionario.txt — 51160 palabras con su clase y hasta dos definiciones.
   Fuente: Wikcionario en español (https://es.wiktionary.org), volcado eswiktionary-latest-pages-articles de diciembre de 2026.
   Autores: las personas que colaboran en el Wikcionario. Licencia: Creative Commons Atribución-CompartirIgual 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Este archivo es una obra derivada (se quitó el formato wiki, se
   recortaron definiciones largas y se eligieron las palabras que aparecen en los textos de entrenamiento o en el diccionario
   ortográfico) y se distribuye bajo esa misma licencia.
   Cómo se armó: model-source/lengua/wikcionario.py y model-source/lengua/palabras.py.
+  Corrección en 0.89: en 0.88 unas 860 definiciones mostraban «Es» en lugar de la palabra enlazada; quedó arreglado.
 
 ortografia.txt — 117962 formas válidas en español, de más a menos usada, cada una con la palabra de la que sale.
   Qué formas son válidas: las que genera el diccionario ortográfico en español de LibreOffice (es_AR y es_ES, de Santiago Bosio
@@ -19,6 +20,18 @@ ortografia.txt — 117962 formas válidas en español, de más a menos usada, ca
   español y de Wikipedia en español (CC BY-SA 4.0). Sólo se usó el conteo, no el texto.
   Cómo se armó: model-source/lengua/palabras.py.
 
+relaciones.txt — 55241 palabras con sinónimos, antónimos y traducción al inglés (lo que haya de cada cosa).
+  Sinónimos: Wikcionario en español (CC BY-SA 4.0) y el tesauro en español que distribuye LibreOffice (th_es_v2.dat, de
+  OpenThesaurus-es, Marcelo Garrone y colaboradores; LGPL 2.1, texto en LGPL-2.1.txt). Antónimos y traducciones: Wikcionario en
+  español. Este archivo combina las dos fuentes; cada parte conserva su licencia y el conjunto se distribuye respetando ambas
+  (atribución y compartir igual para lo del Wikcionario; LGPL 2.1 para lo del tesauro).
+  Cómo se armó: model-source/lengua/relaciones.py y model-source/lengua/mas_palabras.py.
+
+ingles.txt — 23127 palabras en inglés con las palabras en español que el Wikcionario en español da como traducción (el mismo
+  dato de relaciones.txt, dado vuelta). CC BY-SA 4.0.
+
 SHA-256
-  diccionario.txt 81480fe311ecedb02db6bc9e5c968f326b5d77a6e2f693fa4c033c0494270caf
+  diccionario.txt 705f70b9d7dcdbad94a644d0a9e89f447111811ecc12665e1f2fe601fdc7364b
   ortografia.txt  db211e7d9fe4220d95310f48db9c59afc8688c4186fc9b40b9224decb87260dd
+  relaciones.txt  08a963eb07a8f6e63761f6a8170e681883de3d5778cada221cb12c1e16535c5b
+  ingles.txt      d6d4a18b00b90cdd280b9dffe1eabf845443b9d08acb120d269410cc3c8913db

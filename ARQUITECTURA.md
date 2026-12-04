@@ -1,3 +1,13 @@
+# Banana0.89: Saber (Wikipedia y Wikidata sin conexión), relaciones de palabras, Conjugador, Readability4J, ECJ 3.26, XZ
+
+- `LocalTools.reply`: `LocalDates` → `LocalUnits` → `Palabras` (ahora también sinónimos, antónimos, inglés) → `Conjugador` → `Lengua` → `Saber`. Sigue yendo antes de `ResearchConversation`.
+- `Saber`: `assets/saber/saber.xz` es un texto ordenado por clave (minúsculas sin acentos, orden de `String.compareTo`) con líneas `clave⇥Título⇥comienzo` o `clave⇥⇥Título 1|Título 2`. XZ en bloques de 256 KB con diccionario de 256 KB; se copia a `filesDir` en el primer uso y se lee con `SeekableXZInputStream` (por reflexión, `Libs.xz()`), búsqueda por mitades sobre los bytes (unas 17 lecturas). `assets/saber/datos.txt` (países, ciudades, elementos) se carga entero. Patrones de hechos antes que el de artículos; «qué es un X» con coincidencia sólo por otro nombre cede al diccionario.
+- `Palabras.Table`: archivo de texto ordenado en memoria con búsqueda binaria (diccionario, `relaciones.txt`, `ingles.txt`).
+- `Conjugador`: terminaciones regulares, cambios ortográficos (`soft`), cambio vocálico detectado consultando `Palabras.lemma` de la forma candidata («piensa» → pensar), pretéritos fuertes, futuros irregulares, verbos enteros (ser, ir, estar, haber, dar, ver, saber, oír, reír, caber) y compuestos por sufijo (mantener ← tener).
+- `LibPage` (page.jar): sin `<main>`/`<article>`, Readability4J elige el artículo si tiene ≥250 letras y ≥20 % del texto del cuerpo; campo `reader` en el JSON. page.jar lleva además kotlin-stdlib y slf4j-api.
+- `SandboxBuild.dex`: si ECJ 4.6.1 (`-1.8`) falla y hay D8 (Android 8+), reintenta con `LibCompiler` (compiler16.jar, ECJ 3.26, `-16`); la plataforma es android-api.jar + stubs16.jar (declaraciones propias de LambdaMetafactory y StringConcatFactory); el resultado sólo pasa por D8.
+- Datos y scripts: `model-source/saber/` y `model-source/lengua/` (relaciones.py, mas_palabras.py, medir_conjugador.py).
+
 # Banana0.88: herramientas locales exactas, Palabras, jsoup, Lengua 1 y varios núcleos
 
 - `LocalTools.reply` entra en `BananaEngine.raw` después de `LocalMath`/memoria/escena y antes de la búsqueda web. Orden: `LocalDates` → `LocalUnits` → `Palabras` → `Lengua`. Cada una devuelve null si el mensaje no es suyo.

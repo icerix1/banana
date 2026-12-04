@@ -1,0 +1,26 @@
+SABER — DATOS QUE BANANA CONSULTA SIN CONEXIÓN. DE DÓNDE SALEN Y BAJO QUÉ LICENCIA
+
+Ninguno de estos archivos es un modelo ni trae pesos. La app los busca tal cual y muestra la fuente en cada respuesta.
+
+saber.xz — el comienzo (hasta unas 520 letras) de los 200.000 artículos más leídos de Wikipedia en español, más 429.803 «otros
+  nombres» que llevan a esos artículos. 629.642 líneas, 87 MB de texto comprimidos con XZ en bloques de 256 KB.
+  Texto: Wikipedia en español (https://es.wikipedia.org), copia del 1 de noviembre de 2023 (conjunto wikimedia/wikipedia
+  20231101.es). Autores: las personas que colaboran en Wikipedia; el historial de cada artículo está en
+  https://es.wikipedia.org/wiki/<título>. Licencia: Creative Commons Atribución-CompartirIgual 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Este archivo es una obra derivada (sólo el comienzo de cada artículo,
+  sin formato) y se distribuye bajo esa misma licencia.
+  Cuáles son los más leídos: suma de visitas de septiembre, octubre y noviembre de 2026 en los volcados «clickstream» de
+  Wikimedia (https://dumps.wikimedia.org/other/clickstream/, CC0).
+  Otros nombres: redirecciones de Wikipedia en español (eswiki-latest-redirect.sql.gz y eswiki-latest-page.sql.gz, diciembre
+  de 2026) y, para nombres propios, las últimas palabras del título («Borges» → Jorge Luis Borges).
+  Cómo se armó: model-source/saber/wikipedia.py.
+
+datos.txt — 197 países (capital, habitantes, moneda, idiomas oficiales, continente, superficie), 2.251 ciudades de más de
+  200.000 habitantes (habitantes y país) y 143 elementos químicos (símbolo y número atómico).
+  Fuente: Wikidata (https://www.wikidata.org), consultado en diciembre de 2026. Licencia: CC0 (dominio público).
+  Los datos se copian como están en Wikidata, con sus errores si los tiene.
+  Cómo se armó: model-source/saber/wikidata.py y model-source/saber/datos.py.
+
+SHA-256
+  saber.xz  8620fa6cc51b6aa39a494b724622b2d3c01eac41dabe47bd91e5396fec5543b6
+  datos.txt 25f2ac0aafe66ad07d8c0081fa7c958eb3a6a5a59b5dc9881e0542f1e53742bf

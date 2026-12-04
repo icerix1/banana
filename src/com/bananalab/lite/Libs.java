@@ -27,10 +27,17 @@ final class Libs{
  /** jsoup behind the own bridge LibPage, or null. From Android 7. */
  static synchronized Class<?> pageReader(){if(!pageTried){pageTried=true;try{page=load("page","com.bananalab.tools.LibPage",24);}catch(Throwable e){pageError=String.valueOf(e.getMessage());}}return page;}
  static boolean pages(){return pageReader()!=null;}
+ static Class<?> xz;static boolean xzTried;static String xzError="";
+ /** XZ for Java (the reader that can start at any place of a compressed file), or null. */
+ static synchronized Class<?> xz(){if(!xzTried){xzTried=true;try{xz=load("xz","org.tukaani.xz.SeekableXZInputStream",23);}catch(Throwable e){xzError=String.valueOf(e.getMessage());}}return xz;}
+ static Class<?> compiler16;static boolean compiler16Tried;static String compiler16Error="";
+ /** The newer Eclipse compiler (Java 16) behind the own bridge LibCompiler, or null. From Android 8, like D8, which its result needs. */
+ static synchronized Class<?> modernCompiler(){if(!compiler16Tried){compiler16Tried=true;try{compiler16=load("compiler16","com.bananalab.tools.LibCompiler",26);}catch(Throwable e){compiler16Error=String.valueOf(e.getMessage());}}return compiler16;}
+ static boolean compile16(String[] args,String boot,java.io.PrintWriter log)throws Exception{Class<?> k=modernCompiler();if(k==null)return false;try{boolean ok=(Boolean)k.getMethod("compile",String[].class,String.class,java.io.PrintWriter.class,java.io.PrintWriter.class).invoke(null,args,boot,log,log);log.flush();return ok;}catch(java.lang.reflect.InvocationTargetException e){log.println("Compilador nuevo: "+e.getCause());log.flush();return false;}}
  /** Title, text, links and code blocks of an HTML page (see LibPage.page), or null when the reader is not available. */
  static JSONObject page(String html,String url){Class<?> p=pageReader();if(p==null)return null;try{return new JSONObject((String)p.getMethod("page",String.class,String.class).invoke(null,html,url));}catch(Throwable e){return null;}}
  static boolean stems(){return words()!=null;}
  /** True when two normalized words are forms of the same one: «invierte» and «invertir», «canciones» and «canción». The stemmer leaves the vowel change of some verbs, which is undone here. */
  static boolean same(String a,String b){if(a.equals(b))return true;if(!stems())return false;String x=stem(a),y=stem(b);return x.equals(y)||x.length()>3&&y.length()>3&&x.replace("ie","e").replace("ue","o").equals(y.replace("ie","e").replace("ue","o"));}
- static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+" · lector de páginas (jsoup) "+(pageReader()!=null?"disponible":"no disponible ("+pageError+")")+".";}
+ static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+" · lector de páginas (jsoup y Readability4J) "+(pageReader()!=null?"disponible":"no disponible ("+pageError+")")+" · descompresor XZ "+(xz()!=null?"disponible":"no disponible ("+xzError+")")+" · compilador de Java 16 "+(modernCompiler()!=null?"disponible":"no disponible ("+compiler16Error+")")+".";}
 }

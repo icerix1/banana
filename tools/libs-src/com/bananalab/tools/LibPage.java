@@ -21,8 +21,11 @@ public final class LibPage{
    List<String> chrome=new ArrayList<>();for(Element a:d.select("nav a[href],footer a[href],header a[href],aside a[href]"))if(chrome.size()<400)chrome.add(a.attr("href"));
    for(String tag:HIDDEN)d.select(tag).remove();d.select("[hidden],[aria-hidden=true],[style~=(?i)display\\s*:\\s*none]").remove();
    Element body=d.body();if(body==null)return "{\"ok\":false,\"message\":\"sin cuerpo\"}";Element chosen=null;int best=0;for(Element e:d.select("main,article,[role=main]")){int n=e.text().length();if(n>best){best=n;chosen=e;}}boolean main=chosen!=null&&best>=40;if(!main)chosen=body;
+   String reader="jsoup";
+   /* No <main> or <article>: Readability4J (the rules of Firefox's reading view) picks the block that holds the article and leaves menus, comments and adverts out. */
+   if(!main)try{net.dankito.readability4j.Article found=new net.dankito.readability4j.Readability4J(address==null||address.isEmpty()?"https://localhost/":address,html).parse();Element article=found.getArticleContent();if(article!=null){for(String tag:HIDDEN)article.select(tag).remove();int whole=body.text().length(),part=article.text().length();if(part>=250&&part*5>=whole&&part<whole){chosen=article;main=true;reader="readability4j";}}}catch(Throwable e){reader="jsoup ("+e.getClass().getSimpleName()+")";}
    String text=text(chosen,16000000);List<String> links=new ArrayList<>(),side=new ArrayList<>();for(Element a:chosen.select("a[href]"))if(links.size()<400)links.add(a.attr("href"));if(main)for(Element a:body.select("a[href]"))if(side.size()<400&&!links.contains(a.attr("href")))side.add(a.attr("href"));
-   StringBuilder out=new StringBuilder("{\"ok\":true,\"title\":").append(quote(title)).append(",\"main\":").append(main).append(",\"text\":").append(quote(text));
+   StringBuilder out=new StringBuilder("{\"ok\":true,\"title\":").append(quote(title)).append(",\"main\":").append(main).append(",\"reader\":").append(quote(reader)).append(",\"text\":").append(quote(text));
    out.append(",\"links\":[");int n=0;for(List<String> group:Arrays.asList(links,side,chrome))for(String href:group){if(href.length()>2000||n>=400)continue;if(n++>0)out.append(',');out.append(quote(href));}
    out.append("],\"code\":[");for(int i=0;i<code.size();i++){if(i>0)out.append(',');out.append(quote(code.get(i)));}return out.append("]}").toString();
   }catch(Throwable e){return "{\"ok\":false,\"message\":"+quote(String.valueOf(e.getMessage()))+"}";}
