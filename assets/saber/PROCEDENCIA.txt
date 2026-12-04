@@ -2,8 +2,10 @@ SABER — DATOS QUE BANANA CONSULTA SIN CONEXIÓN. DE DÓNDE SALEN Y BAJO QUÉ L
 
 Ninguno de estos archivos es un modelo ni trae pesos. La app los busca tal cual y muestra la fuente en cada respuesta.
 
-saber.xz — el comienzo (hasta unas 520 letras) de los 200.000 artículos más leídos de Wikipedia en español, más 429.803 «otros
-  nombres» que llevan a esos artículos. 629.642 líneas, 87 MB de texto comprimidos con XZ en bloques de 256 KB.
+art-00.xz … art-15.xz, nom-00.xz … nom-02.xz e indice.txt — el comienzo (hasta unas 520 letras) de los 200.000 artículos más
+  leídos de Wikipedia en español (199.839 líneas «Título⇥texto») y 429.569 «otros nombres» que llevan a esos artículos.
+  75 MB de texto en trozos de 4 MB, cada uno comprimido con XZ: 20,0 MB. Es el mismo texto que en 0.89 (un solo saber.xz de
+  26,0 MB), sin repetir la clave de búsqueda en cada línea; quedaron afuera 234 nombres que sólo apuntaban a artículos no incluidos.
   Texto: Wikipedia en español (https://es.wikipedia.org), copia del 1 de noviembre de 2023 (conjunto wikimedia/wikipedia
   20231101.es). Autores: las personas que colaboran en Wikipedia; el historial de cada artículo está en
   https://es.wikipedia.org/wiki/<título>. Licencia: Creative Commons Atribución-CompartirIgual 4.0
@@ -13,7 +15,7 @@ saber.xz — el comienzo (hasta unas 520 letras) de los 200.000 artículos más 
   Wikimedia (https://dumps.wikimedia.org/other/clickstream/, CC0).
   Otros nombres: redirecciones de Wikipedia en español (eswiki-latest-redirect.sql.gz y eswiki-latest-page.sql.gz, diciembre
   de 2026) y, para nombres propios, las últimas palabras del título («Borges» → Jorge Luis Borges).
-  Cómo se armó: model-source/saber/wikipedia.py.
+  Cómo se armó: model-source/saber/wikipedia.py y model-source/saber/empaquetar.py.
 
 datos.txt — 197 países (capital, habitantes, moneda, idiomas oficiales, continente, superficie), 2.251 ciudades de más de
   200.000 habitantes (habitantes y país) y 143 elementos químicos (símbolo y número atómico).
@@ -22,5 +24,24 @@ datos.txt — 197 países (capital, habitantes, moneda, idiomas oficiales, conti
   Cómo se armó: model-source/saber/wikidata.py y model-source/saber/datos.py.
 
 SHA-256
-  saber.xz  8620fa6cc51b6aa39a494b724622b2d3c01eac41dabe47bd91e5396fec5543b6
+  art-00.xz f7277ac8d0ca5ab621954307eeb5da5298bc7d206e9a7e3178e6aa4f97b22033
+  art-01.xz 4f20938c71ca674cd28415d373988e85d4b9448ac3205f1ac1a7e89e31b90537
+  art-02.xz 93f50620913e507be0c4a7f36f4670aff8153839d7b0c21fb03d53924073655d
+  art-03.xz ff86fa7d72c2077e43a51bdcc9593261074af1ebdab08552aa3e473cf9bbe04a
+  art-04.xz f18c78cc97fb8908f974e0506d4736de5ff235fae264b8e46c21d9dd07fb6a20
+  art-05.xz 741b45265d3e2111819f0089f02e0191953e114f4e66fcbdfd77eda6cb27f4df
+  art-06.xz e97dab9142a8dd3eec84c17762520e74b7fbc43e7cd2606010856f3d57bb6d04
+  art-07.xz 602705b2115a817cf2e81b8fa235d8713f10f0efff884736422c573a2e2de9ce
+  art-08.xz 7efcae9009a77c454147486b63764dea4cce322d961e6bb8643dd6095164d6e8
+  art-09.xz 0a2b7b92866f1c4605aedecb746e4b5b9ba7474dd56335e32c196b035f2806a9
+  art-10.xz ed9959a7a11ed437358c4dc2846a09aee8435270f81e908daff4577ced71172f
+  art-11.xz 4f82825ced484f13b40f90eb6d0ec27cbf6704255e51fc64cd088eff53ddb1f6
+  art-12.xz d480e72f3c93ecdb41658fd496ea1dd545e80cb457c468031460837cfe3ae281
+  art-13.xz 6fcae77a22b8f9653b7d6859184222e18f1a75bdb7f94d9a1bccdd506e7caedf
+  art-14.xz 8d840a1570ac9a3200915fc3c131238a9b6fcb1ec40893e153b66b6b3109356a
+  art-15.xz d7a87f12f94c7b364a10f7e357c269a5fe0170e73ddcf53961ff03a2c04cdc0b
   datos.txt 25f2ac0aafe66ad07d8c0081fa7c958eb3a6a5a59b5dc9881e0542f1e53742bf
+  indice.txt b63a179f8631cc2eeebddb775fabfcc288196ff490bfa94dd01f3a533e382259
+  nom-00.xz 992bed7d6196fb80aa1f543c181d16b3e3c104e3c5fc8c3a6683e38d65207ce5
+  nom-01.xz d9dc312957838a39d9e17a0172c997bfed1390c35a6f28aebc99fe685244305c
+  nom-02.xz b4664a9be76b39f4273d7961e260c1726505b0a1181a90253daaf0a029318aa8

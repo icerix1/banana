@@ -81,6 +81,10 @@ Lengua 1 es un modelo propio nuevo: inicio aleatorio y entrenamiento desde cero 
 El diccionario (assets/palabras/diccionario.txt) son definiciones del Wikcionario en español copiadas tal cual, con atribución; la lista de ortografía (assets/palabras/ortografia.txt) sale de los diccionarios de español de LibreOffice (es_AR y es_ES, LGPL-3.0/GPL-3.0/MPL-1.1) cruzados con la frecuencia de las palabras en los textos anteriores. Son datos, no modelos; la procedencia y las licencias están en assets/palabras.
 Se suma una biblioteca publicada, que no es un modelo: jsoup 1.17.2 (MIT) para leer páginas web. La calculadora, las fechas y las unidades son código propio con aritmética exacta.
 
+Banana 0.90
+
+No se suma ninguna biblioteca ni ningún dato. XZ for Java (dominio público), que ya venía como archivo aparte, ahora también va dentro del código principal de la app para leer los archivos comprimidos del instalador.
+
 Banana 0.89
 No se agregó ni se cambió ningún modelo. Se agregan datos de terceros que la app consulta tal cual y muestra con su fuente: comienzos de artículos de Wikipedia en español (CC BY-SA 4.0, copia de noviembre de 2023), tablas de Wikidata (CC0), sinónimos del Wikcionario (CC BY-SA 4.0) y del tesauro en español de LibreOffice (LGPL 2.1), traducciones del Wikcionario. Ese contenido NO es propio de Banana y no se usa para entrenar nada. El conjugador de verbos es código propio con reglas escritas.
 Se suman cuatro bibliotecas publicadas, ninguna es un modelo: Readability4J con la biblioteca estándar de Kotlin y slf4j-api (Apache-2.0 y MIT), el compilador de Eclipse 3.26 (EPL-2.0) y XZ for Java (dominio público).

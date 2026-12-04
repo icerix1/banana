@@ -8,7 +8,7 @@ final class CodeSight{
  static final String ASSET="ojo2/ojo2.bin";static final int MAX_SIDE=1920,FRAMES=40,BLOCKS=12;static final double SURE=.6;
  private static CodeEye.Net net;
  static final String GRAMS="ojo2/gramas.txt";
- static synchronized CodeEye.Net eye(Context c)throws Exception{if(net==null){CodeEye.Net loaded;try(InputStream in=c.getAssets().open(ASSET)){loaded=CodeEye.load(in);}try(InputStream in=c.getAssets().open(GRAMS)){loaded.grams=CodeGrams.load(in);}net=loaded;}return net;}
+ static synchronized CodeEye.Net eye(Context c)throws Exception{if(net==null){CodeEye.Net loaded;try(InputStream in=Packed.open(c,ASSET)){loaded=CodeEye.load(in);}try(InputStream in=Packed.open(c,GRAMS)){loaded.grams=CodeGrams.load(in);}net=loaded;}return net;}
  static final class Reading{final long time;final String text;final double confidence;final int lines;/** While this screen of code was showing: from its first reading to its last. */long from,to;Reading(long t,String x,double c){time=t;text=x;confidence=c;lines=x.split("\n").length;from=t;to=t;}}
  static Reading read(CodeEye.Net eye,int[] argb,int w,int h,long time){List<CodeEye.Line> lines=CodeEye.lines(eye,argb,w,h);if(lines==null)return null;String text=CodeEye.text(lines,SURE);if(text==null)return null;double sum=0;int n=0;for(CodeEye.Line l:lines)if(l.letters>1&&l.confidence>=SURE){sum+=l.confidence*l.letters;n+=l.letters;}return n<12?null:new Reading(time,text,sum/n);}
  static Set<String> lineSet(String text){Set<String> out=new HashSet<>();for(String l:text.split("\n")){String t=l.trim();if(t.length()>=3)out.add(t);}return out;}

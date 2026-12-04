@@ -8,16 +8,16 @@ final class NeuralSprites{
  static final class Batch{final Map<String,Bitmap> images=new HashMap<>();final Map<String,Bitmap> alternate=new HashMap<>();final Map<String,Bitmap[]> mouths=new HashMap<>();final Map<String,Bitmap[]> poses=new HashMap<>();NeuralBackdrop.Frame[] backdrop;Map<String,Bitmap[]> views=new HashMap<>();Map<String,RigRenderer> rigs=new HashMap<>();Map<String,Bitmap[]> objects=new HashMap<>();}
  static void resetModels(){synchronized(renderLock){synchronized(NeuralSprites.class){model=null;tomato=null;images.clear();rigCache.clear();}}}
  static int accessory(String look){boolean coat=Appearance.has(look,"sobretodo|gabardina|abrigo|detective"),hat=Appearance.has(look,"sombrero|detective");if(coat)return hat?4:3;if(Appearance.has(look,"lentes|anteojos|gafas"))return 5;return hat?1:Appearance.has(look,"corona")?2:0;}
- private static Bitmap preset(Context c,int type,int color,int accessory,int expression){try(java.io.InputStream in=c.getAssets().open("pixel-v2/bank/k"+type+"-"+Integer.toHexString(color)+"-"+accessory+"-"+expression+".webp")){return android.graphics.BitmapFactory.decodeStream(in);}catch(Exception e){return null;}}
+ private static Bitmap preset(Context c,int type,int color,int accessory,int expression){try(java.io.InputStream in=Packed.open(c,"pixel-v2/bank/k"+type+"-"+Integer.toHexString(color)+"-"+accessory+"-"+expression+".webp")){return android.graphics.BitmapFactory.decodeStream(in);}catch(Exception e){return null;}}
  static int viewIndex(String view){return view.equals("right")?1:view.equals("left")?2:view.equals("back")?3:0;}
  static Bitmap rawVariant(Context c,SceneDraft.Actor actor,int expression,int view,int acc)throws Exception{synchronized(renderLock){return rawVariantLocked(c,actor,expression,view,acc);}}
  private static Bitmap rawVariantLocked(Context c,SceneDraft.Actor actor,int expression,int view,int acc)throws Exception{
   if(!actor.reference.isEmpty()){Bitmap ref=BitmapFactoryCompat.decode(c,actor.reference);if(ref!=null)return ref;throw new java.io.IOException("No se encontró la referencia guardada.");}
   if(actor.kind.equals("criatura")&&actor.reference.isEmpty())return CustomCharacter.image(c,actor,expression,view);
-  synchronized(NeuralSprites.class){if(model==null)model=new PixelGenerator(ModelDepot.open(c,"pixel"));if(tomato==null)tomato=new PixelGenerator(c.getAssets().open("pixel-v2/tomato22.bin"));}
+  synchronized(NeuralSprites.class){if(model==null)model=new PixelGenerator(ModelDepot.open(c,"pixel"));if(tomato==null)tomato=new PixelGenerator(Packed.open(c,"pixel-v2/tomato22.bin"));}
   int type=PixelGenerator.type(actor.kind),color=Scene.bodyColor(actor.kind,actor.look),neuralView=view==3?2:view==0?0:1;
   boolean tuned=false;if(ModelDepot.tuned(c,"pixel")){org.json.JSONObject report=ModelDepot.report(c,"pixel");tuned=type==report.getInt("type")&&color==report.getInt("color")&&acc==report.getInt("accessory")&&expression==report.getInt("expression")&&neuralView==report.getInt("view");}
-  Bitmap image;if(neuralView==0)image=preset(c,type,color,acc,expression);else try(java.io.InputStream in=c.getAssets().open("pixel-v2/bank/k"+type+"-"+Integer.toHexString(color)+"-"+acc+"-0-v"+neuralView+".webp")){image=android.graphics.BitmapFactory.decodeStream(in);}catch(Exception e){image=null;}
+  Bitmap image;if(neuralView==0)image=preset(c,type,color,acc,expression);else try(java.io.InputStream in=Packed.open(c,"pixel-v2/bank/k"+type+"-"+Integer.toHexString(color)+"-"+acc+"-0-v"+neuralView+".webp")){image=android.graphics.BitmapFactory.decodeStream(in);}catch(Exception e){image=null;}
   if(tuned&&image!=null&&ModelDepot.preview(c,"pixel")!=null)image=PixelRetouch.apply(image,ModelDepot.preview(c,"pixel"));else if(tuned)image=null;
   if(image==null){PixelGenerator field=type==9?tomato:model;float[] cond=field.conditionFor(type,color,acc,expression,0);int offset=type==9?12:23;cond[offset]=0;cond[offset+neuralView]=1;image=Bitmap.createBitmap(field.render(cond),128,128,Bitmap.Config.ARGB_8888);}
   image=FaceAnchor.apply(c,type,color,acc,expression,neuralView,actor.look,image);
@@ -38,7 +38,7 @@ final class NeuralSprites{
  static Batch prepare(Context context,SceneDraft draft,long seed)throws Exception{synchronized(renderLock){return prepareLocked(context,draft,seed);}}
  private static Batch prepareLocked(Context context,SceneDraft draft,long seed)throws Exception{
   String limitation=limitation(draft);if(limitation!=null)throw new java.io.IOException(limitation);
-  synchronized(NeuralSprites.class){if(model==null)model=new PixelGenerator(ModelDepot.open(context,"pixel"));if(poser==null)poser=new PoseField(context.getAssets().open("pose/pose1.bin"));}
+  synchronized(NeuralSprites.class){if(model==null)model=new PixelGenerator(ModelDepot.open(context,"pixel"));if(poser==null)poser=new PoseField(Packed.open(context,"pose/pose1.bin"));}
   Batch result=new Batch();
   for(SceneDraft.Actor actor:draft.cast){
    if(Thread.currentThread().isInterrupted())throw new java.io.IOException("Cancelado");if(!supported(actor))throw new java.io.IOException("El motor neuronal admite banana, pepino, gato, conejo, robot, perro, oso, zorro, persona, tomate o criatura; con sombrero, corona, sobretodo o lentes. No pude generar: "+actor.name);

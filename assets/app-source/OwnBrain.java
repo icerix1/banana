@@ -6,7 +6,7 @@ final class OwnBrain {
  private static Semilla model;
  static synchronized Semilla load(Context context)throws IOException{
   if(model==null){
-   model=new Semilla(context.getAssets().open("language/semilla.bin"),context.getAssets().open("language/vocab.txt"),context.getAssets().open("language/labels.txt"));
+   model=new Semilla(Packed.open(context,"language/semilla.bin"),Packed.open(context,"language/vocab.txt"),Packed.open(context,"language/labels.txt"));
    try{model.restoreAdaptation(new AtomicFile(new File(context.getFilesDir(),"semilla-adaptation.bin")).openRead());}catch(IOException ignored){}
   }return model;
  }

@@ -1,0 +1,19 @@
+A	art-00.xz	(101955) bennu	0	13332
+A	art-01.xz	apolo y dafne (bernini)	13332	12696
+A	art-02.xz	bundesliga (austria)	26028	12820
+A	art-03.xz	clima de colombia	38848	12518
+A	art-04.xz	die glocke	51366	12608
+A	art-05.xz	escudo del pais vasco	63974	12695
+A	art-06.xz	get hard	76669	12546
+A	art-07.xz	incendio de iron mountain en buenos aires (2014)	89215	13593
+A	art-08.xz	justo villar	102808	13105
+A	art-09.xz	lourdes tiban	115913	13579
+A	art-10.xz	minas de potosi	129492	12740
+A	art-11.xz	pablo garcia fernandez	142232	12553
+A	art-12.xz	psicologia clinica	154785	12909
+A	art-13.xz	sandra diaz (actriz)	167694	12766
+A	art-14.xz	telenoticias (telemadrid)	180460	12325
+A	art-15.xz	via biliar	192785	7054
+N	nom-00.xz	( )	0	177264
+N	nom-01.xz	goritz	177264	176100
+N	nom-02.xz	ruido de fondo	353364	76205

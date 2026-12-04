@@ -9,7 +9,7 @@ final class Narrador{
  static final Set<String> COMMON=new HashSet<>(Arrays.asList("una","uno","los","las","del","que","por","con","sus","mas","muy","mis","tus","dos","sobre","para","como","pero","este","esta","unos","unas","algo","alguien","favor","cuento","historia","corto","corta","lindo","linda","nuevo","nueva","otro","otra","quiero","tiene","habia","llamado","llamada"));
  static final String[] IDEAS={"gato pelota","perro parque","nina flor","pajaro arbol","conejo zanahoria","oso miel","pato lago","nino juguete","mariposa jardin","raton queso"};
  private static BananaTransformer model;
- static synchronized BananaTransformer load(Context c)throws Exception{if(model==null)try(InputStream in=c.getAssets().open(ASSET)){model=BananaTransformer.container(in);}return model;}
+ static synchronized BananaTransformer load(Context c)throws Exception{if(model==null)try(InputStream in=Packed.open(c,ASSET)){model=BananaTransformer.container(in);}return model;}
  /** The words the tale should be about ("" when none were given); null when the message does not ask for a tale. */
  static String request(String message){String q=java.text.Normalizer.normalize(message.toLowerCase(Locale.ROOT),java.text.Normalizer.Form.NFD).replaceAll("\\p{M}","").replaceAll("[^a-z0-9 ]"," ").replaceAll("\\s+"," ").trim();Matcher m=REQUEST.matcher(q);if(!m.matches())return null;if(m.group(1)==null)return "";StringBuilder out=new StringBuilder();int n=0;for(String w:m.group(1).split(" ")){if(w.length()<3||COMMON.contains(w)||n==TOPIC_WORDS)continue;if(out.length()>0)out.append(' ');out.append(w);n++;}return out.toString();}
  /** One sampled continuation of a prompt. */

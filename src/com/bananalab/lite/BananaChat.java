@@ -5,7 +5,7 @@ import java.util.*;import java.util.regex.*;
 final class BananaChat {
  static final class Reply{final String text,topic;Reply(String t,String p){text=t;topic=p;}}
  private static ChatMind mind;
- private static synchronized ChatMind load(Context context)throws Exception{OwnBrain.load(context);if(mind==null)mind=new ChatMind(context.getAssets().open("language/chat.bin"),context.getAssets().open("language/chat-labels.txt"));return mind;}
+ private static synchronized ChatMind load(Context context)throws Exception{OwnBrain.load(context);if(mind==null)mind=new ChatMind(Packed.open(context,"language/chat.bin"),Packed.open(context,"language/chat-labels.txt"));return mind;}
  static String topic(String message,String last){
   if(ChatLanguage.socialReply(message)!=null)return "";
   String text=ChatLanguage.withoutGreeting(message);

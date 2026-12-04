@@ -1,3 +1,32 @@
+BANANA0.90 — LA MISMA APP, MÁS LIVIANA
+
+No se sacó ninguna función ni ninguna biblioteca. Cambió cómo se guardan los archivos adentro del instalador: de 60,9 MB a 46,5 MB (14,4 MB menos, un 24 %).
+
+DE DÓNDE SALIÓ EL AHORRO
+• Wikipedia: de 26,0 a 20,0 MB. Es el mismo texto, artículo por artículo (comprobado: los 199.839 salen idénticos). Antes iba en un solo archivo con el nombre de búsqueda repetido en cada línea; ahora va en 19 trozos, sin esa repetición.
+• Bibliotecas (compilador, conversor, lector de páginas, etc.): de 10,1 a 6,6 MB. Son las mismas, guardadas de una forma que se comprime mejor.
+• Diccionario, ortografía, sinónimos e inglés: de 4,3 a 3,1 MB.
+• Modelos propios: de 13,9 a 12,2 MB. Dos de ellos (chat y Lengua 1) iban sin comprimir, y había un archivo de 0,58 MB guardado dos veces (ahora va una sola).
+• 4.300 dibujitos sueltos (piezas de personajes y fondos) ahora van juntos en cinco paquetes: cada archivo suelto gastaba lugar extra en el instalador y en la firma. 1,9 MB menos. El instalador pasó de 4.650 archivos a 134.
+Todo es sin pérdida: una prueba nueva lee los 4.663 archivos por el camino nuevo y los compara byte por byte con los originales.
+
+LO QUE MEJORA DE PASO
+• La base de Wikipedia ya no se copia al almacenamiento del teléfono: son 26 MB menos ocupados después de instalar. Si venís de la 0.89, la primera consulta borra esa copia vieja.
+
+LO QUE CUESTA (para que lo sepas)
+• Abrir cada cosa por primera vez puede tardar un poco más, porque hay que descomprimir más fuerte. En la PC la primera búsqueda en Wikipedia tarda alrededor de 0,15 s; en un teléfono calculo unas décimas de segundo, pero NO lo medí en un teléfono.
+• Las bibliotecas, una vez sacadas del instalador para usarlas, ocupan unos 10 MB más en el almacenamiento que antes (se guardan sin comprimir). Sumado a lo de Wikipedia, el saldo sigue a favor: unos 16 MB menos.
+• Mientras busca en Wikipedia usa más memoria que antes (hasta unos 16 MB por un momento). Si un teléfono muy viejo no la tiene, esa pregunta sigue de largo hacia la búsqueda por internet; no se cierra la app.
+
+LO QUE PROBÉ Y NO SIRVIÓ O NO CONVENÍA
+• Trozos de Wikipedia el doble de grandes: 0,65 MB menos, pero el doble de memoria y de espera en cada búsqueda. No lo adopté.
+• Reordenar o recodificar el texto de Wikipedia y los «otros nombres»: entre 0,07 y 0,12 MB. No valía la complicación.
+• Lo único que achicaría mucho más es sacar cosas (Wikipedia es el 43 % del instalador), y eso no era lo pedido.
+
+No se probó en un teléfono. Lo que ya valía sigue valiendo: «qué bibliotecas tenés» muestra cuáles cargaron, y antes de instalar encima de una 0.72 o anterior conviene hacer copia.
+
+————————————————————————————————————————
+
 BANANA0.89 — DATOS SIN CONEXIÓN, MÁS PALABRAS, VERBOS, MEJOR LECTURA Y JAVA MODERNO
 
 Todo viene adentro del instalador (sin descargas) y nada de lo agregado es un modelo: son datos y bibliotecas publicadas. El costo: el instalador pasa de 31,5 MB a 60,9 MB.
@@ -7,7 +36,7 @@ DATOS SIN INTERNET
 • «Capital de Francia», «cuántos habitantes tiene Argentina», «población de Rosario», «qué moneda se usa en Japón», «qué idioma se habla en Brasil», «en qué continente queda Kenia», «símbolo químico del oro», «número atómico del hierro»: datos exactos de Wikidata (197 países, 2.251 ciudades, 143 elementos).
 • Cada respuesta dice de dónde sale y de cuándo es. La copia de Wikipedia es de noviembre de 2023: lo que cambió después no está (un club nuevo de un jugador, un presidente nuevo). Los datos de Wikidata se copian como están, con sus rarezas (por ejemplo, la moneda de Argentina figura como «peso argentino convertible»).
 • Si el nombre tiene varios sentidos («Mercurio») muestra el más leído y nombra los otros. Si preguntás «qué es un gato», contesta el diccionario y nombra los artículos que llevan ese nombre.
-• La primera consulta copia el archivo (26 MB) al almacenamiento de la app; después cada búsqueda lee sólo un pedacito.
+• (0.89: la primera consulta copiaba el archivo de 26 MB al almacenamiento de la app. Desde 0.90 no se copia nada.)
 
 MÁS PALABRAS
 • «Sinónimos de feliz», «otra forma de decir grande», «antónimo de grande», «lo contrario de feliz». Sinónimos: Wikcionario y el tesauro de LibreOffice (55.241 palabras). Antónimos hay muchos menos (sólo los del Wikcionario): a veces dirá que no tiene.

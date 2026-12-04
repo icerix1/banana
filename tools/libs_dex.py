@@ -45,11 +45,11 @@ def build(lib,bridge,keep,target,minapi,licence,note,extra=lambda n:False,shrink
   out=root/'assets/java-tools'/target
   with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
    for d in dexes:
-    info=zipfile.ZipInfo(d.name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,d.read_bytes())
+    info=zipfile.ZipInfo(d.name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;z.writestr(info,d.read_bytes())
    with zipfile.ZipFile(upstream) as up:
     for name in sorted(up.namelist()):
      if extra(name) or resources(name):
-      info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,up.read(name))
+      info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;z.writestr(info,up.read(name))
   (root/'assets/java-tools'/(target[:-4]+'-provenance.json')).write_text(json.dumps({'also':[{'source':o[1],'upstream_sha256':o[2]} for o in more],'source':lib[1],'license':licence,'content':note,'min_api':minapi,'upstream_sha256':lib[2],'sha256':sha(out)}))
 build(PARSER,'LibBridge.java',lambda n:n.startswith('com/github/javaparser/'),'javaparser.jar',24,'Apache-2.0 (dual LGPL-3.0-or-later / Apache-2.0; used under Apache-2.0)','javaparser-core classes unchanged plus own bridge com.bananalab.tools.LibBridge; D8 min-api24')
 build(WORDS,'LibWords.java',lambda n:n in('org/tartarus/snowball/SnowballProgram.class','org/tartarus/snowball/Among.class','org/tartarus/snowball/SnowballStemmer.class','org/tartarus/snowball/ext/spanishStemmer.class'),'words.jar',23,'BSD-3-Clause','Snowball runtime and Spanish stemmer classes unchanged plus own bridge com.bananalab.tools.LibWords; D8 min-api23')

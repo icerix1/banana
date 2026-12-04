@@ -22,7 +22,7 @@ final class PageReader {
   return decoded.toString().replaceAll("\\s+"," ").trim();
  }
  static final class Document implements java.io.Closeable{final String title,text,url;final File file;java.util.List<String> links=new java.util.ArrayList<>(),code=new java.util.ArrayList<>();Document(String t,String x,String u){title=t;text=x;url=u;file=null;}Document(String t,File f,String u)throws Exception{title=t;file=f;url=u;StringBuilder preview=new StringBuilder();try(Reader in=NotebookDisk.reader(new FileInputStream(f))){char[] b=new char[4096];int n=in.read(b);if(n>0)preview.append(b,0,n);}text=preview.toString();}Reader reader()throws Exception{return file==null?new StringReader(text):NotebookDisk.reader(new FileInputStream(file));}public void close(){if(file!=null)file.delete();}}
- static final String AGENT="BananaLabLite/0.89 public-page-reader";
+ static final String AGENT="BananaLabLite/0.90 public-page-reader";
  static Document fetch(Context c,String input)throws Exception{return fetch(input,c.getCacheDir());}
  static Document fetch(String input)throws Exception{return fetch(input,cache!=null?cache:new File(System.getProperty("java.io.tmpdir",".")));}
  static Document fetch(String input,File folder)throws Exception{return fetch(input,folder,0);}

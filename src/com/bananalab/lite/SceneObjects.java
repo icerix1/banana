@@ -6,7 +6,7 @@ final class SceneObjects {
  static synchronized Map<String,Bitmap[]> cached(SceneDraft d){Map<String,Bitmap[]> out=new HashMap<>();for(SceneDraft.Prop p:d.props)if(cache.containsKey(p.type))out.put(p.id,cache.get(p.type));return out;}
  static Map<String,Bitmap[]> prepare(Context c,SceneDraft d)throws Exception{
   for(SceneDraft.Prop p:d.props){synchronized(SceneObjects.class){if(cache.containsKey(p.type))continue;}int kind=type(p.type);if(kind<0)throw new java.io.IOException("Objeto no admitido");Bitmap[] images=new Bitmap[2];
-   for(int i=0;i<2;i++)try(java.io.InputStream in=c.getAssets().open("pixel-v2/props/"+kind+"-"+i+".png")){images[i]=BitmapFactory.decodeStream(in);if(images[i]==null)throw new java.io.IOException("Objeto no generado");}
+   for(int i=0;i<2;i++)try(java.io.InputStream in=Packed.open(c,"pixel-v2/props/"+kind+"-"+i+".png")){images[i]=BitmapFactory.decodeStream(in);if(images[i]==null)throw new java.io.IOException("Objeto no generado");}
    synchronized(SceneObjects.class){cache.put(p.type,images);}
   }return cached(d);
  }

@@ -34,6 +34,7 @@ compiler16.jar: Eclipse Compiler for Java 3.26.0 (https://repo1.maven.org/maven2
 
 stubs16.jar: own declarations (tools/libs-src/stubs16) of three JDK class names the newer compiler must be able to name; no JDK code.
 
+Since Banana0.90 the same unchanged XZ for Java 1.9 classes are also part of classes.dex (tools/vendor/xz-1.9.jar given to D8), and most files of the installer are kept as XZ.
 xz.jar: XZ for Java 1.9 (https://repo1.maven.org/maven2/org/tukaani/xz/1.9/), by Lasse Collin and Igor Pavlov, public domain. Classes unchanged, converted to DEX by D8 (min-api23).
 
 assets/saber and the new files of assets/palabras: openings of Wikipedia articles in Spanish (CC BY-SA 4.0), tables from Wikidata (CC0), synonyms from the Spanish Wiktionary (CC BY-SA 4.0) and from the Spanish thesaurus distributed with LibreOffice (LGPL 2.1), translations from the Spanish Wiktionary. Details and SHA-256 in assets/saber/PROCEDENCIA.txt and assets/palabras/PROCEDENCIA.txt.

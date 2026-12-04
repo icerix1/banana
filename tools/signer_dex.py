@@ -17,5 +17,5 @@ with tempfile.TemporaryDirectory() as tmp:
  subprocess.run([str(tools/'d8'),'--min-api','23','--lib',str(api),'--output',str(p),str(source)],check=True)
  target=root/'assets/java-tools/apksig.jar'
  with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-  info=zipfile.ZipInfo('classes.dex',(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,(p/'classes.dex').read_bytes())
+  info=zipfile.ZipInfo('classes.dex',(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;z.writestr(info,(p/'classes.dex').read_bytes())
  (root/'assets/java-tools/apksig-provenance.json').write_text(json.dumps({'source':'Android Build Tools35.0.0 apksigner.jar com/android/apksig classes, D8 min-api23','license':'Apache-2.0','adaptation':'Java8 utility calls redirected to own API23-compatible helpers; cryptographic algorithms unchanged; tools/signcompat_patch.py','upstream_sha256':hashlib.sha256(upstream.read_bytes()).hexdigest(),'sha256':hashlib.sha256(target.read_bytes()).hexdigest()}))

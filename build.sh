@@ -12,14 +12,16 @@ rm -rf classes out/dex
 mkdir -p classes out/dex
 java -jar "$ECJ_JAR" -8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d classes src/com/bananalab/lite/*.java
 python3 tools/app_api.py
+python3 tools/pack_assets.py assets out/assets-packed
 "$ANDROID_TOOLS/aapt2" compile --dir res -o out/resources.zip
-"$ANDROID_TOOLS/aapt2" link -o out/base.apk -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A assets out/resources.zip
-"$ANDROID_TOOLS/d8" --release --min-api 23 --lib "$ANDROID_JAR" --output out/dex classes/com/bananalab/lite/*.class
+"$ANDROID_TOOLS/aapt2" link -o out/base.apk -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A out/assets-packed -0 .xz out/resources.zip
+"$ANDROID_TOOLS/d8" --release --min-api 23 --lib "$ANDROID_JAR" --output out/dex classes/com/bananalab/lite/*.class tools/vendor/xz-1.9.jar
 python3 - <<'PY'
 import shutil,zipfile
-shutil.copy('out/base.apk','out/unsigned.apk')
-with zipfile.ZipFile('out/unsigned.apk','a',zipfile.ZIP_DEFLATED) as z:z.write('out/dex/classes.dex','classes.dex')
+shutil.copy('out/base.apk','out/joined.apk')
+with zipfile.ZipFile('out/joined.apk','a',zipfile.ZIP_DEFLATED) as z:z.write('out/dex/classes.dex','classes.dex')
 PY
+python3 tools/tighten_apk.py out/joined.apk out/unsigned.apk
 "$ANDROID_TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk
 IFS= read -r BANANA_LITE_KEYPASS < keys/release-password.txt || true
 export BANANA_LITE_KEYPASS

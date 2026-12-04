@@ -6,7 +6,7 @@ import java.io.*;import java.util.*;import java.util.regex.*;
 final class Lengua {
  static final String ASSET="lengua1/lengua1.bin";static final int DRAFTS=6,SENTENCE_TOKENS=48,TEXT_TOKENS=70;static final double TEMPERATURE=.7;
  static BananaTransformer model;
- static synchronized BananaTransformer load(Context c)throws Exception{if(model==null&&c!=null)try(InputStream in=c.getAssets().open(ASSET)){model=BananaTransformer.container(in);}return model;}
+ static synchronized BananaTransformer load(Context c)throws Exception{if(model==null&&c!=null)try(InputStream in=Packed.open(c,ASSET)){model=BananaTransformer.container(in);}return model;}
  static final Pattern SENTENCE=Pattern.compile("^(?:che |por favor |me )*(?:(?:decime|dame|escribi|escribime|escribe|haceme|hace|inventa|inventame|arma|armame|quiero|pone|poneme|tirame|mostrame)(?: una| otra| alguna| un| otro| algun)? (?:frase|oracion|ejemplo de uso|ejemplo)(?: corta| simple| cortita)? (?:con|usando|que use|que tenga|que incluya|que lleve|de|del|para)|ejemplo de uso de|ejemplo de uso del|como se usa|como uso)(?: la palabra| las palabras| el verbo| la expresion)? (.+?)(?: en una (?:frase|oracion))?$"),USE=Pattern.compile("^(?:che |por favor )*(?:usa|usame|usar|pone|poneme) (.+?) en una (?:frase|oracion)$");
  static final Pattern CONTINUE=Pattern.compile("(?is)^\\s*(?:che |por favor )*(?:continu[aá]|contin[uú]a|segu[ií]|sigue|complet[aá]|termin[aá])(?:me)?(?: con)? (?:esta |este |la |el |mi )?(?:frase|oraci[oó]n|texto|p[aá]rrafo|idea)\\s*:\\s*(.+)$");
  /** Whether the text uses each wanted word, or a form of it that keeps all but its last two letters («correr» finds «corrió»). */

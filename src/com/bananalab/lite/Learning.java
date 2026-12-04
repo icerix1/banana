@@ -46,7 +46,7 @@ final class Learning {
  static Motion load(Context app)throws IOException {
   File file=new File(app.getFilesDir(),"learned-motion.bin");
   if(file.exists())try(InputStream in=new AtomicFile(file).openRead()){return new Motion(in);}catch(IOException error){file.delete();}
-  try(InputStream in=app.getAssets().open("motion.bin")){return new Motion(in);}
+  try(InputStream in=Packed.open(app,"motion.bin")){return new Motion(in);}
  }
  static void save(Context app,Motion model)throws IOException {
   AtomicFile file=new AtomicFile(new File(app.getFilesDir(),"learned-motion.bin"));

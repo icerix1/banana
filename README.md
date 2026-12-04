@@ -1,10 +1,10 @@
 # Banana
 
-App Android (`com.bananalab.lite`) en Java puro: chat con Transformer propio, creación de escenas animadas, biblioteca de conocimiento y entrenamiento en el dispositivo. Versión de estas fuentes: **0.89** (datos sin conexión de Wikipedia y Wikidata, sinónimos, conjugador, Readability4J, compilador de Java 16; 0.88: herramientas locales exactas, diccionario y ortografía, jsoup y el modelo propio Lengua 1; 0.87: APK de 25,7 MB en vez de 50,3: los archivos de versiones viejas que la app ya no abría están en `model-source/legacy-assets/`; 0.86 suma tres bibliotecas publicadas que no son modelos —JavaParser, Snowball y D8— y una lista fija de bibliotecas de Maven Central para ejecutar ejemplos; lee EPUB, .docx y .odt; la escucha queda apagada salvo pedido; ver `LEEME.txt`. Incluye la advertencia de 0.73 sobre instalar encima de una 0.72).
+App Android (`com.bananalab.lite`) en Java puro: chat con Transformer propio, creación de escenas animadas, biblioteca de conocimiento y entrenamiento en el dispositivo. Versión de estas fuentes: **0.90** (misma app que 0.89 con el instalador comprimido de 60,9 a 46,5 MB; 0.89: datos sin conexión de Wikipedia y Wikidata, sinónimos, conjugador, Readability4J, compilador de Java 16; 0.88: herramientas locales exactas, diccionario y ortografía, jsoup y el modelo propio Lengua 1; 0.87: APK de 25,7 MB en vez de 50,3: los archivos de versiones viejas que la app ya no abría están en `model-source/legacy-assets/`; 0.86 suma tres bibliotecas publicadas que no son modelos —JavaParser, Snowball y D8— y una lista fija de bibliotecas de Maven Central para ejecutar ejemplos; lee EPUB, .docx y .odt; la escucha queda apagada salvo pedido; ver `LEEME.txt`. Incluye la advertencia de 0.73 sobre instalar encima de una 0.72).
 
 - `LEEME.txt`: guía de uso. `ARQUITECTURA.md`: mapa técnico. `VALIDACION-*.md`: pruebas por versión.
 - `src/`: código Java. `assets/`: modelos y recursos. `model-source/`: scripts y registros de entrenamiento (`model-source/lector/` para el lector, `model-source/narrador/` para el narrador, `model-source/lengua/` para Lengua 1 y las listas de palabras, `model-source/saber/` para los datos sin conexión, `model-source/ojo/` para el lector de código en imágenes).
-- `dist/Banana-0.89-Android.apk`: APK de esta versión. `dist/Banana-0.66-Android.apk`: APK original 0.66.
+- `dist/Banana-0.90-Android.apk`: APK de esta versión. `dist/Banana-0.66-Android.apk`: APK original 0.66.
 
 ## Compilar
 

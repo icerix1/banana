@@ -1,0 +1,25 @@
+"""Rewrites an unsigned APK with every entry compressed as small as Deflate allows (Zopfli when the Python module is installed, zlib -9 otherwise).
+   What is already XZ and the resource table are stored as they are. The files inside do not change by a byte.
+   Usage: tighten_apk.py in.apk out.apk"""
+import sys,zipfile,zlib,struct
+try:
+    import zopfli.zlib as zopfli
+    def deflate(d):return zopfli.compress(d,numiterations=15)[2:-4]
+    how='Zopfli'
+except ImportError:
+    def deflate(d):
+        c=zlib.compressobj(9,zlib.DEFLATED,-15,9);return c.compress(d)+c.flush()
+    how='zlib -9'
+src=zipfile.ZipFile(sys.argv[1]);out=open(sys.argv[2],'wb');central=[];before=after=0
+for e in src.infolist():
+    if e.is_dir():continue
+    data=src.read(e.filename);name=e.filename.encode('utf-8');packed=data;method=0
+    if not (e.filename.endswith('.xz') or e.filename=='resources.arsc') and data:
+        small=deflate(data)
+        if len(small)<len(data):packed=small;method=8
+    crc=zlib.crc32(data)&0xffffffff;at=out.tell();before+=e.compress_size;after+=len(packed)
+    head=struct.pack('<4sHHHHHIIIHH',b'PK\3\4',20,0x800,method,0,0x21,crc,len(packed),len(data),len(name),0)
+    out.write(head+name+packed)
+    central.append(struct.pack('<4sHHHHHHIIIHHHHHII',b'PK\1\2',20,20,0x800,method,0,0x21,crc,len(packed),len(data),len(name),0,0,0,0,0,at)+name)
+start=out.tell();out.write(b''.join(central));out.write(struct.pack('<4sHHHHIIH',b'PK\5\6',0,0,len(central),len(central),out.tell()-start,start,0));out.close()
+print('tighten_apk (%s): %d entries, %.3f → %.3f MB'%(how,len(central),before/1e6,after/1e6))
