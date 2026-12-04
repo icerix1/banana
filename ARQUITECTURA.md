@@ -1,3 +1,14 @@
+# Banana0.88: herramientas locales exactas, Palabras, jsoup, Lengua 1 y varios núcleos
+
+- `LocalTools.reply` entra en `BananaEngine.raw` después de `LocalMath`/memoria/escena y antes de la búsqueda web. Orden: `LocalDates` → `LocalUnits` → `Palabras` → `Lengua`. Cada una devuelve null si el mensaje no es suyo.
+- `LocalMath.expression`: analizador descendente recursivo sobre `BigDecimal` (+ − × ÷ ^, paréntesis, multiplicación implícita, raíz, %, palabras en español, coma decimal). Fechas y teléfonos sueltos se rechazan.
+- `LocalDates` (reloj y zona inyectables para pruebas), `LocalUnits` (tabla por magnitud; temperatura con desplazamiento).
+- `Palabras`: `assets/palabras/diccionario.txt` (ordenado por clave sin marcas, búsqueda binaria) y `ortografia.txt` (forma→lema por frecuencia). Sugerencias por distancia de edición ponderada (acento 0,002; letras que suenan igual y h 0,05), dos ediciones desde 5 letras.
+- `Lengua`: `assets/lengua1/lengua1.bin` (contenedor 0x42525131, un byte por peso; d=160, 6 capas, 4 cabezas, contexto 192, vocabulario BPE 4096; 3,2 M de parámetros). Tareas `frase : palabras`, `texto :`, `definir : palabra` (esta última no se usa en la app: el diccionario es exacto). Seis borradores en paralelo; se queda con el más probable que de verdad contiene las palabras.
+- `PageReader.fetch`: HTML de hasta 4 MB pasa por `Libs.page` (`assets/java-tools/page.jar`: jsoup 1.17.2 + puente `LibPage`); si falta o da poco texto, `PageStream.extract` como antes.
+- `TransformerTraining.rows`: `Tape.linear` reparte filas entre hilos (`Lector.judges()`), secuencial si el trabajo es chico; resultado idéntico bit a bit con 1 o 4 hilos. `Narrador.drafts`: borradores en paralelo con semillas sacadas en orden (mismo resultado que uno por uno).
+- Entrenamiento y datos: `model-source/lengua/` (README ahí).
+
 # Banana0.87: reducción de tamaño de la APK (50,3 MB → 25,7 MB)
 
 Auditoría: se juntaron todos los literales de texto de src y se marcó cada asset sin ningún prefijo literal que lo alcance (no hay getAssets().list en el código). Lo inalcanzable se movió con git mv a model-source/legacy-assets conservando la ruta relativa: pixels2, chat32, chat33, pixels, transformer, background/bank, background/background1.bin y su tarjeta, pixel-v2/{character,vision,props}.bin y tarjetas, pixel22/faces22, custom23. Las pruebas y scripts de entrenamiento antiguos que los leen apuntan ahora ahí.

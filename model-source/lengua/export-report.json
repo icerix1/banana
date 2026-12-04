@@ -1,0 +1,28 @@
+{
+ "bytes": 2743697,
+ "heldout_loss_float": {
+  "frases": 1.9754,
+  "libros": 3.7705,
+  "wiki": 3.3474,
+  "definir": 2.6344
+ },
+ "heldout_loss_compact": {
+  "frases": 1.9752,
+  "libros": 3.7709,
+  "wiki": 3.3477,
+  "definir": 2.6356
+ },
+ "bits_per_char_heldout_sentences": 1.119,
+ "greedy": "el perro es un perro. a la derecha es un perro.",
+ "samples_compact": {
+  "frase : perro": "el perro es el que se vuelve a su perro.",
+  "frase : trabajo mañana": "según el trabajo, no hay nada que hacer.",
+  "frase : ventana": "él me contó a la ventana.",
+  "definir : casa": "el que está en el lugar donde se encuentra a las doce terrazas o a los juegos de los juegos.",
+  "definir : ventana": "hueso, malhumado.",
+  "definir : correr": "ponerse de una cosa.",
+  "definir : amistad": "en la edad de un millón de años, con el mismo de los primeros artículos de la república.",
+  "texto : la ciudad de buenos aires": "la ciudad de buenos aires y la ciudad de buenos aires (en argentina, argentina) es una ciudad y la provincia de buenos aires. es la única provincia y la mayor parte del municipio de buenos aires. tiene una población, unidad entre las provincias y la ciudad de buenos aires.",
+  "texto : aquella mañana": "aquella mañana, por fin, a la hora, a pesar de lo que la había visto en un momento, hasta la luna, sin embargo, la luz y el amor del espíritu, el espíritu de los pensamientos, la vida que la vi al día había sufrido y el pensamiento de la vida"
+ }
+}

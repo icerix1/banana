@@ -1,3 +1,35 @@
+BANANA0.88 — HERRAMIENTAS EXACTAS, DICCIONARIO, MEJOR LECTURA DE PÁGINAS Y UN MODELO PROPIO NUEVO
+
+Todo funciona sin conexión y ningún agregado es un modelo ajeno.
+
+LO QUE PODÉS PEDIRLE AHORA
+• Cuentas largas: «cuánto es (12,5 + 3) * 4 - 2^3», «raíz cuadrada de 144», «15% de 200». Las hace una calculadora exacta, no el modelo.
+• Fechas: «qué día es hoy», «qué día cae el 25/12/2027», «cuántos días faltan para el 9 de julio», «qué fecha es en 45 días», «2028 es bisiesto».
+• Unidades: «cuántos km son 10 millas», «30 grados celsius a fahrenheit», «2 libras en kilos».
+• Diccionario: «qué significa efímero», «definí paraguas». Son 51.150 palabras con definiciones del Wikcionario en español (se indica la fuente).
+• Ortografía: «cómo se escribe exelente», «se escribe tubo o tuvo», «corregí: oy fui ala escuela». Usa una lista de 117.962 formas válidas del diccionario de LibreOffice. Corrige palabras que no existen; no entiende gramática (no distingue «haber» de «a ver»).
+• Frases: «decime una frase con perro», «usá correr en una oración», «continuá esta frase: había una vez». Las escribe Lengua 1 y siempre avisa que es invención.
+
+LENGUA 1, EL MODELO NUEVO
+Es propio: empezó de cero y se entrenó 150 minutos sólo con texto escrito por personas (oraciones de Tatoeba, definiciones del Wikcionario, libros de Wikisource y Wikipedia en español). Pesa 2,7 MB. Usa un «cortador de palabras» nuevo que necesita menos pedazos por palabra en oraciones comunes (1,53 contra 1,76 del anterior).
+Qué tan bueno es, dicho claro: escribe oraciones cortas con forma de español correcto («No quiero correr.», «¿Por qué no quieres ir a la escuela?»), pero muchas veces sin sentido («El profesor de historia es una amistad.»). No sabe datos. Por eso sólo se usa para frases de ejemplo y continuar textos, con el aviso puesto. No reemplaza al chat ni al narrador.
+
+LECTURA DE PÁGINAS
+Se sumó jsoup, una biblioteca publicada para leer páginas web (no es un modelo). Lee bien acentos escritos a la antigua, texto escondido y páginas mal armadas. Si no carga en tu teléfono, sigue el lector propio de antes.
+
+VARIOS NÚCLEOS, SIN GPU
+El entrenamiento dentro del teléfono y los borradores de cuentos y frases reparten el trabajo entre los núcleos del procesador. En la PC de pruebas (4 núcleos) entrenar tardó la mitad, con el resultado idéntico número por número. En un teléfono la ganancia no está medida.
+
+LO QUE YA ESTABA Y NO HIZO FALTA AGREGAR
+• El buscador de texto de SQLite (FTS) ya lo usaba la biblioteca de lecturas.
+• El lector ya repartía su trabajo en varios núcleos.
+• No se sumó una biblioteca de fórmulas: la calculadora propia da resultados exactos y pesa nada.
+
+EL COSTO
+El instalador pasa de 25,7 MB a 31,5 MB (diccionario y ortografía ~3 MB comprimidos, Lengua 1 2,7 MB, jsoup 0,15 MB). El diccionario se carga en memoria la primera vez que se lo consulta.
+
+No se probó en un teléfono. Sigue valiendo la advertencia de 0.73 sobre instalar encima de una 0.72 o anterior: hacer copia antes.
+
 BANANA0.87 — LA MISMA APP, LA MITAD DE PESO
 
 El instalador pasa de 50,3 MB a 25,7 MB. No se quitó ninguna función ni se tocó ningún modelo en uso.

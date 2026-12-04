@@ -30,5 +30,5 @@ public final class Stage95LenguaCheck {
   Lengua.model=null;
   System.out.println("PASS Stage95 lengua: "+checks+" checks; held-out sentences "+String.format(Locale.ROOT,"%.3f",own)+" bits per letter (tale model "+String.format(Locale.ROOT,"%.3f",tale)+"); sentences for "+made+"/12 common words"+shown);
  }
- static final int MADE=6;
+ static final int MADE=10;
 }

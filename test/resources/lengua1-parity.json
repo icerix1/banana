@@ -1,1 +1,1 @@
-{"prompt": [2, 3, 108, 481, 107, 38, 64, 1584, 4], "greedy": [346, 627, 1109, 69, 5, 627, 1109, 69, 5, 627, 1109, 69, 5, 5, 5, 5, 5, 5, 5, 627, 283, 300, 836, 69], "text": "¿qué libro?qué libro?qué libro?qué es un poco?", "bits_per_char_python": 1.7868}
+{"prompt": [2, 3, 108, 481, 107, 38, 64, 1584, 4], "greedy": [316, 1584, 283, 300, 1584, 52, 5, 267, 288, 3477, 283, 300, 1584, 52, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "text": "el perro es un perro. a la derecha es un perro.", "bits_per_char_python": 1.119}

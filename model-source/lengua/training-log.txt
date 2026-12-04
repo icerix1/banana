@@ -1,0 +1,53 @@
+step 200 min 3.0 loss 5.855 lr 0.00080 tokens 1621903 tok/s 8864
+step 400 min 6.2 loss 4.212 lr 0.00159 tokens 3247234 tok/s 8778
+EVAL min 10.0 apartado {"frases": 2.976, "libros": 4.928, "wiki": 4.737, "definir": 3.878} | frase : perro → ¿qué libro? / frase : trabajo mañana → tom había hecho eso. / frase : ventana → ella creo que mary está en la gente. / definir : casa → una vez que es, especialmente con la puerta. / definir : ventana → que pertenece o concierne a la familia de la frase. / definir : correr → persona que lleva a ser grande. / definir : amistad → oxata del de una persona que está en la forma parte de la mayor parte de la persona de la persona, la es la persona. / texto : la ciudad de buenos aires → la ciudad de buenos aires, una vez que mexicano fue la población de la población de la población deearlamento de condado / texto : aquella mañana → aquella mañana, no me he visto en el profesor, y.
+step 600 min 10.8 loss 3.210 lr 0.00198 tokens 4868464 tok/s 7524
+step 800 min 14.9 loss 3.846 lr 0.00195 tokens 6489003 tok/s 7252
+step 1000 min 19.0 loss 3.447 lr 0.00193 tokens 8114263 tok/s 7125
+step 1200 min 22.6 loss 3.149 lr 0.00190 tokens 9736472 tok/s 7180
+step 1400 min 27.7 loss 4.522 lr 0.00184 tokens 11356862 tok/s 6838
+EVAL min 30.0 apartado {"frases": 2.391, "libros": 4.336, "wiki": 4.07, "definir": 3.237} | frase : perro → mi perro te da la leche de al perro. / frase : trabajo mañana → ayer seas el trabajo. / frase : ventana → ¿puede hacer té? / definir : casa → pieza de la familia de los ángeles. / definir : ventana → pieza del movimiento que se pone en un cuerpo y una cabeza. / definir : correr → ser un modo de cantar, desnuga. / definir : amistad → distante que se hace con los bienes que se divide de sus palabras, que es capaz de ser más que otros. / texto : la ciudad de buenos aires → la ciudad de buenos aires, es un municipio de buenos aires, argentina, es un distrito de buenos aires del estado de buen / texto : aquella mañana → aquella mañana está en el mundo. porque no había dicho, y el mismo semblante de la mano con la puerta por su espanto, qu
+step 1600 min 32.7 loss 4.296 lr 0.00179 tokens 12982455 tok/s 6621
+step 1800 min 36.0 loss 4.172 lr 0.00174 tokens 14604244 tok/s 6763
+step 2000 min 39.1 loss 4.265 lr 0.00170 tokens 16225462 tok/s 6917
+step 2200 min 42.3 loss 4.210 lr 0.00165 tokens 17844595 tok/s 7033
+step 2400 min 45.3 loss 4.238 lr 0.00160 tokens 19472260 tok/s 7157
+step 2600 min 48.4 loss 4.176 lr 0.00155 tokens 21093354 tok/s 7259
+EVAL min 50.0 apartado {"frases": 2.211, "libros": 4.101, "wiki": 3.809, "definir": 2.974} | frase : perro → el perro no es un perro. / frase : trabajo mañana → tom no es mi trabajo. / frase : ventana → ¿a quién le gustan los zapatos? / definir : casa → mujer que se da a través de la casa. / definir : ventana → espaz de la cama. / definir : correr → realtar, acceso, por algún sitio. / definir : amistad → espartamento de la ciudad de buenos aires, con sus principales seres humanos, de los estados unidos. / texto : la ciudad de buenos aires → la ciudad de buenos aires es el 6 de septiembre de 1718 y más de cuartellas en la ciudad de santa fe, y la provincia de  / texto : aquella mañana → aquella mañana de la noche, que se le sacaron, y no podía, ni siquiera de ser un gran duque, ni siquiera de los que se r
+step 2800 min 51.6 loss 3.415 lr 0.00150 tokens 22713596 tok/s 7336
+step 3000 min 54.7 loss 3.911 lr 0.00144 tokens 24337270 tok/s 7422
+step 3200 min 57.6 loss 3.008 lr 0.00139 tokens 25960581 tok/s 7509
+step 3400 min 60.6 loss 1.906 lr 0.00133 tokens 27581862 tok/s 7585
+step 3600 min 63.4 loss 3.920 lr 0.00128 tokens 29208565 tok/s 7674
+step 3800 min 66.3 loss 3.969 lr 0.00122 tokens 30830255 tok/s 7747
+step 4000 min 69.4 loss 3.954 lr 0.00116 tokens 32456147 tok/s 7792
+EVAL min 70.0 apartado {"frases": 2.129, "libros": 3.979, "wiki": 3.617, "definir": 2.855} | frase : perro → el perro es un gato. / frase : trabajo mañana → ¿cómo puedo ir a la mañana para mañana? / frase : ventana → la ventana es el que se va a hacer el chirio. / definir : casa → que no es la de los tiempos. / definir : ventana → ciudad de la provincia de buenos aires, argentina. su gentilicio es la capital de la argentina y su gentilicio. / definir : correr → embolar (uso pronominal de .) / definir : amistad → conjunto de sus derechos, en especial, en especial la de los derechos. / texto : la ciudad de buenos aires → la ciudad de buenos aires, nace en la provincia de buenos aires, argentina, argentina. sueco es la capital es de los est / texto : aquella mañana → aquella mañana, con el chiqui, que, con la cabeza, el rayo, en la mano de la mano, y con una mirada, no le degrinante qu
+step 4200 min 72.5 loss 1.891 lr 0.00110 tokens 34078047 tok/s 7830
+step 4400 min 75.5 loss 3.722 lr 0.00104 tokens 35697279 tok/s 7884
+step 4600 min 78.3 loss 3.880 lr 0.00098 tokens 37317912 tok/s 7943
+step 4800 min 81.3 loss 3.783 lr 0.00092 tokens 38938261 tok/s 7982
+step 5000 min 84.2 loss 1.876 lr 0.00087 tokens 40564580 tok/s 8031
+step 5200 min 87.0 loss 3.739 lr 0.00081 tokens 42186154 tok/s 8080
+EVAL min 90.0 apartado {"frases": 2.07, "libros": 3.899, "wiki": 3.499, "definir": 2.757} | frase : perro → el perro de mi perro está a su lado. / frase : trabajo mañana → yo no soy el trabajo. / frase : ventana → el agua es la ventana de la ventana. / definir : casa → agrupo de un hombre, con el fin de la casa. / definir : ventana → pensaje. / definir : correr → variante de correr. / definir : amistad → decoro y disminución con dificultades, que se mueve y no se pone en contacto con una persona. / texto : la ciudad de buenos aires → la ciudad de buenos aires es un pueblo ubicado en el condado de buenos aires, argentina, inglaterra, en el año 2000 tení / texto : aquella mañana → aquella mañana, el día de la plaza, se encontró a la marquesa del castillo, el patio, el regazo de la plaza, y todos los
+step 5400 min 90.4 loss 3.633 lr 0.00075 tokens 43806970 tok/s 8080
+step 5600 min 93.7 loss 2.767 lr 0.00069 tokens 45433716 tok/s 8085
+step 5800 min 97.0 loss 2.270 lr 0.00063 tokens 47054368 tok/s 8087
+step 6000 min 100.2 loss 3.727 lr 0.00057 tokens 48680581 tok/s 8097
+step 6200 min 103.4 loss 3.463 lr 0.00052 tokens 50295746 tok/s 8107
+step 6400 min 106.7 loss 3.570 lr 0.00046 tokens 51922758 tok/s 8107
+EVAL min 110.0 apartado {"frases": 2.013, "libros": 3.833, "wiki": 3.422, "definir": 2.697} | frase : perro → el perro de tom es un perro. / frase : trabajo mañana → esta mañana no te ha ido, se lo va a hacer. / frase : ventana → tom se metió en la ventana. / definir : casa → el pie que se encaja con agua en el aire. / definir : ventana → ciudad de españa. / definir : correr → ser una cosa, por algo. / definir : amistad → producto o acción de hacer una tarea. / texto : la ciudad de buenos aires → la ciudad de buenos aires, cuyo nombre es se unió. el nombre del poeta, fue embajador de buenos aires, y fue fundado en  / texto : aquella mañana → aquella mañana del año de mi casa se fue a la cama, pero su esposa, que se había de comer al pueblo, pero a la que estab
+step 6600 min 110.2 loss 3.800 lr 0.00041 tokens 53543492 tok/s 8097
+step 6800 min 113.5 loss 2.326 lr 0.00036 tokens 55169759 tok/s 8104
+step 7000 min 116.6 loss 2.825 lr 0.00032 tokens 56791110 tok/s 8115
+step 7200 min 119.7 loss 1.963 lr 0.00028 tokens 58412076 tok/s 8131
+step 7400 min 122.7 loss 3.204 lr 0.00025 tokens 60033599 tok/s 8157
+step 7600 min 125.8 loss 3.776 lr 0.00022 tokens 61659426 tok/s 8168
+step 7800 min 128.8 loss 1.532 lr 0.00019 tokens 63280433 tok/s 8185
+EVAL min 130.0 apartado {"frases": 1.991, "libros": 3.792, "wiki": 3.379, "definir": 2.657} | frase : perro → ¿este perro es mío? / frase : trabajo mañana → mañana a la mañana, en cuando yo el trabajo me ha dado la hora. / frase : ventana → no te preocupes por la ventana. / definir : casa → parte de la familia de las catorce, de la familia de las vidriáceas, nativo de las regiones del sur de américa del norte / definir : ventana → plato de hierro o risueño. / definir : correr → en la antigua grecia, lugar donde se encuentra una casa y dos personas, al suroeste del lago. / definir : amistad → enfermedad o calidad de amistad. / texto : la ciudad de buenos aires → la ciudad de buenos aires es la ciudad de buenos aires, argentina. su gentilicio es de san luis, y su país es la ciudad  / texto : aquella mañana → aquella mañana, en la noche, que se había levantado, y desde que ella se encontró su mujer, las dos y las dos, la risa, 
+step 8000 min 132.0 loss 1.872 lr 0.00017 tokens 64901998 tok/s 8196
+step 8200 min 135.3 loss 3.413 lr 0.00014 tokens 66527061 tok/s 8196
+step 8400 min 138.3 loss 2.451 lr 0.00013 tokens 68149267 tok/s 8213
+step 8600 min 141.4 loss 3.568 lr 0.00012 tokens 69771054 tok/s 8224
+step 8800 min 144.8 loss 3.645 lr 0.00011 tokens 71390578 tok/s 8217
+step 9000 min 148.2 loss 2.424 lr 0.00010 tokens 73018620 tok/s 8211
+FINAL steps 9117 tokens 73969212 apartado {"frases": 1.975, "libros": 3.771, "wiki": 3.347, "definir": 2.634}

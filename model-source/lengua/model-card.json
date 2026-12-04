@@ -1,0 +1,46 @@
+{
+ "name": "Banana Lengua 1",
+ "external_weights": false,
+ "external_teacher": false,
+ "initialization": "random",
+ "parameters": 3201536,
+ "layers": 6,
+ "width": 160,
+ "heads": 4,
+ "context_tokens": 192,
+ "vocab_size": 4096,
+ "tokenizer": "BPE de bytes por palabras, aprendido sobre estos mismos textos",
+ "training_text": {
+  "frase": "Tatoeba, oraciones en español (CC BY 2.0 FR)",
+  "definir": "Wikcionario en español (CC BY-SA 4.0), primera definición",
+  "libros": "Wikisource en español, obras en dominio público o de licencia libre",
+  "wiki": "Wikipedia en español, volcado 20231101 (CC BY-SA 4.0)"
+ },
+ "mix_by_tokens": {
+  "frase": 0.36,
+  "definir": 0.14,
+  "libros": 0.3,
+  "wiki": 0.2
+ },
+ "steps": 9117,
+ "training_tokens": 73969212,
+ "minutes": 150.0,
+ "heldout_loss_float": {
+  "frases": 1.975,
+  "libros": 3.771,
+  "wiki": 3.347,
+  "definir": 2.634
+ },
+ "samples": {
+  "frase : perro": "el perro y el perro y el perro se ve como un perro.",
+  "frase : trabajo mañana": "¿puede usted hacer el trabajo mañana?",
+  "frase : ventana": "¿qué es esta ventana?",
+  "definir : casa": "departamento que en la provincia de buenos aires, argentina, cabecera del partido del mismo nombre.",
+  "definir : ventana": "música o recipiente en la ventana.",
+  "definir : correr": "dejar de un lugar.",
+  "definir : amistad": "variante de mijarón.",
+  "texto : la ciudad de buenos aires": "la ciudad de buenos aires se encuentra a unos 45 km al suroeste de la ciudad de buenos aires de la ciudad de buenos aires, en el departamento de raíz de buenos aires, en el distrito de san josé, en la provincia de buenos aires, argentina. su cabecera es derivada,",
+  "texto : aquella mañana": "aquella mañana, cuando me vi, a quien lo había dicho, que hacía, pues, y no había hecho nada en que no había partido alguno. lo que era posible, y de pronto, no estaba a punto de decirle a ese modo:"
+ },
+ "limitations": "Modelo chico: escribe oraciones cortas con aspecto de español correcto, pero no sabe datos; las definiciones que escribe para palabras que no vio suelen estar mal. Los textos no se filtraron por contenido."
+}
