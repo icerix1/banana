@@ -8,6 +8,7 @@ final class Libs{
  /** Set when the app starts; host checks leave it empty and find the libraries in their own class path. */
  static Context app;
  static Class<?> parser,words;static ClassLoader converter;static boolean parserTried,wordsTried,converterTried;static String parserError="",wordsError="",converterError="";
+ static Class<?> page;static boolean pageTried;static String pageError="";
  static final Map<String,String> STEMS=new HashMap<>();static final LinkedHashMap<String,JSONObject> SHAPES=new LinkedHashMap<String,JSONObject>(32,.75f,true){protected boolean removeEldestEntry(Map.Entry<String,JSONObject> e){return size()>24;}};
  static File tool(Context c,String name,int limit)throws Exception{JSONObject info=new JSONObject(AppJavaChat.asset(c,"java-tools/"+name+"-provenance.json",4000));String sha=info.getString("sha256");if(!sha.matches("[a-f0-9]{64}"))throw new IOException("Identidad de biblioteca inválida.");File f=new File(OnDeviceJava.home(c),name+"-"+sha.substring(0,16)+".jar");if(!f.exists())try(InputStream in=c.getAssets().open("java-tools/"+name+".jar")){OnDeviceJava.immutable(f,OnDeviceJava.bytes(in,limit));}if(!ProjectRuntime.digest(f).equals(sha))throw new IOException("La biblioteca "+name+" cambió.");return f;}
  static ClassLoader loader(Context c,String name,int api,int limit)throws Exception{if(c==null)throw new IOException("la app todavía no arrancó");if(android.os.Build.VERSION.SDK_INT<api)throw new IOException("necesita Android "+(api>=26?"8":api>=24?"7":"6")+" o posterior");File opt=new File(OnDeviceJava.home(c),"libs-opt");opt.mkdirs();return new dalvik.system.DexClassLoader(tool(c,name,limit).getAbsolutePath(),opt.getAbsolutePath(),null,c.getClassLoader());}
@@ -23,8 +24,13 @@ final class Libs{
  static JSONObject lower(String source){return call("lower",source);}
  /** The root of a normalized Spanish word by Snowball's rules, or the word itself when the stemmer is not available. */
  static String stem(String word){if(word.length()<4)return word;synchronized(STEMS){String known=STEMS.get(word);if(known!=null)return known;}Class<?> w=words();if(w==null)return word;String out;try{out=(String)w.getMethod("stems",String.class).invoke(null,word);}catch(Throwable e){return word;}if(out==null||out.isEmpty())out=word;synchronized(STEMS){if(STEMS.size()>20000)STEMS.clear();STEMS.put(word,out);}return out;}
+ /** jsoup behind the own bridge LibPage, or null. From Android 7. */
+ static synchronized Class<?> pageReader(){if(!pageTried){pageTried=true;try{page=load("page","com.bananalab.tools.LibPage",24);}catch(Throwable e){pageError=String.valueOf(e.getMessage());}}return page;}
+ static boolean pages(){return pageReader()!=null;}
+ /** Title, text, links and code blocks of an HTML page (see LibPage.page), or null when the reader is not available. */
+ static JSONObject page(String html,String url){Class<?> p=pageReader();if(p==null)return null;try{return new JSONObject((String)p.getMethod("page",String.class,String.class).invoke(null,html,url));}catch(Throwable e){return null;}}
  static boolean stems(){return words()!=null;}
  /** True when two normalized words are forms of the same one: «invierte» and «invertir», «canciones» and «canción». The stemmer leaves the vowel change of some verbs, which is undone here. */
  static boolean same(String a,String b){if(a.equals(b))return true;if(!stems())return false;String x=stem(a),y=stem(b);return x.equals(y)||x.length()>3&&y.length()>3&&x.replace("ie","e").replace("ue","o").equals(y.replace("ie","e").replace("ue","o"));}
- static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+".";}
+ static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+" · lector de páginas (jsoup) "+(pageReader()!=null?"disponible":"no disponible ("+pageError+")")+".";}
 }

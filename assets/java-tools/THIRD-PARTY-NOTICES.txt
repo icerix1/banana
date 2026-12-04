@@ -19,3 +19,9 @@ d8.jar: R8/D8 4.0.63 (https://dl.google.com/dl/android/maven2/com/android/tools/
 Reproduction helper for the three: tools/libs_dex.py (checks the SHA-256 of each published file). Provenance in javaparser-provenance.json, words-provenance.json and d8-provenance.json.
 
 Libraries for examples (never packaged): when an example read from a page imports one of the libraries listed in ExampleLibs.java, Banana can download that exact file from Maven Central, verify its SHA-256 and use it only to compile and run that example in the isolated process. Those files keep their own licences (Apache-2.0 for Gson, Apache Commons, Guava and Jackson) and are not redistributed with Banana.
+
+Added in Banana0.88 — one more published library and two word files. None is an AI model.
+
+page.jar: jsoup 1.17.2 (https://repo1.maven.org/maven2/org/jsoup/jsoup/1.17.2/), classes unchanged, converted to DEX by D8 (min-api24), plus the own bridge tools/libs-src/com/bananalab/tools/LibPage.java. MIT licence, Copyright (c) 2009-2023 Jonathan Hedley; see jsoup-LICENSE.txt (also kept inside the archive). It turns the HTML of a page into text; it never fetches pages here (Banana's own PageReader does) and never runs scripts. Provenance in page-provenance.json; built by tools/libs_dex.py.
+
+assets/palabras: a dictionary taken from the Spanish Wiktionary (CC BY-SA 4.0) and a list of valid Spanish word forms derived from the LibreOffice Spanish spelling dictionary (used under LGPL-3.0-or-later). Sources, authors and licences are in assets/palabras/PROCEDENCIA.txt.

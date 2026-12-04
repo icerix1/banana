@@ -2,13 +2,27 @@ package com.bananalab.lite;
 import java.util.*;import org.json.*;
 /** Full-sequence reverse-mode differentiation of Banana's own causal Transformer. */
 final class TransformerTraining{
+ /** How many cores the big multiplications of training may use (the same ones the reader uses). 1 keeps everything on the calling thread. */
+ static int threads=Lector.THREADS;
+ interface Rows{void run(int from,int to);}
+ /** Runs body over 0..n in a few slices at once when the work is big enough to be worth it. Slices never write to the same row. */
+ static void rows(int n,long work,final Rows body){final int k=Math.min(threads,n);if(k<=1||work<300000||Thread.currentThread().getName().startsWith("banana-lector")){body.run(0,n);return;}
+  List<java.util.concurrent.Future<?>> waiting=new ArrayList<>();for(int p=1;p<k;p++){final int from=(int)((long)n*p/k),to=(int)((long)n*(p+1)/k);waiting.add(Lector.judges().submit(new Runnable(){public void run(){body.run(from,to);}}));}
+  RuntimeException failed=null;try{body.run(0,(int)((long)n/k));}catch(RuntimeException e){failed=e;}boolean interrupted=false;
+  for(java.util.concurrent.Future<?> f:waiting)while(true){try{f.get();break;}catch(InterruptedException e){interrupted=true;}catch(java.util.concurrent.ExecutionException e){if(failed==null)failed=new IllegalStateException(e.getCause());break;}}
+  if(interrupted)Thread.currentThread().interrupt();if(failed!=null)throw failed;}
  static final class Tensor{final float[][] v,g;Tensor(float[][] v){this.v=v;g=new float[v.length][v[0].length];}Tensor(int n,int d){this(new float[n][d]);}}
  static final class Tape{
  final List<Runnable> back=new ArrayList<>();final List<Tensor> params=new ArrayList<>();
  Tensor param(float[][] v){Tensor t=new Tensor(v);params.add(t);return t;}Tensor param(float[] v){return param(new float[][]{v});}
  Tensor add(final Tensor a,final Tensor b){final Tensor y=new Tensor(a.v.length,a.v[0].length);for(int t=0;t<y.v.length;t++)for(int j=0;j<y.v[t].length;j++)y.v[t][j]=a.v[t][j]+b.v[t][j];back.add(new Runnable(){public void run(){for(int t=0;t<y.v.length;t++)for(int j=0;j<y.v[t].length;j++){a.g[t][j]+=y.g[t][j];b.g[t][j]+=y.g[t][j];}}});return y;}
  Tensor embed(final int[] tokens,final Tensor e,final Tensor p){final Tensor y=new Tensor(tokens.length,e.v[0].length);for(int t=0;t<tokens.length;t++)for(int j=0;j<y.v[t].length;j++)y.v[t][j]=e.v[tokens[t]][j]+p.v[t][j];back.add(new Runnable(){public void run(){for(int t=0;t<tokens.length;t++)for(int j=0;j<y.v[t].length;j++){e.g[tokens[t]][j]+=y.g[t][j];p.g[t][j]+=y.g[t][j];}}});return y;}
- Tensor linear(final Tensor x,final Tensor w,final Tensor b){final Tensor y=new Tensor(x.v.length,b.v[0].length);for(int t=0;t<y.v.length;t++){System.arraycopy(b.v[0],0,y.v[t],0,y.v[t].length);for(int i=0;i<w.v.length;i++)for(int j=0;j<y.v[t].length;j++)y.v[t][j]+=x.v[t][i]*w.v[i][j];}back.add(new Runnable(){public void run(){for(int t=0;t<y.v.length;t++){for(int j=0;j<y.v[t].length;j++)b.g[0][j]+=y.g[t][j];for(int i=0;i<w.v.length;i++)for(int j=0;j<y.v[t].length;j++){x.g[t][i]+=y.g[t][j]*w.v[i][j];w.g[i][j]+=x.v[t][i]*y.g[t][j];}}}});return y;}
+ Tensor linear(final Tensor x,final Tensor w,final Tensor b){final Tensor y=new Tensor(x.v.length,b.v[0].length);final int cols=b.v[0].length;final long work=(long)y.v.length*w.v.length*cols;
+  rows(y.v.length,work,new Rows(){public void run(int from,int to){for(int t=from;t<to;t++){System.arraycopy(b.v[0],0,y.v[t],0,cols);for(int i=0;i<w.v.length;i++)for(int j=0;j<cols;j++)y.v[t][j]+=x.v[t][i]*w.v[i][j];}}});
+  /* Backwards in three passes that touch separate rows, so cores can share them; every number is still added up in the same order as before. */
+  back.add(new Runnable(){public void run(){for(int t=0;t<y.v.length;t++)for(int j=0;j<cols;j++)b.g[0][j]+=y.g[t][j];
+   rows(y.v.length,work,new Rows(){public void run(int from,int to){for(int t=from;t<to;t++)for(int i=0;i<w.v.length;i++)for(int j=0;j<cols;j++)x.g[t][i]+=y.g[t][j]*w.v[i][j];}});
+   rows(w.v.length,work,new Rows(){public void run(int from,int to){for(int i=from;i<to;i++)for(int t=0;t<y.v.length;t++){float v=x.v[t][i];for(int j=0;j<cols;j++)w.g[i][j]+=v*y.g[t][j];}}});}});return y;}
  Tensor norm(final Tensor x,final Tensor w,final Tensor b){final int d=x.v[0].length;final Tensor y=new Tensor(x.v.length,d);final float[][] z=new float[x.v.length][d];final float[] inv=new float[x.v.length];for(int t=0;t<x.v.length;t++){float mean=0,var=0;for(float v:x.v[t])mean+=v;mean/=d;for(float v:x.v[t])var+=(v-mean)*(v-mean);inv[t]=1f/(float)Math.sqrt(var/d+1e-5f);for(int j=0;j<d;j++){z[t][j]=(x.v[t][j]-mean)*inv[t];y.v[t][j]=z[t][j]*w.v[0][j]+b.v[0][j];}}back.add(new Runnable(){public void run(){for(int t=0;t<x.v.length;t++){float sum=0,product=0;for(int j=0;j<d;j++){float g=y.g[t][j]*w.v[0][j];sum+=g;product+=g*z[t][j];w.g[0][j]+=y.g[t][j]*z[t][j];b.g[0][j]+=y.g[t][j];}for(int j=0;j<d;j++)x.g[t][j]+=inv[t]*(y.g[t][j]*w.v[0][j]-sum/d-z[t][j]*product/d);}}});return y;}
  /** Rows from..end of x, so the output layer is only computed where there are labels. */
  Tensor tail(final Tensor x,final int from){final int n=x.v.length-from;final Tensor y=new Tensor(n,x.v[0].length);for(int t=0;t<n;t++)System.arraycopy(x.v[from+t],0,y.v[t],0,y.v[t].length);back.add(new Runnable(){public void run(){for(int t=0;t<n;t++)for(int j=0;j<y.v[t].length;j++)x.g[from+t][j]+=y.g[t][j];}});return y;}

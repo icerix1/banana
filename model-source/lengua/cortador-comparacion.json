@@ -1,0 +1,23 @@
+{
+ "frases": {
+  "palabras": 8536,
+  "piezas_cortador_lector": 15017,
+  "piezas_cortador_nuevo": 13079,
+  "por_palabra_lector": 1.759,
+  "por_palabra_nuevo": 1.532
+ },
+ "libros": {
+  "palabras": 106460,
+  "piezas_cortador_lector": 190091,
+  "piezas_cortador_nuevo": 179183,
+  "por_palabra_lector": 1.786,
+  "por_palabra_nuevo": 1.683
+ },
+ "wiki": {
+  "palabras": 81735,
+  "piezas_cortador_lector": 140529,
+  "piezas_cortador_nuevo": 146085,
+  "por_palabra_lector": 1.719,
+  "por_palabra_nuevo": 1.787
+ }
+}

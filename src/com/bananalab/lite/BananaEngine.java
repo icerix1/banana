@@ -15,6 +15,7 @@ final class BananaEngine{
 if(utility==null)utility=ProjectMemory.reply(c,message);
     if(normalized.equals("resumi mi proyecto")){SceneDraft current=creator.pending!=null?creator.pending:SceneStore.load(c);utility=(current==null?"Todavía no hay una escena guardada.":(creator.pending!=null?"Borrador sin publicar.\n":"")+SceneGuide.summary(current))+"\n\n"+(utility==null?"":utility);}
     if(utility==null)utility=SceneGuide.reply(message,creator.pending!=null?creator.pending:SceneStore.load(c));
+    if(utility==null)utility=LocalTools.reply(c,message);
     if(utility==null)utility=ResearchConversation.reply(c,message,topic);
     CreatorSession.Result creation=utility==null?creator.apply((planner==null?OwnBrain.load(c):planner),message,SceneStore.load(c)):new CreatorSession.Result(false,"",null);
     if(utility!=null){reply=new BananaChat.Reply(utility,topic);mode="herramienta";}
