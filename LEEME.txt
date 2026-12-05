@@ -22,7 +22,7 @@ LO QUE NO HICE DE LA LISTA, Y POR QUÉ
 • Symja (matemática simbólica): su licencia es GPL-3, que obliga a publicar bajo GPL el programa que la incluye, y pesa más de 10 MB. Necesito que lo decidas vos.
 • hnswlib (búsqueda por significado): con los pocos miles de oraciones que guarda un teléfono no hace falta; primero habría que comprobar que el lector propio produce buenos «vectores de significado». Es un experimento, no una instalación.
 • Tree-sitter (entender código de otros lenguajes): se puede (ya tengo cómo compilar código nativo), pero hay que decidir para qué lo usaría Banana.
-• Modelo propio más grande entrenado en la PC: es un proyecto aparte de varias horas; está explicado en la conversación.
+• Modelo propio más grande entrenado en la PC: descartado a pedido; no se hace.
 
 No se probó en un teléfono.
 
