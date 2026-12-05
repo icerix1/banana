@@ -1,3 +1,23 @@
+BANANA0.91 — BUSCA EN INTERNET ANTES DE CONTESTAR CON UNA ORACIÓN «PARECIDA»
+
+EL PROBLEMA
+Ante una pregunta, Banana miraba primero los textos que tenía guardados (de búsquedas anteriores o de páginas que leyó). Si no había una respuesta exacta pero su lector propio encontraba una oración parecida, contestaba «Mi lector neuronal comparó las oraciones guardadas con tu pregunta y eligió esta: …» y NO buscaba en internet.
+
+QUÉ CAMBIA
+• En ese caso ahora prueba primero sus herramientas exactas (fechas, unidades, diccionario, Wikipedia guardada, datos) y después busca en internet.
+• Si internet responde, muestra eso primero y debajo, con el título «Lo que ya tenía guardado», la oración que había elegido el lector. No se pierde nada.
+• Si no hay conexión o el buscador no devuelve nada, muestra la oración guardada como antes y avisa que también buscó.
+• No cambia cuando lo guardado tiene una respuesta exacta, ni cuando pedís lo guardado («qué guardaste sobre…», «según la página…»). Las preguntas con datos personales siguen sin mandarse al buscador.
+
+LO QUE NO ARREGLA
+• La respuesta «Esto responde el contenido que aprendí de mis fuentes» (coincidencia de palabras) sigue igual y a veces elige una oración que no contesta. No la toqué porque no era lo que mostraste; si te pasa, decime y la trato igual.
+• El buscador sigue siendo DuckDuckGo leído como página: puede bloquearse.
+• Tu mensaje llegó cortado: no vi qué pregunta hiciste ni qué oración eligió, así que reproduje el caso con un ejemplo mío.
+
+No se probó en un teléfono.
+
+————————————————————————————————————————
+
 BANANA0.90 — LA MISMA APP, MÁS LIVIANA
 
 No se sacó ninguna función ni ninguna biblioteca. Cambió cómo se guardan los archivos adentro del instalador: de 60,9 MB a 46,5 MB (14,4 MB menos, un 24 %).

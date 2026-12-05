@@ -1,0 +1,33 @@
+package com.bananalab.lite;
+import java.io.*;import java.util.*;
+/** Banana 0.91: when the saved texts only give a sentence that resembles the question (picked by the own reader, no exact match),
+ *  the app first tries its exact tools and a search on the internet, and keeps that sentence as a complement or as a fallback. */
+public final class Stage98SearchFirstCheck {
+ static int checks;
+ static void check(boolean ok,String what){checks++;if(!ok)throw new AssertionError(what);}
+ public static void main(String[] args)throws Exception{
+  final String r=args.length>0?args[0]:".";Packed.reset();Packed.source=new Packed.Source(){public InputStream open(String p)throws IOException{return new FileInputStream(r+"/assets/"+p);}};
+  CreatorPersistenceCheck.Fake c=new CreatorPersistenceCheck.Fake();NotebookDisk disk=NotebookDisk.of(c);String filler=" Este texto agrega contenido suficiente para que el documento tenga varias oraciones útiles y distintas entre sí.";
+  disk.put("Tomás Rivel",new StringReader("Tomás Rivel fue un ingeniero ficticio de Quirema. Tomás Rivel nació el 3 de mayo de 1851 en Altamisa. Estudió en la escuela de puentes de Belorado. Murió en 1923 en Tindal. El puente mide 120 metros de largo."+filler),"https://example.com/rivel","web");
+  String weak="¿Qué estudió Rivel?";String saved=KnowledgeNotebook.reply(c,weak);check(saved!=null&&saved.contains("lector neuronal")&&KnowledgeNotebook.weak,"a sentence only picked by the reader is marked as weak: "+saved);
+  String exact=KnowledgeNotebook.reply(c,"¿Cuánto mide el puente?");check(exact!=null&&exact.contains("120 metros")&&!KnowledgeNotebook.weak,"an exact match in the saved texts is not weak");
+  KnowledgeNotebook.reply(c,"¿Quién ganó el mundial de 2022?");check(!KnowledgeNotebook.weak,"nothing found is not weak");
+  final int[] calls={0};final boolean[] fail={false};ResearchWeb.Transport old=MobileCore.transport;
+  MobileCore.transport=new ResearchWeb.Transport(){public String get(String address,long deadline)throws Exception{calls[0]++;if(fail[0])throw new IOException("offline");if(address.contains("duckduckgo"))return "<a class=\"result__a\" href=\"https://example.org/rivel\">Rivel y sus estudios</a>";if(address.contains("example.org"))return "<html><title>Rivel y sus estudios</title><p>Rivel estudió ingeniería de puentes durante seis años y luego estudió hidráulica. Sus estudios terminaron en 1875 con una tesis sobre puentes colgantes.</p></html>";throw new IOException("no");}};
+  try{
+   // With a connection: the web answer first, the saved sentence after it
+   BananaEngine.Result out=MobileCore.run(c,weak,new ArrayList<String[]>(),"",true,null);check(out!=null&&calls[0]>0&&out.mode.equals("herramienta")&&out.text.contains("example.org/rivel")&&out.text.contains("Lo que ya tenía guardado")&&out.text.contains("Belorado")&&out.text.indexOf("example.org/rivel")<out.text.indexOf("Belorado"),"searched first, saved sentence kept: "+(out==null?null:out.mode+" · "+out.text));
+   // Without a connection: the saved sentence, and it says that it searched
+   ResearchStore.clear(c);fail[0]=true;int before=calls[0];out=MobileCore.run(c,weak,new ArrayList<String[]>(),"",true,null);check(out!=null&&calls[0]>before&&out.mode.equals("conocimiento_local")&&out.text.contains("Belorado")&&out.text.contains("También busqué en internet"),"offline falls back to the saved sentence: "+(out==null?null:out.mode+" · "+out.text));
+   // An exact saved answer does not go out
+   fail[0]=false;before=calls[0];out=MobileCore.run(c,"¿Cuánto mide el puente?",new ArrayList<String[]>(),"",true,null);check(out!=null&&calls[0]==before&&out.text.contains("120 metros"),"an exact saved answer makes no request");
+   // Asking for what was saved does not go out either
+   KnowledgeNotebook.reply(c,"¿Qué estudió Rivel según lo que guardaste?");check(!KnowledgeNotebook.weak,"asking for the saved text keeps it");
+   // Private questions are never sent
+   before=calls[0];check(MobileCore.elsewhere(c,"¿Cuál es mi contraseña de mi cuenta?","")==null&&calls[0]==before&&!MobileCore.searched,"a private question is not sent to the search engine");
+   // An exact tool wins over the search
+   before=calls[0];String tool=MobileCore.elsewhere(c,"¿Cuántos días faltan para navidad?","");check(tool!=null&&calls[0]==before&&!MobileCore.searched,"an exact tool answers without the internet: "+tool);
+  }finally{MobileCore.transport=old;Packed.source=null;Packed.reset();}
+  System.out.println("Stage98SearchFirstCheck OK ("+checks+" checks)");
+ }
+}

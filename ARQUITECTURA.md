@@ -1,3 +1,8 @@
+# Banana0.91: lo guardado «débil» cede ante herramientas e internet
+
+- Orden real de una pregunta: `MobileCore.run` → `AdaptiveMemory` → `KnowledgeNotebook.reply` (textos guardados) → lecciones locales → `BananaEngine.raw` (cálculo, `LocalTools`, `ResearchConversation`, modelos). El cuaderno iba antes que todo lo demás, también cuando su respuesta era sólo la oración elegida por `Lector.reply` sin coincidencia exacta.
+- `KnowledgeNotebook.weak` queda en verdadero cuando la respuesta salió de `Lector.reply` (no de `ReadingKnowledge.answer` ni de `LectorChain`) y la pregunta no pide lo guardado. Entonces `MobileCore.elsewhere` prueba `LocalTools.reply` y, si la pregunta es buscable y no es privada, `ResearchConversation.reply` con `MobileCore.transport`. Respuesta web → modo `herramienta`, con la oración guardada debajo. Sin respuesta → la oración guardada (modo `conocimiento_local`) con el aviso de que se buscó.
+
 # Banana0.90: instalador comprimido (Packed, Saber en trozos, XZ en el dex principal)
 
 - `Packed.open(Context,ruta)` reemplaza a todos los `getAssets().open(ruta)` (62 lugares). Lee `assets/packed.idx.xz`, que arma `tools/pack_assets.py` en cada compilación: `x ruta` (está como `ruta.xz`), `b paquete[ stream]` seguido de `f ruta desde largo` (está dentro de un paquete XZ), `d ruta otra` (es igual a otro archivo). **Si la ruta existe tal cual en el instalador, gana**: así una APK reconstruida en el teléfono (`DeviceApk` agrega `classes.dex`, `code-map.json`, `app-api.jar`, fuentes y pesos entrenados como entradas sueltas) no necesita rehacer la lista. `Packed.source` permite a las pruebas leer de una carpeta.
