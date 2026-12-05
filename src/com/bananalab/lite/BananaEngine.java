@@ -3,7 +3,7 @@ import android.content.Context;import java.util.*;
 /** Single orchestration point for conversation, tools and creation. No UI navigation. */
 final class BananaEngine{
  static final class Result{String text,topic,mode,studioId="";boolean importReference,changed,draft;SceneDraft scene;}
- static Result run(Context c,String message,List<String[]> history,String topic,boolean useTransformer,Semilla planner)throws Exception{Result out=MobileCore.run(c,message,history,topic,useTransformer,planner);if(out!=null&&out.text!=null)ConversationFeedback.observe(c,message,out);return out;}
+ static Result run(Context c,String message,List<String[]> history,String topic,boolean useTransformer,Semilla planner)throws Exception{Result out=MobileCore.run(c,message,history,topic,useTransformer,planner);if(out!=null&&out.text!=null){ConversationFeedback.observe(c,message,out);try{String news=ChatLanguage.normalize(message).startsWith("novedades")?null:ResearchStore.notice(c);if(news!=null)out.text+="\n\n"+news;}catch(Throwable ignored){}}return out;}
  static Result raw(Context c,String message,List<String[]> history,String topic,boolean useTransformer,Semilla planner)throws Exception{
   BananaChat.Reply reply;String chosen=null;String mode="conversacion",studioId="";boolean showAnimation=false,importReference=false;
     String normalized=ChatLanguage.normalize(message);

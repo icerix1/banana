@@ -1,7 +1,8 @@
 package com.bananalab.lite;
 import java.io.*;import java.util.*;
 /** Banana 0.91: when the saved texts only give a sentence that resembles the question (picked by the own reader, no exact match),
- *  the app first tries its exact tools and a search on the internet, and keeps that sentence as a complement or as a fallback. */
+ *  the app first tries its exact tools and a search on the internet, and keeps that sentence as a complement or as a fallback.
+ *  Banana 0.92: questions that could not be searched are searched alone by the background job; what it finds is told once and listed. */
 public final class Stage98SearchFirstCheck {
  static int checks;
  static void check(boolean ok,String what){checks++;if(!ok)throw new AssertionError(what);}
@@ -27,6 +28,19 @@ public final class Stage98SearchFirstCheck {
    before=calls[0];check(MobileCore.elsewhere(c,"¿Cuál es mi contraseña de mi cuenta?","")==null&&calls[0]==before&&!MobileCore.searched,"a private question is not sent to the search engine");
    // An exact tool wins over the search
    before=calls[0];String tool=MobileCore.elsewhere(c,"¿Cuántos días faltan para navidad?","");check(tool!=null&&calls[0]==before&&!MobileCore.searched,"an exact tool answers without the internet: "+tool);
+   // What could not be searched is written down and searched alone later
+   ResearchStore.clear(c);fail[0]=true;MobileCore.run(c,weak,new ArrayList<String[]>(),"",true,null);String waiting=ResearchStore.nextPending(c);check(!waiting.isEmpty(),"a failed search is written down");check(ResearchStore.notice(c)==null,"nothing new yet");
+   ResearchConversation.updateOne(c,MobileCore.transport);check(ResearchStore.nextPending(c).equals(waiting)&&ResearchStore.array(c,"pending").getJSONObject(0).getInt("tries")==1,"a failure in the background keeps the question");
+   fail[0]=false;ResearchConversation.updateOne(c,MobileCore.transport);check(ResearchStore.nextPending(c).isEmpty()&&ResearchStore.array(c,"news").length()==1&&ResearchStore.array(c,"docs").length()>0,"the background job found it");
+   out=BananaEngine.run(c,"hola",new ArrayList<String[]>(),"",true,null);check(out.text.contains("Mientras no estabas busqué por mi cuenta")&&out.text.contains("novedades"),"told once after the next answer: "+out.text);out=BananaEngine.run(c,"hola",new ArrayList<String[]>(),"",true,null);check(!out.text.contains("Mientras no estabas"),"and only once");
+   out=MobileCore.run(c,"¿Qué buscaste sola?",new ArrayList<String[]>(),"",true,null);check(out.text.contains("Pregunta que había quedado sin responder")&&out.text.contains("example.org/rivel"),"the list of what it searched: "+out.text);
+   fail[0]=true;ResearchStore.pend(c,"tema imposible de encontrar");for(int i=0;i<ResearchStore.MAX_TRIES;i++)ResearchConversation.updateOne(c,MobileCore.transport);check(ResearchStore.nextPending(c).isEmpty(),"given up after three failures");fail[0]=false;
+   ResearchStore.prefs(c).edit().putBoolean("enabled",false).commit();check(!ResearchStore.pend(c,"otra pregunta"),"nothing is written down while paused");ResearchStore.prefs(c).edit().putBoolean("enabled",true).commit();
+   // Questions followed on their own rotate; topics asked for stay
+   ResearchStore.clear(c);for(int i=0;i<6;i++)ResearchStore.follow(c,"tema pedido "+i);ResearchStore.followAuto(c,"pregunta uno");Thread.sleep(3);ResearchStore.followAuto(c,"pregunta dos");ResearchStore.followAuto(c,"pregunta tres");check(ResearchStore.array(c,"topics").length()==8&&!ResearchStore.following(c,"pregunta uno")&&ResearchStore.following(c,"pregunta dos")&&ResearchStore.following(c,"pregunta tres")&&ResearchStore.following(c,"tema pedido 0"),"the oldest question followed alone gives its place");
+   ResearchStore.clear(c);for(int i=0;i<8;i++)ResearchStore.follow(c,"tema pedido "+i);ResearchStore.followAuto(c,"pregunta nueva");check(!ResearchStore.following(c,"pregunta nueva")&&ResearchStore.array(c,"topics").length()==8,"topics asked for are never dropped");
+   // A followed topic that brings a page not seen before is news
+   ResearchStore.clear(c);ResearchStore.follow(c,"rivel estudios");ResearchStore.documents(c,Arrays.asList(new ResearchWeb.Doc("viejo","https://example.org/viejo","texto viejo sobre rivel")));ResearchConversation.updateOne(c,MobileCore.transport);check(ResearchStore.array(c,"news").length()==1&&ResearchStore.array(c,"news").getJSONObject(0).getString("kind").equals("novedad"),"a new source on a followed topic is news");ResearchConversation.updateOne(c,MobileCore.transport);check(ResearchStore.array(c,"news").length()==1,"the same source again is not");
   }finally{MobileCore.transport=old;Packed.source=null;Packed.reset();}
   System.out.println("Stage98SearchFirstCheck OK ("+checks+" checks)");
  }

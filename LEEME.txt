@@ -1,3 +1,23 @@
+BANANA0.92 — BUSCA SOLA CON LA APP CERRADA
+
+LO QUE YA HACÍA (desde versiones anteriores)
+Más o menos una vez por hora, con la app cerrada, Android la despierta y vuelve a buscar UNO de hasta ocho temas seguidos, para tener fuentes frescas. Por defecto sólo con Wi-Fi (se cambia en los ajustes de investigación).
+
+LO NUEVO
+• Preguntas pendientes: si preguntás algo y no puede buscarlo (sin conexión, buscador caído, nada legible), anota la pregunta y te lo dice. En la próxima pasada de fondo la busca sola. Si falla tres veces, la descarta. Hasta 12 anotadas.
+• Te avisa: después de tu próxima respuesta agrega una línea, una sola vez: «Mientras no estabas busqué por mi cuenta y encontré algo sobre …».
+• «Novedades» (o «qué buscaste sola», «preguntas pendientes») muestra lo que encontró por su cuenta, con título, enlace y fecha, y lo que todavía tiene anotado.
+• También es novedad cuando un tema seguido trae una página que antes no tenía.
+• Los ocho lugares ya no se traban: las preguntas que sigue por su cuenta van rotando (la más vieja deja su lugar). Los temas que pediste con «aprendé sobre …» no se sacan nunca solos.
+• Cada pasada hace como mucho dos búsquedas (una pendiente y un tema). «Pausá el aprendizaje» frena todo, también las anotaciones.
+
+LÍMITES REALES
+• No navega por curiosidad propia ni elige temas nuevos: busca lo que preguntaste y no pudo responder, y lo que sigue. Dejarla elegir sola llenaría la memoria de cosas que no pediste.
+• Cuándo corre lo decide Android. Con ahorro de batería, o en marcas que cierran apps en segundo plano (Xiaomi, Huawei, Samsung en algunos modos), puede pasar horas sin correr. Para que funcione bien conviene sacarle a Banana la restricción de batería en los ajustes del teléfono.
+• No se probó en un teléfono: la tarea de fondo se probó llamándola a mano en la PC con un buscador simulado.
+
+————————————————————————————————————————
+
 BANANA0.91 — BUSCA EN INTERNET ANTES DE CONTESTAR CON UNA ORACIÓN «PARECIDA»
 
 EL PROBLEMA

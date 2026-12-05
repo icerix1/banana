@@ -1,3 +1,8 @@
+# Banana0.92: preguntas pendientes y novedades en la tarea de fondo
+
+- `ResearchJob` (JobScheduler, cada hora, red sin medición por defecto, persistente) llama a `ResearchConversation.updateOne`: primero `ResearchStore.nextPending` (pregunta que falló en la conversación; `pend` la anota desde `reply` cuando no hay fuentes), después el tema seguido más viejo (`due`). Máximo dos búsquedas por pasada.
+- `ResearchStore`: `pending` (≤12, tres intentos), `news` (≤10; tipo `pendiente` o `novedad` = URL no vista en un tema seguido), `unseen` → `notice()` una sola vez desde `BananaEngine.run`; `newsText()` para «novedades» (atendido en `MobileCore` antes del cuaderno y en `ResearchConversation`). `followAuto` reemplaza al tema automático más viejo cuando hay ocho; `follow` (explícito) conserva el tope con error. `clear` borra también pendientes y novedades.
+
 # Banana0.91: lo guardado «débil» cede ante herramientas e internet
 
 - Orden real de una pregunta: `MobileCore.run` → `AdaptiveMemory` → `KnowledgeNotebook.reply` (textos guardados) → lecciones locales → `BananaEngine.raw` (cálculo, `LocalTools`, `ResearchConversation`, modelos). El cuaderno iba antes que todo lo demás, también cuando su respuesta era sólo la oración elegida por `Lector.reply` sin coincidencia exacta.
