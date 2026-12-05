@@ -1,3 +1,33 @@
+BANANA0.93 — LEE MEJOR LO GUARDADO, MÁS ARCHIVOS, FECHAS EN PALABRAS Y CUENTAS MÁS RÁPIDAS
+
+1. ELIGE MEJOR LA ORACIÓN DE LO GUARDADO
+Antes, a «¿Dónde murió Tomás Rivel?» respondía «Tomás Rivel fue un ingeniero…» porque esa oración repetía el nombre, y la correcta («Murió en 1923 en Tindal») no lo decía. Ahora entiende que una página habla de lo que dice su título: el nombre cuenta en todas sus oraciones, y gana la que dice lo que se pregunta. Si ninguna lo dice, ya no contesta cualquier cosa: sigue hacia internet.
+
+2. LEE PLANILLAS Y PRESENTACIONES
+Además de PDF, EPUB, Word y OpenDocument, ahora aprende de Excel (.xlsx), PowerPoint (.pptx) y sus equivalentes libres (.ods, .odp). De una planilla saca cada fila en un renglón; de una presentación, el texto de cada diapositiva. Límites: las fechas de Excel salen como número de día (así las guarda Excel), no lee gráficos ni imágenes, ni los formatos viejos .xls y .ppt.
+
+3. FECHAS DICHAS EN PALABRAS
+«Qué fecha es el martes que viene», «el próximo viernes», «este domingo», «el viernes pasado», «pasado mañana», «anteayer», «fin de mes», «en tres días», «dentro de un año», «hace dos semanas», «cuánto falta para el martes que viene». Todo con el calendario del teléfono, nada adivinado.
+
+4. ACELERADOR DE CUENTAS (CÓDIGO NATIVO CON EIGEN)
+Las sumas del modelo propio ahora pueden hacerse en código nativo, que usa las instrucciones rápidas del procesador. Da el mismo resultado; sólo cambia la velocidad. Al arrancar se prueba a sí mismo con una cuenta conocida: si no carga o no coincide, todo sigue en Java como antes. «Qué bibliotecas tenés» dice si quedó «activo».
+• En la PC, leer una oración con el modelo Lengua 1 pasó de 38 a 15 milisegundos (2,5 veces más rápido) en una medición corta. Cuánto acelera en un teléfono NO lo sé: no lo medí. Espero que sea parecido o mejor, pero es una expectativa.
+• Probado de verdad: el cálculo, en procesadores ARM de 64 y 32 bits bajo emulador (resultado idéntico al de referencia), y la conexión con Java en la PC.
+• Pesa 5 KB por tipo de procesador.
+
+LO QUE NO HICE DE LA LISTA, Y POR QUÉ
+• «SQLite FTS5»: Banana ya usaba el buscador de textos de Android (FTS4). El problema no era buscar sino elegir la oración; eso es el punto 1.
+• «Tika / PDFBox»: ya leía PDF, EPUB y Word con lector propio; sumé planillas y presentaciones igual, sin 20 MB de biblioteca.
+• «Duckling / Natty»: uno no corre en Android y el otro es sólo inglés; escribí las reglas en español (punto 3).
+• Symja (matemática simbólica): su licencia es GPL-3, que obliga a publicar bajo GPL el programa que la incluye, y pesa más de 10 MB. Necesito que lo decidas vos.
+• hnswlib (búsqueda por significado): con los pocos miles de oraciones que guarda un teléfono no hace falta; primero habría que comprobar que el lector propio produce buenos «vectores de significado». Es un experimento, no una instalación.
+• Tree-sitter (entender código de otros lenguajes): se puede (ya tengo cómo compilar código nativo), pero hay que decidir para qué lo usaría Banana.
+• Modelo propio más grande entrenado en la PC: es un proyecto aparte de varias horas; está explicado en la conversación.
+
+No se probó en un teléfono.
+
+————————————————————————————————————————
+
 BANANA0.92 — BUSCA SOLA CON LA APP CERRADA
 
 LO QUE YA HACÍA (desde versiones anteriores)

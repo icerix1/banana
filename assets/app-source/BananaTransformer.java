@@ -32,7 +32,9 @@ final class BananaTransformer {
  long parameters(){long n=0;for(float[] p:TransformerTraining.parameters(this))n+=p.length;return n;}
  private static float[] vector(DataInputStream in,int n)throws IOException{float[] a=new float[n];for(int i=0;i<n;i++){a[i]=in.readFloat();if(Float.isNaN(a[i])||Float.isInfinite(a[i]))throw new IOException("Pesos invalidos");}return a;}
  private static float[][] matrix(DataInputStream in,int n,int m)throws IOException{float[][] a=new float[n][];for(int i=0;i<n;i++)a[i]=vector(in,m);return a;}
- private static float[] linear(float[] x,float[][] w,float[] b){float[] y=b.clone();for(int i=0;i<x.length;i++)for(int j=0;j<y.length;j++)y[j]+=x[i]*w[i][j];return y;}
+ /** Native sums when the library loaded and proved itself (Fast); the same loop in Java otherwise. Small products are not worth the call. */
+ static boolean fast=Fast.ready;
+ private static float[] linear(float[] x,float[][] w,float[] b){float[] y=b.clone();if(fast&&(long)x.length*y.length>=8192&&Fast.linear(x,w,y)==0)return y;for(int i=0;i<x.length;i++)for(int j=0;j<y.length;j++)y[j]+=x[i]*w[i][j];return y;}
  private static float[] norm(float[] x,float[] weight,float[] bias){float mean=0,var=0;for(float z:x)mean+=z;mean/=x.length;for(float z:x)var+=(z-mean)*(z-mean);float scale=1f/(float)Math.sqrt(var/x.length+1e-5f);float[] y=new float[x.length];for(int i=0;i<x.length;i++)y[i]=(x[i]-mean)*scale*weight[i]+bias[i];return y;}
  final class Session{
   final float[][][] keys=new float[layers][context][d],values=new float[layers][context][d];int used=0;float[] features;

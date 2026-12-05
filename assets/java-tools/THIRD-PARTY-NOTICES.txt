@@ -38,3 +38,6 @@ Since Banana0.90 the same unchanged XZ for Java 1.9 classes are also part of cla
 xz.jar: XZ for Java 1.9 (https://repo1.maven.org/maven2/org/tukaani/xz/1.9/), by Lasse Collin and Igor Pavlov, public domain. Classes unchanged, converted to DEX by D8 (min-api23).
 
 assets/saber and the new files of assets/palabras: openings of Wikipedia articles in Spanish (CC BY-SA 4.0), tables from Wikidata (CC0), synonyms from the Spanish Wiktionary (CC BY-SA 4.0) and from the Spanish thesaurus distributed with LibreOffice (LGPL 2.1), translations from the Spanish Wiktionary. Details and SHA-256 in assets/saber/PROCEDENCIA.txt and assets/palabras/PROCEDENCIA.txt.
+
+Added in Banana0.93 — one more published library. It is not an AI model.
+lib/<abi>/libbananafast.so: own code (native/fast.cpp, native/kernel.h) compiled with the Android NDK r27c together with the vector kernels of Eigen 3.4.0 (https://eigen.tuxfamily.org, https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz, sha256 8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72), by Benoît Jacob, Gaël Guennebaud and contributors, Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/). Only MPL2 parts are used (EIGEN_MPL2_ONLY); Eigen's headers are not modified and are not in this repository.

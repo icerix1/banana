@@ -1,3 +1,10 @@
+# Banana0.93: sujeto heredado del título, más formatos, fechas relativas, `Fast` (JNI + Eigen)
+
+- `ReadingKnowledge.answer`: las palabras del título del documento cuentan como presentes en cada oración (`enough` sobre oración ∪ título), pesan 0,3, y la oración debe traer ≥65 % de lo preguntado que no es título ni verbo auxiliar (`AUXILIARY`). Sin oración que lo cumpla devuelve null y la cadena sigue (lector → `weak` → herramientas → web).
+- `BookFiles`: `.pptx` (`ppt/slides/slideN.xml` en orden numérico, `a:p` como bloque), `.xlsx` (`sharedStrings`, `workbook` para nombres, celdas `t="s"|"inlineStr"|"b"` o valor crudo), `.ods`/`.odp` (ya entraban por `content.xml`; ahora se aceptan por nombre y se nombran por `mimetype`).
+- `LocalDates`: `RELATIVE` (día de la semana con «que viene / próximo / este / pasado», pasado mañana, anteayer, fin de mes) entra en `parse` y en `NAMED`, así sirve en todas las preguntas de fechas; números en palabras antes de la unidad.
+- `Fast` + `native/fast.cpp` + `native/kernel.h`: `Fast.linear(x,w,y)` hace `y += x·w` fila por fila con el axpy vectorizado de Eigen, saltea entradas en cero, no copia ni guarda pesos (lee cada `float[]` con `GetPrimitiveArrayCritical`). `Fast.ready` exige cargar la biblioteca y pasar un caso conocido. `BananaTransformer.linear` lo usa para productos ≥ 8192 y conserva el bucle Java. `native/lib/<abi>/libbananafast.so` está en el repositorio (lo arma `tools/native_build.sh` con NDK r27c + Eigen 3.4.0, páginas de 16 KB); `build.sh` sólo lo copia a `lib/` de la APK. En las pruebas host no hay biblioteca en el camino, así que todo corre en Java salvo `Stage99FastCheck`, que la compila para la máquina.
+
 # Banana0.92: preguntas pendientes y novedades en la tarea de fondo
 
 - `ResearchJob` (JobScheduler, cada hora, red sin medición por defecto, persistente) llama a `ResearchConversation.updateOne`: primero `ResearchStore.nextPending` (pregunta que falló en la conversación; `pend` la anota desde `reply` cuando no hay fuentes), después el tema seguido más viejo (`due`). Máximo dos búsquedas por pasada.

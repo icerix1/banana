@@ -19,7 +19,10 @@ python3 tools/pack_assets.py assets out/assets-packed
 python3 - <<'PY'
 import shutil,zipfile
 shutil.copy('out/base.apk','out/joined.apk')
-with zipfile.ZipFile('out/joined.apk','a',zipfile.ZIP_DEFLATED) as z:z.write('out/dex/classes.dex','classes.dex')
+import glob
+with zipfile.ZipFile('out/joined.apk','a',zipfile.ZIP_DEFLATED) as z:
+    z.write('out/dex/classes.dex','classes.dex')
+    for so in sorted(glob.glob('native/lib/*/*.so')):z.write(so,so[len('native/'):])
 PY
 python3 tools/tighten_apk.py out/joined.apk out/unsigned.apk
 "$ANDROID_TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk

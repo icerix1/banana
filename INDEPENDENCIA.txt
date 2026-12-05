@@ -81,6 +81,10 @@ Lengua 1 es un modelo propio nuevo: inicio aleatorio y entrenamiento desde cero 
 El diccionario (assets/palabras/diccionario.txt) son definiciones del Wikcionario en español copiadas tal cual, con atribución; la lista de ortografía (assets/palabras/ortografia.txt) sale de los diccionarios de español de LibreOffice (es_AR y es_ES, LGPL-3.0/GPL-3.0/MPL-1.1) cruzados con la frecuencia de las palabras en los textos anteriores. Son datos, no modelos; la procedencia y las licencias están en assets/palabras.
 Se suma una biblioteca publicada, que no es un modelo: jsoup 1.17.2 (MIT) para leer páginas web. La calculadora, las fechas y las unidades son código propio con aritmética exacta.
 
+Banana 0.93
+
+Se suma una biblioteca publicada, que no es un modelo: Eigen 3.4.0 (MPL-2.0), usada desde código nativo propio para hacer más rápido las sumas del Transformer propio. Si no carga, las mismas cuentas se hacen en Java. Planillas, presentaciones y fechas en palabras se resolvieron con código propio, sin bibliotecas.
+
 Banana 0.90
 
 No se suma ninguna biblioteca ni ningún dato. XZ for Java (dominio público), que ya venía como archivo aparte, ahora también va dentro del código principal de la app para leer los archivos comprimidos del instalador.
