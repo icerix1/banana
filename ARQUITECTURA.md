@@ -1,3 +1,9 @@
+# Banana0.96: `Conceptos` (WordNet en castellano + ConceptNet es)
+
+- `model-source/conceptos/armar.py omw-es.xml omw-en.xml cn-es.tsv` → `assets/conceptos/sinsets.txt` (un renglón por significado: `palabras|…`, y seis listas de renglones en base 36: arriba, abajo, todo, partes, grupo, miembros; último campo `n|v` + `i` si es instancia) y `lemas.txt` (ordenado con `Palabras.key`: palabra, significados, relacionadas, deriva de, «es un» y datos de ConceptNet). Los significados sin palabra en castellano se saltean (BFS hasta 6 pasos). Dentro de cada significado va primero la palabra mejor ubicada en `ortografia.txt`.
+- `Conceptos`: dos `Palabras.Table`; `row()` prueba plural; `above()` (BFS hacia arriba con distancia), `path()`, `chain()`, `starts()` (significados propios o, si no hay, los de lo que ConceptNet dice que es, con ese paso escrito), `depth()` para descartar ancestros comunes demasiado generales (< 4 niveles). Patrones `IS`/`IS2` (sólo si el mensaje trae «?»), `KIND`, `TYPES` (≥ 3 hipónimos), `PARTS`, `WHOLE`, `COMMON`, `RELATED`, `DERIVED`. Entra en `LocalTools.direct` después de `Lengua` y antes de `Saber`.
+- Prueba: `Stage104ConceptsCheck` (orden del archivo, todos los enlaces dentro de rango, 323.180 comprobaciones).
+
 # Banana0.95: `Estadistica` (Hipparchus), `Grafos` (JGraphT), `Reglas` (tuProlog), `Restricciones` (Choco)
 
 - `tools/libs_dex.py`: `shrink='x-keep.txt'` ahora usa siempre el R8 publicado (`r8-4.0.63.jar`) con `-dontobfuscate -dontoptimize`: quedan sólo las clases que alcanza el puente. `stats.jar` 215 KB, `graph.jar` 67 KB, `solve.jar` 437 KB (Choco + 51 clases de Trove). `rules.jar` (223 KB) va sin reducir porque tuProlog busca sus predicados por reflexión; se le quitan `OOLibrary`, `JavaLibrary`, `IOLibrary`, `ISOIOLibrary`, `SocketLibrary`, `ThreadLibrary`. JGraphT 1.4.0 y no 1.5.x: la 1.5 es bytecode de Java 11.

@@ -1,0 +1,22 @@
+CONCEPTOS DE BANANA — DE DÓNDE SALEN Y BAJO QUÉ LICENCIA
+
+Ninguno de estos archivos es un modelo ni trae pesos: son tablas de relaciones entre palabras, hechas por personas, que la app consulta.
+
+sinsets.txt — 32.611 significados (sustantivos y verbos) con sus palabras en castellano y sus enlaces: de qué es un tipo, qué tipos tiene, de qué es parte, qué partes tiene, a qué grupo pertenece.
+  Palabras en castellano: WordNet en castellano del Multilingual Central Repository 3.0 (Aitor Gonzalez-Agirre, Egoitz Laparra y German Rigau, 2012), tal como lo empaqueta Open Multilingual Wordnet 1.4. Licencia CC BY 3.0 (LICENSE-MCR.txt).
+    https://github.com/omwn/omw-data/releases/download/v1.4/omw-es-1.4.tar.xz  SHA-256 cbf8a93a4d4f79703875c1c4388902539ff4830f427a4129f34e84479410f27f
+  Enlaces entre significados: Princeton WordNet 3.0 (Princeton University), tal como lo empaqueta Open Multilingual Wordnet 1.4. Licencia de WordNet (LICENSE-WordNet.txt). WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+    https://github.com/omwn/omw-data/releases/download/v1.4/omw-en-1.4.tar.xz  SHA-256 04379e2223898d792d6e1cb51e0fa85aad5ed80215f56ef4dd647a2ed2223047
+  Cambios: los significados sin palabra en castellano se saltean (el enlace va al más cercano que sí tiene); dentro de cada significado va primero la palabra más usada según la lista de ortografía de la app.
+  SHA-256 c311ff81906740421a2fc765028bcad305df9de64e6a261a002431f9e06d70a0
+
+lemas.txt — 136.865 palabras con: sus significados (renglones de sinsets.txt), palabras relacionadas, de qué palabra derivan, qué son y algunos datos de sentido común.
+  Las cuatro últimas columnas salen de ConceptNet 5.7, parte en castellano: los renglones de conceptnet-assertions-5.7.0.csv cuyos dos extremos empiezan con /c/es/, relaciones RelatedTo, DerivedFrom, IsA y las de sentido común (UsedFor, CapableOf, AtLocation, HasProperty, MadeOf, PartOf…).
+    https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz  SHA-256 accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e
+  This work includes data from ConceptNet 5, which was compiled by the Commonsense Computing Initiative. ConceptNet 5 is freely available under the Creative Commons Attribution-ShareAlike license (CC BY-SA 4.0) from https://conceptnet.io. The included data was created by contributors to Commonsense Computing projects, contributors to Wikimedia projects, Games with a Purpose, Princeton University's WordNet, DBPedia, OpenCyc, and Umbel.
+  Como combina datos de ConceptNet, este archivo se distribuye bajo CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  Límite conocido: en castellano ConceptNet trae sobre todo palabras relacionadas (167.547 pares, del Wikcionario); de sentido común hay muy poco (132 datos) y de «es un» 1.200. Los datos van como están, con sus errores de tipeo.
+  SHA-256 427f822be3879c1a981e7335682efb77927a4e845afc69642ca0537cb64e109d
+
+Cómo se rehacen: model-source/conceptos/armar.py omw-es.xml omw-en.xml cn-es.tsv
+  (cn-es.tsv: zcat conceptnet-assertions-5.7.0.csv.gz | awk -F'\t' 'index($3,"/c/es/")==1 && index($4,"/c/es/")==1')

@@ -1,3 +1,32 @@
+BANANA0.96 — CÓMO SE RELACIONAN LAS PALABRAS (WORDNET Y CONCEPTNET)
+
+Tercera tanda: esta vez no son programas sino datos, hechos por personas, que la app lleva adentro y consulta sin internet. No son modelos.
+
+QUÉ PODÉS PREGUNTAR
+- «¿Una guitarra es un instrumento?» → «Sí: guitarra → instrumento de cuerda → instrumento». Lo deduce caminando los enlaces, no lo tiene anotado tal cual. Si es al revés («¿un animal es un perro?») lo dice.
+- «¿Qué tipo de cosa es un perro?», «¿a qué categoría pertenece la naranja?»
+- «Tipos de fruta», «¿qué tipos de árboles hay?», «ejemplos de instrumentos»
+- «Partes de la mano», «¿qué partes tiene un auto?», «¿de qué forma parte la rueda?»
+- «¿Qué tienen en común una guitarra y un piano?» → «instrumento de cuerda»
+- «Palabras relacionadas con perro», «¿de dónde deriva panadero?»
+
+DE DÓNDE SALE
+- WordNet en castellano (MCR 3.0, universidades del País Vasco, Cataluña y Madrid; licencia CC BY 3.0) con los enlaces entre significados de Princeton WordNet 3.0: 32.611 significados.
+- ConceptNet 5.7, la parte en castellano (CC BY-SA 4.0): 167.547 pares de palabras relacionadas, 1.200 «es un» y 132 datos de sentido común.
+Cada respuesta dice de cuál de los dos salió.
+
+LÍMITES, DICHOS CLARO
+- ConceptNet en castellano resultó mucho más pobre de lo que yo esperaba: casi todo son palabras relacionadas sacadas del Wikcionario. De sentido común («una naranja es redonda», «un trapo se usa para limpiar») hay apenas 132 datos. El grueso de ConceptNet está en inglés.
+- Al WordNet en castellano le faltan palabras comunes (tigre, tomate, ballena, mamífero no están como sustantivos). Cuando falta una, pruebo con lo que diga ConceptNet; si tampoco, no contesto y la pregunta sigue su camino normal (búsqueda, etc.).
+- Trae muchos nombres científicos en latín (citrus, mammalia) mezclados con los comunes. Puse primero la palabra más usada de cada significado, pero se cuelan.
+- «No me consta» no quiere decir «no»: la red no es completa, y la respuesta lo aclara.
+
+PESO
+El instalador pasa de 47,4 a 48,5 MB.
+
+SIN PROBAR EN TELÉFONO
+88 pruebas pasan en la PC; nada corrió en un Android real. Al primer uso carga unos 5 MB de texto en memoria.
+
 BANANA0.95 — ESTADÍSTICA, GRAFOS, REGLAS LÓGICAS Y PROBLEMAS CON CONDICIONES
 
 Segunda tanda de las bibliotecas pedidas. Son cuatro, ninguna es un modelo: son fórmulas y algoritmos clásicos. Todas funcionan sin internet.
