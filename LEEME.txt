@@ -1,3 +1,41 @@
+BANANA 0.97 — ORTOGRAFÍA COMPLETA (HUNSPELL) Y LECTOR DE CÓDIGO (TREE-SITTER)
+
+Cuarta y última tanda de bibliotecas. Estas dos están escritas en C y C++, así que van compiladas para el procesador del teléfono (como el acelerador de la 0.93). Ninguna es un modelo: son programas con reglas y diccionarios escritos por personas.
+
+1) ORTOGRAFÍA COMPLETA — Hunspell, el corrector de LibreOffice y Firefox
+Hasta ahora yo conocía las 118 mil formas más usadas del castellano. Hunspell, con los diccionarios de Argentina y de España enteros y sus reglas, reconoce cualquier forma válida aunque sea rara.
+- «¿Está bien escrito yuxtapusieron?» → antes: «no la conozco». Ahora: «está bien escrito: no está entre las más usadas de mi lista, pero es una forma válida».
+- «¿Cómo se escribe satisfacieron?» → «Se escribe «satisficieron»» (antes proponía «satisfaceros»).
+- «¿Cómo se escribe conduciste?» → «Se escribe «conducirte». También podría ser «condujiste» o «conducente»».
+- «Corregí este texto: …» ya no cambia ni marca como desconocidas las palabras raras pero válidas, y a las que no puede corregir les pone al lado las parecidas que encontró.
+- Cuando no entiendo un mensaje y pruebo releerlo corrigiendo errores de tipeo, ya no «corrijo» palabras que estaban bien.
+La lista de palabras más usadas sigue mandando para elegir (Hunspell no sabe cuál palabra es más común); Hunspell se suma donde la lista no llega.
+
+2) LECTOR DE CÓDIGO — Tree-sitter, el lector que usan los editores de programación
+Si pegás un programa en Python, JavaScript o C (dos renglones o más, o entre ```), te digo:
+- si tiene errores de sintaxis y en qué línea y columna («línea 3, columna 17: falta «;»»);
+- qué define: funciones, clases, métodos, structs, con sus parámetros y su línea;
+- qué usa de afuera (import / #include).
+El lenguaje lo deduzco por cómo está escrito, o lo decís vos («revisá este python:»).
+En Python agregué un control propio: si después de un renglón que termina en «:» el siguiente no tiene más sangría, lo marco (Tree-sitter solo no lo ve).
+
+LÍMITES, DICHOS CLARO
+- El lector de código mira sólo la FORMA. No ejecuta nada: no sabe si el programa hace lo que querés, si una variable existe o si los tipos coinciden. Un programa sin errores de sintaxis puede estar mal igual.
+- El lugar que marca es donde se perdió, que a veces está después del error real (un paréntesis sin cerrar se nota recién en el renglón siguiente). La respuesta lo avisa.
+- Sólo Python, JavaScript y C. Java ya lo leía con otra biblioteca; HTML, SQL y otros no los toma y siguen su camino normal.
+- Hunspell no mira gramática ni sentido: «haber» por «a ver» o «el casa» se le pasan, igual que antes.
+- El orden en que Hunspell propone correcciones no es confiable (para «conduciste» pone primero «conducirte»). Por eso sólo aplico sola una corrección suya cuando hay una única palabra a una letra de distancia; si hay varias, las muestro y elegís vos.
+- Si alguna de las dos bibliotecas no carga en tu teléfono, la app sigue andando como en la 0.96 y lo dice en «estado de las bibliotecas».
+
+QUICKJS NO HIZO FALTA
+De tu lista quedaba QuickJS como reserva «por si Rhino resultaba lento». En la PC Rhino alcanza; sin medir en un teléfono no hay motivo para sumarlo. Queda anotado.
+
+PESO
+El instalador pasa de 48,5 a 51,0 MB (las dos bibliotecas van tres veces —teléfonos ARM de 64 y de 32 bits, y x86-64 para emuladores— más los diccionarios). Me había puesto un tope de 50 MB y lo subí a 52: para no pasarlo tendría que haber dejado afuera a los teléfonos viejos de 32 bits. No las armé para x86 de 32 bits, que no usa ningún teléfono; ahí la app anda sin ellas.
+
+SIN PROBAR EN TELÉFONO
+89 pruebas pasan en la PC. Las dos bibliotecas además corrieron bien en procesador ARM emulado (de 64 y de 32 bits), pero como programas sueltos, no dentro de Android. Nada corrió en un teléfono real. La primera vez que uses el corrector copia los diccionarios (1,8 MB) a la carpeta de la app y tarda un momento en cargarlos.
+
 BANANA0.96 — CÓMO SE RELACIONAN LAS PALABRAS (WORDNET Y CONCEPTNET)
 
 Tercera tanda: esta vez no son programas sino datos, hechos por personas, que la app lleva adentro y consulta sin internet. No son modelos.

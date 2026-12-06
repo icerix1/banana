@@ -17,7 +17,7 @@ final class LocalTools {
   if(message.length()>160||message.split("\\s+").length>16)return null;String text=message;
   if(Palabras.ready(c)&&Palabras.forms()>0){StringBuilder out=new StringBuilder();java.util.regex.Matcher m=java.util.regex.Pattern.compile("[\\p{L}]+").matcher(message);int last=0,changes=0;
    while(m.find()){out.append(message,last,m.start());last=m.end();String w=m.group(),low=w.toLowerCase(java.util.Locale.ROOT),fixed=null;
-    if(w.length()>=4&&!Palabras.known(low)&&!w.equals(w.toUpperCase(java.util.Locale.ROOT))){boolean name=false;try{name=Saber.ready(c)&&Saber.find(Saber.key(w))!=null;}catch(java.io.IOException e){name=true;}if(!name){String s=Palabras.close(low);if(s!=null&&!s.equals(low)&&!Palabras.plain(low).equals(Palabras.plain(s))&&near(Palabras.plain(low),Palabras.plain(s)))fixed=s;}}
+    if(w.length()>=4&&!Palabras.known(low)&&!w.equals(w.toUpperCase(java.util.Locale.ROOT))&&!(Spell.ready(c)&&Spell.ok(low))){boolean name=false;try{name=Saber.ready(c)&&Saber.find(Saber.key(w))!=null;}catch(java.io.IOException e){name=true;}if(!name){String s=Palabras.close(low);if(s!=null&&!s.equals(low)&&!Palabras.plain(low).equals(Palabras.plain(s))&&near(Palabras.plain(low),Palabras.plain(s)))fixed=s;}}
     if(fixed==null)out.append(w);else{out.append(fixed);changes++;}}
    out.append(message.substring(last));if(changes>0&&changes<=3)text=out.toString();}
   String plain=Knowledge.normalize(text).replaceAll("[¿?¡!]"," ").replaceAll("\\s+"," ").trim(),figures=Numeros.digits(plain);if(!figures.equals(plain))text=figures;

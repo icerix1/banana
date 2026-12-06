@@ -10,7 +10,7 @@ final class BananaEngine{
     CreatorSession creator=CreatorMemory.load(c);
     SceneLibrary.Action saved=SceneLibrary.apply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
     if(!saved.handled)saved=CharacterArchive.apply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
-    String utility=saved.handled?saved.text:LocalMath.reply(message);
+    String utility=saved.handled?saved.text:Codigo.reply(message);if(utility==null&&!saved.handled)utility=LocalMath.reply(message);
     if(saved.scene!=null){if(creator.pending!=null)utility="Publicá o descartá el borrador antes de abrir otra escena.";else{CreatorMemory.save(c,creator,saved.scene);showAnimation=true;}}
 if(utility==null)utility=ProjectMemory.reply(c,message);
     if(normalized.equals("resumi mi proyecto")){SceneDraft current=creator.pending!=null?creator.pending:SceneStore.load(c);utility=(current==null?"Todavía no hay una escena guardada.":(creator.pending!=null?"Borrador sin publicar.\n":"")+SceneGuide.summary(current))+"\n\n"+(utility==null?"":utility);}

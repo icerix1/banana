@@ -1,0 +1,16 @@
+Diccionarios ortográficos en español para Hunspell, tal como los publica LibreOffice (sin modificar):
+  es_AR.aff / es_AR.dic   español de Argentina
+  es_ES.aff / es_ES.dic   español de España
+Autor: Santiago Bosio y colaboradores (proyecto RLA-ES, https://github.com/sbosio/rla-es); tomados de
+https://github.com/LibreOffice/dictionaries/tree/master/es
+Licencia: GPL 3 o posterior, LGPL 3 o posterior o MPL 1.1 o posterior, a elección. Aquí se usan bajo MPL 1.1 (MPL-1.1.txt en esta
+carpeta); los textos de GPL 3 y LGPL 3 están en assets/palabras/.
+sha256:
+  e9a96514295f8664db270d024c345700ccb9410a384eb71aec0fe5f0931d8c70  es_AR.aff
+  4fe3e193425bb3841ee218d36a9fc95d85b8daa8909363bdbba55a2f9f4e3d1d  es_AR.dic
+  e73a9bf8e1383f4986a5dc9e2fbed49371c0c61f511c626d15586bd433c1cad9  es_ES.aff
+  6975dddec3d5d2c676069537bc67b4b5f786c65c5d4cf6703a82acf779ac9ec1  es_ES.dic
+Son los mismos archivos de los que salió assets/palabras/ortografia.txt (la lista de las 118 mil formas más usadas). Aquí van enteros:
+con sus reglas, Hunspell reconoce cualquier forma válida, no sólo las más usadas.
+No son un modelo: son listas de palabras y reglas de sufijos escritas por personas.
+La app los copia a su carpeta privada la primera vez que los usa, porque Hunspell lee de archivos (com.bananalab.lite.Spell).

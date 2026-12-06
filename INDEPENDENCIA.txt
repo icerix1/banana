@@ -81,6 +81,10 @@ Lengua 1 es un modelo propio nuevo: inicio aleatorio y entrenamiento desde cero 
 El diccionario (assets/palabras/diccionario.txt) son definiciones del Wikcionario en español copiadas tal cual, con atribución; la lista de ortografía (assets/palabras/ortografia.txt) sale de los diccionarios de español de LibreOffice (es_AR y es_ES, LGPL-3.0/GPL-3.0/MPL-1.1) cruzados con la frecuencia de las palabras en los textos anteriores. Son datos, no modelos; la procedencia y las licencias están en assets/palabras.
 Se suma una biblioteca publicada, que no es un modelo: jsoup 1.17.2 (MIT) para leer páginas web. La calculadora, las fechas y las unidades son código propio con aritmética exacta.
 
+Banana 0.97
+
+Se suman dos bibliotecas nativas, ninguna es un modelo: Hunspell 1.7.2 (C++, MPL 1.1) con los diccionarios ortográficos es_AR y es_ES de LibreOffice, y Tree-sitter 0.24.7 (C, MIT) con las gramáticas de Python, JavaScript y C. Un diccionario de Hunspell es una lista de palabras con reglas de sufijos; una gramática de Tree-sitter es una tabla generada a partir de reglas escritas a mano. No hay pesos ni entrenamiento. Todo corre en el teléfono, sin internet. Si no cargan, la app sigue como en 0.96. El único modelo sigue siendo el propio.
+
 Banana 0.96
 
 No se suma ninguna biblioteca ni ningún modelo. Se suman datos publicados, hechos por personas: el WordNet en castellano del MCR 3.0 (CC BY 3.0) con los enlaces de Princeton WordNet 3.0 (licencia de WordNet) y la parte en castellano de ConceptNet 5.7 (CC BY-SA 4.0). La app los consulta con código propio (caminar enlaces); no hay pesos ni entrenamiento.
