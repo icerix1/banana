@@ -47,6 +47,8 @@ final class Palabras {
   Map<String,Double> first=edits(w);String best=pick(first);if(best!=null||w.length()<5)return best;
   Map<String,Double> second=new HashMap<>();int budget=0;for(Map.Entry<String,Double> e:first.entrySet()){if(++budget>1500)break;for(Map.Entry<String,Double> f:edits(e.getKey()).entrySet())if(rank.containsKey(f.getKey())){double cost=e.getValue()*f.getValue()*40;Double old=second.get(f.getKey());if(old==null||cost<old)second.put(f.getKey(),cost);}}
   return pick(second);}
+ /** Like suggest, but only words one slip away: quick enough to try on every word of a message nobody understood. */
+ static String close(String wrong){if(rank==null||wrong==null)return null;String w=wrong.toLowerCase(Locale.ROOT);if(w.length()<4||w.length()>24||!w.matches("["+LETTERS+"]+"))return null;return rank.containsKey(w)?w:pick(edits(w));}
  private static String pick(Map<String,Double> candidates){String best=null;double top=0;for(Map.Entry<String,Double> e:candidates.entrySet()){Integer r=rank.get(e.getKey());if(r==null)continue;double score=(r+50.0)*e.getValue();if(best==null||score<top){best=e.getKey();top=score;}}return best;}
  /** Every string one slip away, with how big the slip is (smaller is likelier). */
  private static Map<String,Double> edits(String w){Map<String,Double> out=new HashMap<>();int n=w.length();

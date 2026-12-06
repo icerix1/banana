@@ -1,0 +1,7 @@
+ÁLGEBRA DE BANANA — DE DÓNDE SALE Y BAJO QUÉ LICENCIA
+
+Nada de esta carpeta es un modelo ni trae pesos: es un programa de álgebra con reglas escritas a mano.
+
+algebrite.js — Algebrite 1.3.1, programa de álgebra simbólica de Davide Della Casa y colaboradores (derivado de Eigenmath, de George Weigt). Licencia MIT (LICENSE-Algebrite.txt). Es el archivo dist/algebrite.bundle-for-browser.js del paquete publicado en https://registry.npmjs.org/algebrite/-/algebrite-1.3.1.tgz, sin cambios (SHA-256 1b04c635ec4e2db0769b950a186b458f8956339b7dab0971057b7d84fb82f70c). Trae adentro BigInteger.js de Peter Olson (dominio público, The Unlicense).
+
+Lo ejecuta Rhino 1.7.15 (Mozilla, MPL-2.0), que va en assets/java-tools/math.jar. Se eligió Algebrite 1.3.1 y no 1.4.0 porque la 1.4.0 usa una forma de JavaScript que Rhino 1.7.15 no lee.

@@ -30,6 +30,9 @@ final class Libs{
  static Class<?> xz;static boolean xzTried;static String xzError="";
  /** XZ for Java (the reader that can start at any place of a compressed file), or null. */
  static synchronized Class<?> xz(){if(!xzTried){xzTried=true;try{xz=load("xz","org.tukaani.xz.SeekableXZInputStream",23);}catch(Throwable e){xzError=String.valueOf(e.getMessage());}}return xz;}
+ static Class<?> math;static boolean mathTried;static String mathError="";
+ /** Rhino behind the own bridge LibMath (it runs the algebra program Algebrite), or null. */
+ static synchronized Class<?> math(){if(!mathTried){mathTried=true;try{math=load("math","com.bananalab.tools.LibMath",23);}catch(Throwable e){mathError=String.valueOf(e.getMessage());}}return math;}
  static Class<?> compiler16;static boolean compiler16Tried;static String compiler16Error="";
  /** The newer Eclipse compiler (Java 16) behind the own bridge LibCompiler, or null. From Android 8, like D8, which its result needs. */
  static synchronized Class<?> modernCompiler(){if(!compiler16Tried){compiler16Tried=true;try{compiler16=load("compiler16","com.bananalab.tools.LibCompiler",26);}catch(Throwable e){compiler16Error=String.valueOf(e.getMessage());}}return compiler16;}
@@ -39,5 +42,5 @@ final class Libs{
  static boolean stems(){return words()!=null;}
  /** True when two normalized words are forms of the same one: «invierte» and «invertir», «canciones» and «canción». The stemmer leaves the vowel change of some verbs, which is undone here. */
  static boolean same(String a,String b){if(a.equals(b))return true;if(!stems())return false;String x=stem(a),y=stem(b);return x.equals(y)||x.length()>3&&y.length()>3&&x.replace("ie","e").replace("ue","o").equals(y.replace("ie","e").replace("ue","o"));}
- static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+" · lector de páginas (jsoup y Readability4J) "+(pageReader()!=null?"disponible":"no disponible ("+pageError+")")+" · descompresor XZ "+(xz()!=null?"disponible":"no disponible ("+xzError+")")+" · acelerador de cuentas (Eigen, código nativo) "+Fast.state+" · compilador de Java 16 "+(modernCompiler()!=null?"disponible":"no disponible ("+compiler16Error+")")+".";}
+ static String status(){parser();words();converter();return "Bibliotecas: lector de Java (JavaParser) "+(parser!=null?"disponible":"no disponible ("+parserError+")")+" · raíces de palabras (Snowball) "+(words!=null?"disponible":"no disponible ("+wordsError+")")+" · conversor D8 "+(converter!=null?"disponible":"no disponible ("+converterError+")")+" · lector de páginas (jsoup y Readability4J) "+(pageReader()!=null?"disponible":"no disponible ("+pageError+")")+" · descompresor XZ "+(xz()!=null?"disponible":"no disponible ("+xzError+")")+" · acelerador de cuentas (Eigen, código nativo) "+Fast.state+" · álgebra simbólica (Rhino y Algebrite) "+(math()!=null?"disponible":"no disponible ("+mathError+")")+" · compilador de Java 16 "+(modernCompiler()!=null?"disponible":"no disponible ("+compiler16Error+")")+".";}
 }

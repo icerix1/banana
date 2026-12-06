@@ -1,3 +1,12 @@
+# Banana0.94: `Algebra` (Rhino + Algebrite), `Numeros`, relectura con errores de tipeo
+
+- `assets/java-tools/math.jar`: Rhino 1.7.15 sin `tools/` + puente propio `LibMath` (`load(script,ms)`, `run(expr,ms)`, `ready()`). Modo interpretado (`setOptimizationLevel(-1)`), `initSafeStandardObjects` (sin acceso a Java), hilo propio con pila de 16 MB, corte por tiempo con `observeInstructionCount`; tras un corte o error se descarta el ámbito y se recarga en la próxima cuenta. `run` sólo acepta `[0-9a-zA-Z+\-*/^()\[\],.= ]`. Se usa 1.7.15 y no 1.7.14 porque la 1.7.14 nombra `javax.lang.model`, que Android no tiene.
+- `assets/algebra/algebrite.js`: Algebrite 1.3.1 sin cambios (la 1.4.0 usa `class`, que Rhino 1.7.15 no lee). `Libs.math()` carga el puente por reflexión como las demás bibliotecas.
+- `Algebra.reply`: patrones en castellano (`DERIVE`, `INTEGRATE`, `SOLVE`, `VALUE`, `FACTOR`, `SIMPLIFY`, `EXPAND`, `TAYLOR`, `DETERMINANT`, `INVERSE`) + `formula()` (palabras a signos, producto implícito, funciones en castellano; rechaza todo identificador de más de una letra que no sea una función conocida, por eso las oraciones comunes no entran). `roots` con 5 s y, si falla, `nroots` (aproximado).
+- `Numeros`: `words(long)`, `say(texto)`, `parse(palabras)` (valida escribiendo de nuevo el resultado), `digits(oración)`, `reply`.
+- `LocalTools.reply` = `direct` (Algebra, Numeros, y lo de antes) y, si nadie responde, `reread`: `Palabras.close` (un solo error) sobre palabras de ≥4 letras que no están en la lista ni son título de `Saber`, más `Numeros.digits`; después prueba `LocalMath` y `direct` con el texto releído.
+- Prueba: `Stage101AlgebraCheck` (necesita `math.jar` de JVM en el classpath; `tools/libs_dex.py` la deja en `LIBS_JVM_OUT`).
+
 # Banana0.93: sujeto heredado del título, más formatos, fechas relativas, `Fast` (JNI + Eigen)
 
 - `ReadingKnowledge.answer`: las palabras del título del documento cuentan como presentes en cada oración (`enough` sobre oración ∪ título), pesan 0,3, y la oración debe traer ≥65 % de lo preguntado que no es título ni verbo auxiliar (`AUXILIARY`). Sin oración que lo cumpla devuelve null y la cadena sigue (lector → `weak` → herramientas → web).

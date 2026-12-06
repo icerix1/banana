@@ -1,3 +1,32 @@
+BANANA0.94 — ÁLGEBRA EXACTA, NÚMEROS EN LETRAS Y MENSAJES CON ERRORES DE TIPEO
+
+Primera tanda de las bibliotecas pedidas («agregá todas»). Las demás (datos de ConceptNet y WordNet, tuProlog, Hipparchus, JGraphT, Choco, Hunspell, Tree-sitter) van en las versiones siguientes.
+
+1. ÁLGEBRA SIMBÓLICA (RHINO + ALGEBRITE)
+Banana ahora hace cuentas con letras, exactas, sin internet:
+- «derivá x^2*sen(x)», «derivada segunda de x^4», «derivada de 3x² + 2x respecto de x»
+- «integral de x^2 e^x», «integrá sen x dx», «integral de x^2 entre 0 y 3»
+- «resolvé x^2 - 5x + 6 = 0», «despejá x en 2x+3=7», o directamente «2x + 3 = 7»
+- «factorizá x^4 - 1», «factores primos de 360», «simplificá (x^2-1)/(x-1)», «expandí (x+1)^3»
+- «serie de Taylor de sen x», «determinante de [[1,2],[3,4]]», «inversa de [[1,2],[3,4]]»
+Lo hace Algebrite (un programa de álgebra, licencia MIT) ejecutado por Rhino (el intérprete de JavaScript de Mozilla, MPL-2.0). Ninguno es un modelo: son reglas de matemática escritas a mano. El programa no puede tocar archivos ni el resto de la app, y si una cuenta tarda más de 12 segundos se corta.
+Límites honestos: no calcula límites; resuelve ecuaciones con potencias de la incógnita (no «sen(x) = x/2»); de grado 5 en adelante da valores aproximados; no todas las integrales tienen primitiva conocida y lo dice; los sistemas de varias ecuaciones todavía no entran. La primera cuenta tarda más porque hay que cargar el programa (1 segundo en la PC; en un teléfono calculo varios segundos, sin medir).
+
+2. NÚMEROS EN LETRAS Y AL REVÉS
+«¿Cómo se escribe 21001?» → «veintiún mil uno». «Un millón doscientos mil en números» → 1.200.000. Sirve hasta los cientos de miles de billones, con decimales («3,05» → «tres coma cero cinco»). Es código propio con las reglas del castellano; no hizo falta la biblioteca ICU porque así se puede probar fuera del teléfono (20.000 números de ida y vuelta).
+También entiende los números dichos con palabras dentro de una pregunta: «cuánto es veinte por tres», «cuántos kilómetros son cinco millas».
+
+3. MENSAJES CON ERRORES DE TIPEO
+Si ninguna herramienta entiende un mensaje corto, Banana lo vuelve a leer corrigiendo las palabras que no existen y están a un solo error de una palabra conocida («cuanot» → «cuanto», «captial» → «capital», «vervo» → «verbo»), y avisa cómo lo leyó: «(Leí tu mensaje así: …)». No toca los nombres que conoce (Belgrano, ChatGPT) ni inventa cuando la palabra queda lejos de todas.
+Sobre SymSpell: tomé su idea (corregir a un solo error de distancia, eligiendo la palabra más usada) pero no su índice, porque para las 118.000 formas de la lista de Banana ese índice ocuparía decenas de MB de memoria en el teléfono. Usa la lista de ortografía que la app ya traía.
+Costo: la primera vez que un mensaje no lo entiende ninguna herramienta, se carga el diccionario (medio segundo en la PC).
+
+PESO
+El instalador pasa de 46,6 a 47,1 MB por Rhino y Algebrite.
+
+SIN PROBAR EN TELÉFONO
+Como siempre: 85 pruebas pasan en la PC, pero nada de esto corrió en un Android real. Lo que más dudas me deja es Rhino dentro de Android (está hecho para funcionar ahí en modo interpretado, que es el que uso, pero no lo vi andar). Si no carga, la app sigue igual y lo dice en el diagnóstico («álgebra simbólica… no disponible»).
+
 BANANA0.93 — LEE MEJOR LO GUARDADO, MÁS ARCHIVOS, FECHAS EN PALABRAS Y CUENTAS MÁS RÁPIDAS
 
 1. ELIGE MEJOR LA ORACIÓN DE LO GUARDADO
