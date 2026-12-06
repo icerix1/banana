@@ -1,3 +1,10 @@
+# Banana0.95: `Estadistica` (Hipparchus), `Grafos` (JGraphT), `Reglas` (tuProlog), `Restricciones` (Choco)
+
+- `tools/libs_dex.py`: `shrink='x-keep.txt'` ahora usa siempre el R8 publicado (`r8-4.0.63.jar`) con `-dontobfuscate -dontoptimize`: quedan sólo las clases que alcanza el puente. `stats.jar` 215 KB, `graph.jar` 67 KB, `solve.jar` 437 KB (Choco + 51 clases de Trove). `rules.jar` (223 KB) va sin reducir porque tuProlog busca sus predicados por reflexión; se le quitan `OOLibrary`, `JavaLibrary`, `IOLibrary`, `ISOIOLibrary`, `SocketLibrary`, `ThreadLibrary`. JGraphT 1.4.0 y no 1.5.x: la 1.5 es bytecode de Java 11.
+- Puentes (texto que entra, texto que sale, sin tipos de la biblioteca hacia la app): `LibStats.run(op,a,b)` → renglones `nombre=valor`; `LibGraph.run(op,dirigido,aristas,desde,hasta)` con aristas `u\tv\tpeso`; `LibRules.run(teoría,meta,máx,ms)` (hilo propio, `solveHalt` al vencer el tiempo); `LibSolve.run(problema,máx,ms)` con renglones `var n a b`, `con e rel e`, `all e,e…`, `max|min e` y un lector propio de expresiones sobre `ArExpression`.
+- App: `Estadistica.reply`, `Grafos.reply` (`net()` lee uniones; el texto debe tener una unión o «antes/después que»), `Reglas.reply` (pide «prolog», «?-» o «:-» con «pregunta:»), `Restricciones.reply` (sumas de palabras en mayúsculas, sudoku, reinas, y el caso general: rango, «distintos», condiciones con `Algebra.formula` por lado, cadenas `0 < x < 3`). Entran primero en `LocalTools.direct`.
+- Pruebas: `Stage102NumbersCheck` (71) y `Stage103LogicCheck` (101).
+
 # Banana0.94: `Algebra` (Rhino + Algebrite), `Numeros`, relectura con errores de tipeo
 
 - `assets/java-tools/math.jar`: Rhino 1.7.15 sin `tools/` + puente propio `LibMath` (`load(script,ms)`, `run(expr,ms)`, `ready()`). Modo interpretado (`setOptimizationLevel(-1)`), `initSafeStandardObjects` (sin acceso a Java), hilo propio con pila de 16 MB, corte por tiempo con `observeInstructionCount`; tras un corte o error se descarta el ámbito y se recarga en la próxima cuenta. `run` sólo acepta `[0-9a-zA-Z+\-*/^()\[\],.= ]`. Se usa 1.7.15 y no 1.7.14 porque la 1.7.14 nombra `javax.lang.model`, que Android no tiene.

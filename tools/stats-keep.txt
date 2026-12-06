@@ -1,0 +1,6 @@
+-keep public class com.bananalab.tools.LibStats { public *; }
+-keepattributes Exceptions,InnerClasses,Signature,EnclosingMethod
+-dontobfuscate
+-dontoptimize
+-dontwarn **
+-ignorewarnings

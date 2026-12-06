@@ -1,0 +1,9 @@
+-keep public class com.bananalab.tools.LibGraph { public *; }
+-keep class org.jgrapht.graph.DefaultWeightedEdge { *; }
+-keep class org.jgrapht.graph.DefaultEdge { *; }
+-keep class org.jgrapht.graph.IntrusiveEdge { *; }
+-keepattributes Exceptions,InnerClasses,Signature,EnclosingMethod
+-dontobfuscate
+-dontoptimize
+-dontwarn **
+-ignorewarnings

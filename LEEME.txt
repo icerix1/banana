@@ -1,3 +1,47 @@
+BANANA0.95 — ESTADÍSTICA, GRAFOS, REGLAS LÓGICAS Y PROBLEMAS CON CONDICIONES
+
+Segunda tanda de las bibliotecas pedidas. Son cuatro, ninguna es un modelo: son fórmulas y algoritmos clásicos. Todas funcionan sin internet.
+
+1. ESTADÍSTICA (HIPPARCHUS)
+- «promedio de 3, 5, 8, 10» (también mediana, moda, desvío, varianza, cuartiles: da el resumen completo)
+- «correlación entre 1, 2, 3, 4, 5 y 2,1; 3,9; 6,2; 8,1; 9,8» o «regresión lineal de x: 1 2 3 4 y: 3 5 7 9» (da la recta de ajuste)
+- «¿hay diferencia significativa entre 10, 12, 11, 13 y 10, 11, 12, 12?» (prueba t)
+- «probabilidad de que una normal con media 100 y desvío 15 sea menor que 120»
+- «probabilidad de sacar exactamente 3 caras en 10 tiradas», «…al menos 2 seis en 5 dados», «…acertar 7 de 10 preguntas con probabilidad 0,25»
+- «en una Poisson de media 3, probabilidad de exactamente 5»
+Los decimales van con coma; si hay decimales, separá los números con punto y coma o con coma y espacio.
+
+2. GRAFOS: REDES, CAMINOS Y ORDEN DE TAREAS (JGRAPHT)
+Escribís la red como uniones: «A-B 4, B-C 2, C-D 1» (el número es la distancia o el costo; con flecha «A->B» tiene sentido único).
+- «camino más corto de A a D en A-B 4, B-C 2, A-C 7, C-D 1»
+- «árbol de expansión mínima de …» (la forma más barata de unir todo)
+- «¿está conectado el grafo A-B, C-D, D-E?»
+- «en qué orden hago las tareas: cimientos antes que paredes, paredes antes que techo, plomería después de paredes» (y avisa si se esperan en círculo)
+- «cuántos colores necesita A-B, B-C, C-A, C-D», «flujo máximo de S a T en S->A 10, …»
+Límite: los nombres van sin espacios (Santa_Fe) y las distancias con punto si tienen decimales.
+
+3. REGLAS LÓGICAS (TUPROLOG)
+Le das hechos y reglas, y deduce:
+padre(juan, ana).
+padre(ana, luis).
+abuelo(X,Z) :- padre(X,Y), padre(Y,Z).
+?- abuelo(juan, Q).
+→ «Q = luis». Hay que escribirlo en notación Prolog (nombres en minúscula, incógnitas en mayúscula, punto al final, la pregunta después de «?-»); si escribís sólo «prolog» te muestra un ejemplo. Todavía no entiende reglas escritas en castellano corriente («si X es padre de Y…»). Si una regla se llama a sí misma sin fin, corta a los 8 segundos. Le saqué a propósito las partes de tuProlog que podían tocar archivos o el resto del teléfono.
+
+4. PROBLEMAS CON CONDICIONES (CHOCO SOLVER)
+- «encontrá x e y entre 0 y 20 tales que x + y = 10 y x * y = 21»
+- «maximizá 3x + 2y con x + y <= 10, x <= 6, x e y entre 0 y 10»
+- «resolvé el sudoku 53..7....6..195…» (las 81 casillas seguidas, con 0 o punto en las vacías)
+- «ubicá 8 reinas»
+- «SEND + MORE = MONEY» (sumas de palabras donde cada letra es una cifra)
+Trabaja con números enteros. Si no le decís el rango busca entre −100 y 100 y lo avisa. Corta a los 10 segundos.
+
+PESO
+El instalador pasa de 47,1 a 47,4 MB. De cada biblioteca va sólo la parte que se usa.
+
+SIN PROBAR EN TELÉFONO
+87 pruebas pasan en la PC; nada de esto corrió en un Android real. Estas cuatro piden Android 7 o más nuevo; en Android 6 el resto de la app sigue igual y el diagnóstico dice cuáles no cargaron.
+
 BANANA0.94 — ÁLGEBRA EXACTA, NÚMEROS EN LETRAS Y MENSAJES CON ERRORES DE TIPEO
 
 Primera tanda de las bibliotecas pedidas («agregá todas»). Las demás (datos de ConceptNet y WordNet, tuProlog, Hipparchus, JGraphT, Choco, Hunspell, Tree-sitter) van en las versiones siguientes.
