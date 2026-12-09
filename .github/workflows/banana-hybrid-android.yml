@@ -45,7 +45,10 @@ jobs:
           echo "ECJ_JAR=$RUNNER_TEMP/banana-deps/ecj.jar" >> "$GITHUB_ENV"
           echo "LLAMA_CPP_DIR=$RUNNER_TEMP/banana-deps/llama.cpp" >> "$GITHUB_ENV"
       - name: Install lossless compression tool
-        run: python3 -m pip install --user zopfli==0.2.3.post1
+        run: |
+          python3 -m venv "$RUNNER_TEMP/banana-compression"
+          "$RUNNER_TEMP/banana-compression/bin/python" -m pip install zopfli==0.2.3.post1
+          echo "$RUNNER_TEMP/banana-compression/bin" >> "$GITHUB_PATH"
       - name: Build and sign test APK
         env:
           BUILD_OFFLINE_LLM: '1'
