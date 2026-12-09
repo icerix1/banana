@@ -28,7 +28,7 @@ final class OfflineModels {
  static boolean archived(Context c,Pack p){return bank(c).isFile()&&prefs(c).getString(p.id+".archive","").equals(p.sha);}
  static boolean installed(Context c,Pack p){return rawInstalled(c,p)||archived(c,p);}
  static synchronized String installBank(Context c,InputStream input,Progress progress)throws Exception{
-  File tmp=new File(folder(c),"models.bnc.part");long bytes=0,limit=0;
+  File tmp=new File(folder(c),"models.bnc.part");long bytes=0,limit=0,next=0;
   for(Pack p:PACKS)limit+=p.bytes+100000000L;
   try(InputStream in=input){
    if(in==null)throw new IOException("No se pudo abrir el archivo.");
@@ -37,7 +37,7 @@ final class OfflineModels {
     while((n=in.read(buf))!=-1){
      if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
      bytes+=n;if(bytes>limit||folder(c).getUsableSpace()<200000000L)throw new IOException("Archivo demasiado grande o espacio insuficiente.");
-     out.write(buf,0,n);if(progress!=null)progress.update(bytes);
+     out.write(buf,0,n);if(progress!=null&&bytes>=next){progress.update(bytes);next=bytes+16000000L;}
     }
     out.getFD().sync();
    }
@@ -68,7 +68,7 @@ final class OfflineModels {
  static class Native {
   static final boolean ready;
   static {boolean ok=false;try{System.loadLibrary("bananallm");ok=true;}catch(LinkageError e){}ready=ok;}
-  static native byte[] generate(byte[] path,byte[] prompt,int context,int tokens,int threads);
+  static native byte[] generate(byte[] path,byte[] prompt,int context,int tokens,int threads,boolean compactKV);
  }
  interface Progress{void update(long bytes);}
  // File is never made available before the expected SHA-256 is verified.
@@ -132,7 +132,7 @@ final class OfflineModels {
     }
     model=temporary;
    }
-   bytes=Native.generate(model.getAbsolutePath().getBytes(StandardCharsets.UTF_8),prompt.getBytes(StandardCharsets.UTF_8),2048,tokens,threads);
+   bytes=Native.generate(model.getAbsolutePath().getBytes(StandardCharsets.UTF_8),prompt.getBytes(StandardCharsets.UTF_8),2048,tokens,threads,prefs(c).getBoolean("compactKV",false));
   }finally{temporary.delete();}
   if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
   if(bytes==null)throw new IOException("Inferencia fallida (modelo, plantilla o contexto incompatible).");
