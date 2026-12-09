@@ -91,3 +91,26 @@ No se descargaron los GB de pesos en este entorno, no se compiló ni ejecutó la
 `BANANA_MAX_COMPRESSION=1` prueba varias configuraciones XZ para los paquetes sólidos ya existentes y conserva la menor; además exige Zopfli y compara su Deflate con zlib, conservando el resultado menor. `tools/verify_packed_assets.py` verifica SHA-256 de cada recurso recuperado mediante el formato de Packed.java; el recomprimidor verifica que todas las entradas del APK sean idénticas antes y después. No se cuantizan nuevamente ni se quitan los modelos, datos, código o herramientas.
 
 `BANANA_TARGET_ABI=arm64-v8a` genera un instalador específico para Android ARM64, evitando las copias de bibliotecas de otras arquitecturas. El valor predeterminado `universal` conserva todas las ABI anteriores. GitHub Actions usa ARM64, Zopfli y compresión máxima para la APK de prueba. La compatibilidad con otras arquitecturas requiere la APK universal. Los cuatro GGUF descargables no se modifican y ocupan alrededor de 5,36 GB aparte. No se ha medido aún el tamaño final ni probado esta compilación en Android.
+
+
+## Banana Neural Compression (BNC1) — laboratorio experimental
+
+`tools/bnc.py` crea un archivo indexado reversible con bloques de 1 MiB y deduplicación SHA-256 entre todos los archivos del banco. Por bloque elige el menor entre datos crudos, zlib y XZ; `--experimental` añade XOR diferencial entre bytes adyacentes, separación de 16 carriles de bytes, transposición de matrices de 8×8 bits y codificación entrópica rANS de orden cero. No es un algoritmo consciente de los tensores GGUF ni una fusión de modelos; no presupone que los modelos compartan pesos. Cada bloque y archivo completo se verifica antes de publicar el archivo. No se sobrescriben los originales. El modo experimental es lento; un archivo BNC puede no ser menor que un GGUF ya cuantizado.
+
+Preparar en PC Linux/WSL, con Python 3.9+ y suficiente espacio de trabajo:
+
+```sh
+python3 tools/bnc.py pack modelos.bnc modelo1.gguf modelo2.gguf modelo3.gguf modelo4.gguf --experimental
+python3 tools/bnc.py verify modelos.bnc
+mkdir recuperados
+python3 tools/bnc.py unpack modelos.bnc recuperados
+python3 -m unittest discover -s tests -p test_bnc.py -v
+```
+
+Usar los archivos exactos Q4_K_M del catálogo. En Android: Proyecto → Opciones → Motores IA → Modelos offline → Importar banco BNC verificado. El gestor comprueba los hashes conocidos de los modelos y todos sus bloques; rechaza modelos no catalogados, bancos sin ahorro y reemplazos que perderían modelos archivados. La importación requiere espacio para copiar el banco. Si se confirma el reemplazo, borra las copias GGUF coincidentes sólo después de verificar y registrar el banco; conservar los originales fuera de la app hasta validar el funcionamiento. Cada inferencia reconstruye un único GGUF temporal y verifica su SHA-256; lo elimina al terminar. Se requiere espacio temporal para el modelo activo (hasta unos 2,15 GB adicionales) y tiempo de descompresión. Los bloques compartidos permanecen hasta eliminar el banco completo; no hay mmap de datos comprimidos ni descompresión directa dentro del kernel. El motor no necesita cambios en la arquitectura del modelo.
+
+El modo de atención Q8 opcional utiliza `type_k/type_v=GGML_TYPE_Q8_0` y Flash Attention de llama.cpp b7229; se intenta la configuración estándar si falla la creación del contexto. Está desactivado por defecto, no cambia los pesos y puede modificar las respuestas. No es TurboQuant y no se ha medido el ahorro en Android.
+
+`tools/neural_quant_lab.py` permite ensayar cuantización adaptativa sobre originales F16/BF16/F32, con matriz de importancia, tipos de tensor configurables, comparación de tamaño, SHA-256 y logs de perplexity sobre un corpus de evaluación independiente. Requiere los binarios llama-quantize y llama-perplexity, pesos originales y datos locales. No instala candidatos ni acepta automáticamente pérdidas de calidad. Consultar `--help`. BitNet, destilación, pruning, factorización, ZipNN/DFloat11 y TurboQuant no están implementados; requieren investigación, datos o entrenamiento adicionales. Tampoco se ha integrado PAQ/CMIX.
+
+Se comprobó localmente la lógica de transformaciones zlib/XZ con 96 round trips sintéticos y el algoritmo rANS en seis muestras sintéticas. Se agregaron pruebas completas de formato, corrupción y deduplicación a GitHub Actions; aún no se confirma su ejecución allí. Falta comprobar el lector Java, compilar JNI/APK y medir compresión y latencia con los cuatro pesos reales.
