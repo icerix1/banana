@@ -7,7 +7,10 @@
 import sys,os,lzma,zlib,shutil,hashlib
 src,dst=sys.argv[1:3]
 SKIP=('java-tools/xz.jar','java-tools/xz-provenance.json');BUNDLE_AT=100
+MAX_MODE=os.environ.get('BANANA_MAX_COMPRESSION','0')=='1'
+BUNDLE_SHAPES=None
 SHAPES=({},{'lc':0,'lp':2,'pb':2},{'lc':0,'lp':0,'pb':0},{'lc':4,'lp':0,'pb':0})
+BUNDLE_SHAPES=SHAPES if MAX_MODE else SHAPES[:1]
 def xz(data,shapes=SHAPES):
     d=1<<16;best=None
     while d<len(data) and d<(1<<24):d<<=1
@@ -24,7 +27,7 @@ bundle=0
 GROUPS=(('java-tools/boot.jar','java-tools/android-api.jar'),('java-tools/compiler.jar','java-tools/compiler16.jar'))
 grouped=set()
 for group in GROUPS:
-    parts=[open(os.path.join(src,g),'rb').read() for g in group];whole=b''.join(parts);together=xz(whole,SHAPES[:1])
+    parts=[open(os.path.join(src,g),'rb').read() for g in group];whole=b''.join(parts);together=xz(whole,BUNDLE_SHAPES)
     if len(together)<.99*sum(len(xz(d,SHAPES[:1])) for d in parts):
         name='bundle-%d.xz'%bundle;bundle+=1;put(name,together);index.append('b\t'+name+'\tstream');at=0
         for g,d in zip(group,parts):index.append('f\t%s\t%d\t%d'%(g,at,len(d)));at+=len(d);grouped.add(g)
@@ -35,7 +38,7 @@ for folder,dirs,files in sorted(os.walk(src)):
         name='bundle-%d.xz'%bundle;bundle+=1;whole=b'';rows=[]
         for f in files:
             d=open(os.path.join(folder,f),'rb').read();rows.append('f\t%s/%s\t%d\t%d'%(rel,f,len(whole),len(d)));whole+=d
-        put(name,xz(whole,SHAPES[:1]));index.append('b\t'+name);index.extend(rows);stats[0]+=len(files);continue
+        put(name,xz(whole,BUNDLE_SHAPES));index.append('b\t'+name);index.extend(rows);stats[0]+=len(files);continue
     for f in files:
         path=(rel+'/'+f) if rel else f;d=open(os.path.join(folder,f),'rb').read()
         if path in grouped:continue
