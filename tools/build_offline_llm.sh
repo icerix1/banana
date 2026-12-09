@@ -1,11 +1,13 @@
 #!/bin/sh
-# Optional ARM64 inference library; requires NDK r27c+, CMake and a compatible llama.cpp source tree.
+# Optional ARM64 inference library; requires NDK r27c+, CMake and a llama.cpp b7229 source tree.
 set -eu
 cd "$(dirname "$0")/.."
 : "${NDK_DIR:?Android NDK path}"
-: "${LLAMA_CPP_DIR:?Path to llama.cpp checkout supporting Ministral 3 and Qwen3}"
+: "${LLAMA_CPP_DIR:?Path to llama.cpp b7229 checkout}"
 NDK_DIR=$(cd "$NDK_DIR" && pwd)
 LLAMA_CPP_DIR=$(cd "$LLAMA_CPP_DIR" && pwd)
+REV=$(git -C "$LLAMA_CPP_DIR" rev-parse HEAD)
+case "$REV" in 682e665*) ;; *) echo "Expected llama.cpp b7229 (682e665); got $REV" >&2; exit 1;; esac
 ABI=arm64-v8a
 BUILD=out/llm-$ABI
 cmake -S native/offline_llm -B "$BUILD" \
