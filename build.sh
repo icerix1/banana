@@ -14,16 +14,20 @@ mkdir -p classes out/dex
 java -jar "$ECJ_JAR" -8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d classes src/com/bananalab/lite/*.java
 python3 tools/app_api.py
 python3 tools/pack_assets.py assets out/assets-packed
+python3 tools/verify_packed_assets.py assets out/assets-packed
 "$ANDROID_TOOLS/aapt2" compile --dir res -o out/resources.zip
 "$ANDROID_TOOLS/aapt2" link -o out/base.apk -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A out/assets-packed -0 .xz out/resources.zip
 "$ANDROID_TOOLS/d8" --release --min-api 23 --lib "$ANDROID_JAR" --output out/dex classes/com/bananalab/lite/*.class tools/vendor/xz-1.9.jar
 python3 - <<'PY'
 import shutil,zipfile
 shutil.copy('out/base.apk','out/joined.apk')
-import glob
+import glob,os
+abi=os.environ.get('BANANA_TARGET_ABI','universal')
+if abi not in ('universal','arm64-v8a','armeabi-v7a','x86','x86_64'):raise ValueError('Unsupported ABI: '+abi)
 with zipfile.ZipFile('out/joined.apk','a',zipfile.ZIP_DEFLATED) as z:
     z.write('out/dex/classes.dex','classes.dex')
-    for so in sorted(glob.glob('native/lib/*/*.so')):z.write(so,so[len('native/'):])
+    for so in sorted(glob.glob('native/lib/*/*.so')):
+        if abi=='universal' or so.split('/')[2]==abi:z.write(so,so[len('native/'):])
 PY
 python3 tools/tighten_apk.py out/joined.apk out/unsigned.apk
 "$ANDROID_TOOLS/zipalign" -P 16 -f 4 out/unsigned.apk out/aligned.apk
