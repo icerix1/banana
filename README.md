@@ -34,3 +34,17 @@ La configuración está desactivada inicialmente. La clave se guarda cifrada med
 - Configurar un endpoint real y comprobar la orden `modelo externo: hola`.
 - Probar historial activado/desactivado, clave errónea, pérdida de conexión, cambio de servidor, borrado de la clave y fallback.
 - Confirmar que las órdenes de creación, cálculos exactos y búsquedas explícitas siguen funcionando.
+
+
+## Consejo de cinco IA (modo multimodelo)
+
+En **Proyecto → Opciones → Modelo externo → Consejo de IA** se pueden activar GPT, DeepSeek, Mistral, Llama y Qwen de forma independiente. Cada uno necesita un endpoint HTTPS compatible con Chat Completions, el ID exacto del modelo disponible y, cuando el servidor lo exija, su propia clave API. GPT, DeepSeek y Mistral tienen una URL inicial editable; Llama y Qwen pueden conectarse a servidores compatibles propios o de terceros. No se descargan pesos ni se incluyen cuentas o claves.
+
+- Las consultas generales llegan en paralelo a los proveedores activados. El modo consejo tiene prioridad sobre el modo externo individual cuando ambos están habilitados.
+- Un modelo sintetizador configurable recibe la pregunta y las respuestas candidatas, compara sus aportes y redacta la respuesta final. Si el sintetizador elegido no respondió en la primera fase, se usa otro disponible.
+- Si sólo responde un proveedor, se muestra su respuesta con una indicación de que no hubo síntesis; si la síntesis falla se conservan las alternativas individuales; si ninguno responde, se activa la ruta habitual de Banana. El comando explícito `modelo externo: …` permite probar el consejo sin ese último respaldo.
+- El consejo hace hasta seis llamadas por consulta (cinco candidatas y una síntesis), con plazos de 55 segundos por fase. No hay garantía de que el consenso sea correcto ni de que las respuestas sean más rápidas. Se conservan el procesamiento local y los comandos específicos de Banana.
+- La activación requiere al menos dos proveedores configurados. El mensaje se comparte con todos los activos y las respuestas candidatas con el sintetizador; el historial se comparte sólo si se activa esa opción. Claves cifradas con Android Keystore y no reutilizadas automáticamente al cambiar de servidor. No enviar información sensible a proveedores no confiables.
+- Para desactivar por completo las consultas externas, desactivá tanto el consejo como el modelo individual.
+
+Pruebas de orquestación con transporte simulado: `tests/ModelCouncilCheck.java` (requiere un classpath de Android y una implementación funcional de org.json para ejecutar en host). Comprueba cinco consultas y una síntesis, selección del sintetizador, historial opcional, fallos parciales, caída de síntesis y ausencia total de respuestas. Todavía no se ejecutaron estas pruebas ni se compiló o firmó una APK nueva.
