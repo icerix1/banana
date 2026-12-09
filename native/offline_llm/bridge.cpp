@@ -32,7 +32,7 @@ jbyteArray output(JNIEnv * env, const std::string & s) {
 }
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_com_bananalab_lite_OfflineModels_00024Native_generate(JNIEnv * env, jclass,
-    jbyteArray pathBytes, jbyteArray promptBytes, jint context, jint maxTokens, jint threads) {
+    jbyteArray pathBytes, jbyteArray promptBytes, jint context, jint maxTokens, jint threads, jboolean compactKV) {
     std::lock_guard<std::mutex> lock(gate);
     try {
         const std::string path = bytes(env,pathBytes), user = bytes(env,promptBytes);
@@ -75,7 +75,20 @@ Java_com_bananalab_lite_OfflineModels_00024Native_generate(JNIEnv * env, jclass,
         cp.n_threads_batch = threads;
         cp.abort_callback = expired;
         cp.abort_callback_data = &deadline;
+        // Optional experimental KV quantization, not TurboQuant. Default path is unchanged.
+        if (compactKV) {
+            cp.type_k = GGML_TYPE_Q8_0;
+            cp.type_v = GGML_TYPE_Q8_0;
+            cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+        }
         std::unique_ptr<llama_context,decltype(&llama_free)> ctx(llama_init_from_model(model.get(),cp),llama_free);
+        if (!ctx && compactKV && !expired(&deadline)) {
+            auto defaults = llama_context_default_params();
+            cp.type_k = defaults.type_k;
+            cp.type_v = defaults.type_v;
+            cp.flash_attn_type = defaults.flash_attn_type;
+            ctx.reset(llama_init_from_model(model.get(),cp));
+        }
         if (!ctx) return nullptr;
         std::unique_ptr<llama_sampler,decltype(&llama_sampler_free)> sampler(
             llama_sampler_init_greedy(), llama_sampler_free);
