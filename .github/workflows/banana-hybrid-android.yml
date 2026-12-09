@@ -24,6 +24,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Verify BNC archive implementation
+        run: python3 -m unittest discover -s tests -p test_bnc.py -v
       - name: Install Android build tools
         shell: bash
         run: |
