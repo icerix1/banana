@@ -1,6 +1,6 @@
 package com.bananalab.lite;
 import android.content.*;import org.json.*;import java.util.*;import java.util.regex.*;
-/** Android-only working memory and constrained tool planning. No remote model or hidden task execution. */
+/** Android-only working memory and constrained tool planning. Optional external conversation, without remote tool execution. */
 final class MobileCore{
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("banana-mobile-core",0);}
  static BananaEngine.Result say(Context c,String text,String mode)throws Exception{BananaEngine.Result out=new BananaEngine.Result();out.text=text;out.mode=mode;out.topic=BananaConversation.topic(c);CreatorSession state=CreatorMemory.load(c);out.draft=state.pending!=null;out.scene=out.draft?state.pending.copy():SceneStore.load(c);return out;}
@@ -18,6 +18,14 @@ final class MobileCore{
   try{if(Thread.currentThread().isInterrupted()||ResearchConversation.privateQuestion(command)||!ResearchConversation.question(command))return null;JavaChat.phase("Lo guardado no alcanza: busco en internet…");searched=true;String web=ResearchConversation.reply(c,command,topic,transport,true);return web==null||web.contains("No pude obtener fuentes pertinentes")||web.startsWith("Decime qué tema")?null:web;}catch(Throwable failed){return null;}}
  static BananaEngine.Result run(Context c,String message,List<String[]> history,String topic,boolean transformer,Semilla planner)throws Exception{
   DurableCode.awaitReady();PlannerDispatch.receipt.remove();
+  if(message.regionMatches(true,0,"modelo externo:",0,15)){
+   String prompt=message.substring(15).trim();
+   if(!ExternalModel.enabled(c))return say(c,"Activá el modelo externo en Proyecto > Opciones > Modelo externo.","conversacion");
+   if(prompt.isEmpty()||prompt.length()>8000)return say(c,"Escribí una consulta de 1 a 8000 caracteres después de modelo externo:.","conversacion");
+   try{String answer=ExternalModel.answer(c,prompt,history);if(answer!=null)return say(c,answer,"modelo_externo");}
+   catch(Exception e){if(Thread.currentThread().isInterrupted())throw e;}
+   return say(c,"No recibí una respuesta del modelo externo. Revisá la URL HTTPS, el identificador, la clave y la conexión. No se usó el motor local para esta prueba.","conversacion");
+  }
   BananaEngine.Result loop=LearningLoop.handle(c,message);if(loop!=null)return loop;
   BananaEngine.Result readingWeights=ReadingTraining.handle(c,message);if(readingWeights!=null)return readingWeights;
   BananaEngine.Result feedbackResult=ConversationFeedback.handle(c,message);if(feedbackResult!=null)return feedbackResult;
