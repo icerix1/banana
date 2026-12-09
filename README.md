@@ -17,3 +17,20 @@ ANDROID_TOOLS=/ruta/build-tools ANDROID_JAR=/ruta/android.jar ECJ_JAR=/ruta/ecj-
 Los tres archivos de bibliotecas de `assets/java-tools` (`javaparser.jar`, `words.jar`, `d8.jar`) ya vienen armados. Para rehacerlos: `LIBS_DIR=/carpeta/con/los/tres/jar/publicados LIBS_JVM_OUT=/ruta/sdk/libs python3 tools/libs_dex.py` (verifica el SHA-256 de cada uno; las direcciones están en el script). Las pruebas host necesitan esas copias para la JVM en `sdk/libs/`; con los archivos de `ExampleLibs` en `sdk/mvn/`, `Stage93LibrariesCheck` prueba además la cadena con una biblioteca real.
 
 La carpeta `keys/` (clave de firma `release.p12` y su contraseña) **no está en el repositorio** a propósito. Hay que copiarla localmente antes de compilar para que la APK conserve la firma original.
+
+
+## Modelo externo (rama de desarrollo)
+
+En **Proyecto → Opciones → Modelo externo**, activá el servicio y escribí la URL HTTPS completa del endpoint compatible con Chat Completions (por ejemplo, `https://api.openai.com/v1/chat/completions`), el identificador exacto del modelo ofrecido por tu proveedor y, si corresponde, una clave API. No se incluye ninguna clave ni cuenta. Se admite un servidor propio compatible por HTTPS, sin redirecciones. Las APIs que sólo exponen otros formatos no son compatibles directamente.
+
+El modelo remoto se usa para conversación general después de las funciones locales específicas. Si falla, Banana recurre a su ruta habitual. Las órdenes de proyecto, las herramientas exactas, el cuaderno y la búsqueda explícita conservan su tratamiento local existente. Para probar el modelo sin esa selección, escribí `modelo externo: explicame qué es la gravedad`. Esta orden informa los fallos sin sustituir la respuesta por una local.
+
+La configuración está desactivada inicialmente. La clave se guarda cifrada mediante Android Keystore; al cambiar la URL, una clave anterior no se reutiliza salvo que se vuelva a introducir. Sólo se envía el texto de la consulta y, si se autoriza, hasta seis pares de mensajes anteriores; no se adjuntan archivos ni se permite al modelo ejecutar código o acciones en el teléfono. El proveedor puede cobrar por uso y conservar el contenido. No se instala ni entrena el modelo remoto.
+
+### Verificación pendiente en Android
+
+- Compilar con los requisitos del proyecto y una clave de firma válida.
+- Confirmar que con el modo desactivado el chat y los comandos locales funcionan como antes.
+- Configurar un endpoint real y comprobar la orden `modelo externo: hola`.
+- Probar historial activado/desactivado, clave errónea, pérdida de conexión, cambio de servidor, borrado de la clave y fallback.
+- Confirmar que las órdenes de creación, cálculos exactos y búsquedas explícitas siguen funcionando.
