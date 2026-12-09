@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 : "${ANDROID_TOOLS:?Ruta a Android Build Tools 35.0.0}"
 : "${ANDROID_JAR:?Ruta a android.jar API 35}"
 : "${ECJ_JAR:?Ruta a Eclipse ECJ 3.38.0}"
+if [ "${BUILD_OFFLINE_LLM:-0}" = 1 ]; then sh tools/build_offline_llm.sh; fi
 python3 tools/index_sources.py
 python3 tools/project_api.py
 python3 tools/java_corpus.py
