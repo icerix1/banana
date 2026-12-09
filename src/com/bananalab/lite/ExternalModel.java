@@ -23,7 +23,7 @@ final class ExternalModel {
     private static final String KEY = "banana.external.model.v1";
     private static final int LIMIT = 512 * 1024;
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("banana-external-model", 0); }
-    static boolean enabled(Context c) { return prefs(c).getBoolean("enabled", false); }
+    static boolean enabled(Context c) { return ModelCouncil.enabled(c) || prefs(c).getBoolean("enabled", false); }
 
     static URL endpoint(String value) throws Exception {
         URL url = new URL(value.trim());
@@ -44,14 +44,14 @@ final class ExternalModel {
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
         return kg.generateKey();
     }
-    private static String seal(String value) throws Exception {
+    static String seal(String value) throws Exception {
         if (value.isEmpty()) return "";
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, key());
         return Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + ":" +
                 Base64.encodeToString(cipher.doFinal(value.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
     }
-    private static String unseal(String value) throws Exception {
+    static String unseal(String value) throws Exception {
         if (value.isEmpty()) return "";
         String[] parts = value.split(":", -1);
         if (parts.length != 2) throw new IOException("Clave local inválida.");
@@ -59,7 +59,7 @@ final class ExternalModel {
         cipher.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(parts[0], Base64.NO_WRAP)));
         return new String(cipher.doFinal(Base64.decode(parts[1], Base64.NO_WRAP)), StandardCharsets.UTF_8);
     }
-    private static String clip(String text, int max) {
+    static String clip(String text, int max) {
         return text == null ? "" : text.substring(0, Math.min(max, text.length()));
     }
     static JSONObject payload(String model, String message, List<String[]> history, boolean shareHistory) throws JSONException {
@@ -96,13 +96,18 @@ final class ExternalModel {
     }
     static String answer(Context c, String message, List<String[]> history) throws Exception {
         if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+        if (ModelCouncil.enabled(c)) return ModelCouncil.answer(c, message, history);
         SharedPreferences p = prefs(c);
         if (!p.getBoolean("enabled", false)) return null;
         URL url = endpoint(p.getString("endpoint", ""));
         String model = p.getString("model", "").trim();
         if (model.isEmpty()) throw new IOException("Falta elegir un modelo.");
         String token = unseal(p.getString("secret", ""));
-        byte[] data = payload(model, message, history, p.getBoolean("history", false)).toString().getBytes(StandardCharsets.UTF_8);
+        return request(url, token, payload(model, message, history, p.getBoolean("history", false)));
+    }
+    static String request(URL url, String token, JSONObject body) throws Exception {
+        if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+        byte[] data = body.toString().getBytes(StandardCharsets.UTF_8);
         HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
         try {
             conn.setInstanceFollowRedirects(false);
@@ -157,7 +162,7 @@ final class ExternalModel {
         box.addView(notice);
         ScrollView scroll = new ScrollView(activity); scroll.addView(box);
         AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Modelo externo").setView(scroll)
-                .setPositiveButton("Guardar", null).setNegativeButton("Cancelar", null).create();
+                .setPositiveButton("Guardar", null).setNeutralButton("Consejo de IA", (d,w) -> ModelCouncil.settings(activity)).setNegativeButton("Cancelar", null).create();
         UiTypeface.show(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             try {
