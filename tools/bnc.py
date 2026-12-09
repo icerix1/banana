@@ -4,6 +4,7 @@ No third-party dependencies. Inputs remain untouched. All offsets are relative
 to the payload, and every decoded block and whole file is SHA-256 checked.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import lzma
@@ -61,14 +62,51 @@ def transform(data, name, inverse=False):
         return bytes(out) + data[n:]
     raise ValueError('Unknown transform: ' + name)
 
+# Bytewise order-0 rANS with a normalized 12-bit frequency table.
+# Experimental: its table costs 516 bytes; raw/zlib/XZ still win when smaller.
+RANS_L=1<<23
+RANS_SCALE=4096
+def rans_encode(data):
+    counts=Counter(data); n=len(data); f=[0]*256
+    if not n: raise ValueError('Empty rANS block')
+    for b,c in counts.items(): f[b]=max(1,c*RANS_SCALE//n)
+    total=sum(f)
+    while total<RANS_SCALE:
+        b=max(counts,key=lambda b:counts[b]*RANS_SCALE-f[b]*n);f[b]+=1;total+=1
+    while total>RANS_SCALE:
+        b=max((b for b in counts if f[b]>1),key=lambda b:f[b]*n-counts[b]*RANS_SCALE);f[b]-=1;total-=1
+    starts=[0]*256;at=0
+    for b,v in enumerate(f): starts[b]=at;at+=v
+    x=RANS_L;tail=bytearray()
+    for b in reversed(data):
+        v=f[b];limit=((RANS_L>>12)<<8)*v
+        while x>=limit: tail.append(x&255);x>>=8
+        x=((x//v)<<12)+(x%v)+starts[b]
+    return struct.pack('>256HI',*f,x)+tail[::-1]
+
+def rans_decode(raw,size):
+    if len(raw)<516: raise ValueError('Truncated rANS table')
+    a=struct.unpack('>256HI',raw[:516]);f=a[:256];x=a[-1];starts=[];table=[]
+    if sum(f)!=RANS_SCALE or not RANS_L<=x<RANS_L*256: raise ValueError('Invalid rANS state')
+    for b,v in enumerate(f): starts.append(len(table));table.extend([b]*v)
+    out=bytearray(size);p=516
+    for i in range(size):
+        k=x&4095;b=table[k];out[i]=b;x=f[b]*(x>>12)+k-starts[b]
+        while x<RANS_L:
+            if p>=len(raw): raise ValueError('Truncated rANS block')
+            x=(x<<8)|raw[p];p+=1
+    if p!=len(raw) or x!=RANS_L: raise ValueError('Invalid final rANS state')
+    return bytes(out)
+
 def compress(data, experimental):
     best = (data, 'raw', 'none')
     transforms = ('none', 'delta', 'shuffle16', 'bits') if experimental else ('none',)
     for name in transforms:
         work = transform(data, name)
-        for codec, packed in (
-            ('zlib', zlib.compress(work, 9)),
-            ('xz', lzma.compress(work, format=lzma.FORMAT_XZ, preset=6))):
+        choices=[('zlib', zlib.compress(work, 9)),
+                 ('xz', lzma.compress(work, format=lzma.FORMAT_XZ, preset=6))]
+        if experimental and work: choices.append(('rans',rans_encode(work)))
+        for codec,packed in choices:
             if len(packed) < len(best[0]):
                 best = packed, codec, name
     return best
@@ -83,6 +121,8 @@ def unpack_block(raw, item):
         data = d.decompress(raw, size + 1)
         if not d.eof or d.unused_data or d.unconsumed_tail:
             raise ValueError('Invalid zlib block')
+    elif codec == 'rans':
+        data = rans_decode(raw,size)
     elif codec == 'xz':
         d = lzma.LZMADecompressor(memlimit=64 << 20)
         data = d.decompress(raw, max_length=size + 1)
@@ -117,7 +157,7 @@ def header(fp):
     for c in chunks:
         if c['offset'] != at or not 0 < c['stored'] <= c['size'] <= BLOCK:
             raise ValueError('Invalid chunk extent')
-        if c['codec'] not in ('raw', 'zlib', 'xz') or c['transform'] not in ('none','delta','shuffle16','bits'):
+        if c['codec'] not in ('raw', 'zlib', 'xz', 'rans') or c['transform'] not in ('none','delta','shuffle16','bits'):
             raise ValueError('Unsupported block encoding')
         at += c['stored']
     if at != end:
