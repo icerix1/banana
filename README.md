@@ -84,3 +84,10 @@ Alternativamente, `sh tools/build_offline_llm.sh` genera `native/lib/arm64-v8a/l
 ### Pendiente de validación
 
 No se descargaron los GB de pesos en este entorno, no se compiló ni ejecutó la biblioteca JNI ni se generó APK. Es necesario comprobar que las cuatro plantillas de chat funcionan en b7229 y ajustar el formato de prompt/razonamiento si corresponde. Pruebas de dispositivo: instalar cada paquete, verificar una consulta por modelo en modo avión, probar el consejo de cuatro, medir memoria/temperatura/latencia, probar hash incorrecto, falta de espacio, cancelación y regresión del chat original. No publicar como versión estable hasta completar esas pruebas.
+
+
+## Compresión sin pérdida de la APK
+
+`BANANA_MAX_COMPRESSION=1` prueba varias configuraciones XZ para los paquetes sólidos ya existentes y conserva la menor; además exige Zopfli y compara su Deflate con zlib, conservando el resultado menor. `tools/verify_packed_assets.py` verifica SHA-256 de cada recurso recuperado mediante el formato de Packed.java; el recomprimidor verifica que todas las entradas del APK sean idénticas antes y después. No se cuantizan nuevamente ni se quitan los modelos, datos, código o herramientas.
+
+`BANANA_TARGET_ABI=arm64-v8a` genera un instalador específico para Android ARM64, evitando las copias de bibliotecas de otras arquitecturas. El valor predeterminado `universal` conserva todas las ABI anteriores. GitHub Actions usa ARM64, Zopfli y compresión máxima para la APK de prueba. La compatibilidad con otras arquitecturas requiere la APK universal. Los cuatro GGUF descargables no se modifican y ocupan alrededor de 5,36 GB aparte. No se ha medido aún el tamaño final ni probado esta compilación en Android.
