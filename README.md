@@ -48,3 +48,39 @@ En **Proyecto → Opciones → Modelo externo → Consejo de IA** se pueden acti
 - Para desactivar por completo las consultas externas, desactivá tanto el consejo como el modelo individual.
 
 Pruebas de orquestación con transporte simulado: `tests/ModelCouncilCheck.java` (requiere un classpath de Android y una implementación funcional de org.json para ejecutar en host). Comprueba cinco consultas y una síntesis, selección del sintetizador, historial opcional, fallos parciales, caída de síntesis y ausencia total de respuestas. Todavía no se ejecutaron estas pruebas ni se compiló o firmó una APK nueva.
+
+
+## Banana Hybrid: cuatro modelos GGUF offline (experimental)
+
+Paquetes Q4_K_M de bartowski, con SHA-256 fijado en `OfflineModels.java`. No se distribuyen los pesos dentro de la APK ni se cobran por la descarga; cada modelo tiene su licencia propia, que debe consultarse antes de descargar o redistribuir. Tamaños publicados aproximados:
+
+| Paquete | GB | Fuente |
+| --- | ---: | --- |
+| DeepSeek R1 Distill Qwen 1.5B | 1.12 | https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF |
+| Ministral 3 3B Instruct 2512 | 2.15 | https://huggingface.co/bartowski/mistralai_Ministral-3-3B-Instruct-2512-GGUF |
+| Llama 3.2 1B Instruct | 0.808 | https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF |
+| Qwen3 1.7B | 1.28 | https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF |
+| Total aproximado | 5.36 | |
+
+En **Proyecto → Opciones → Motores IA → Modelos offline**, abrí el enlace de descarga/licencia de cada paquete. Descargá la variante Q4_K_M exacta indicada, seleccioná el archivo GGUF descargado mediante el selector de documentos y esperá a que se verifique. El importador comprueba cabecera GGUF, SHA-256, límite de tamaño y espacio libre; guarda los pesos en archivos privados de Banana. Podés eliminar la copia de Descargas después de importar. La importación duplica temporalmente el almacenamiento; reservá espacio adicional, aproximadamente 8 GB si se descarga e importa uno por vez.
+
+El modo automático elige un modelo según reglas simples de texto y disponibilidad; se puede seleccionar un modelo específico o un consejo local que consulta secuencialmente a todos los instalados y sintetiza con Qwen u otro que haya respondido. Cada consulta libera modelo y contexto antes de cargar otro. Contexto 2048 tokens, CPU ARM64, hasta cuatro hilos, carga mmap, comprobación conservadora de RAM y límite nativo de tres minutos por inferencia. El consejo puede ser mucho más lento que el modo automático. El chequeo de RAM no garantiza que Android no termine el proceso.
+
+Para probar sin activar el modo predeterminado: `modelo offline: hola`. Si activás la prioridad offline, los cálculos/herramientas exactas locales siguen teniendo prioridad; el chat usa GGUF y, si falla, intenta el Transformer original sin recurrir a APIs remotas. La ruta original (memoria, aprendizaje, escenas, etc.) se conserva y se abre mediante `herramientas banana: ...`; esa ruta y las tareas web preexistentes pueden usar internet. El chat GGUF usa un historial breve local, no reentrena estos pesos ni sustituye el sistema de aprendizaje previo. Para impedir cualquier tráfico de la app, desactivá también la investigación de fondo o usá modo avión. GPT-OSS 20B queda fuera de los cuatro paquetes móviles; requerirá otro perfil de memoria y plantilla de chat (referencia: https://huggingface.co/openai/gpt-oss-20b).
+
+### Compilar el motor nativo
+
+La referencia inicial fijada es llama.cpp **b7229** (commit 682e665...), también usada para la cuantización de Ministral del catálogo. La compilación requiere Linux/WSL con Android NDK r27c o compatible, CMake, y los requisitos existentes de `build.sh`.
+
+```sh
+git clone --depth 1 --branch b7229 https://github.com/ggml-org/llama.cpp.git
+export LLAMA_CPP_DIR="$PWD/llama.cpp"
+export NDK_DIR=/ruta/android-ndk-r27c
+BUILD_OFFLINE_LLM=1 sh build.sh
+```
+
+Alternativamente, `sh tools/build_offline_llm.sh` genera `native/lib/arm64-v8a/libbananallm.so`; el empaquetado normal incluye las bibliotecas de esa carpeta. Sin ella el gestor indica que no hay motor nativo. La firma original sigue requiriendo `keys/`, que no se incluye en GitHub.
+
+### Pendiente de validación
+
+No se descargaron los GB de pesos en este entorno, no se compiló ni ejecutó la biblioteca JNI ni se generó APK. Es necesario comprobar que las cuatro plantillas de chat funcionan en b7229 y ajustar el formato de prompt/razonamiento si corresponde. Pruebas de dispositivo: instalar cada paquete, verificar una consulta por modelo en modo avión, probar el consejo de cuatro, medir memoria/temperatura/latencia, probar hash incorrecto, falta de espacio, cancelación y regresión del chat original. No publicar como versión estable hasta completar esas pruebas.
