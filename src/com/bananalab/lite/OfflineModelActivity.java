@@ -17,6 +17,7 @@ public final class OfflineModelActivity extends Activity {
   status=new TextView(this);status.setText(OfflineModels.available()?"Motor llama.cpp disponible":"Falta compilar el motor llama.cpp en esta APK.");box.addView(status);
   CheckBox enabled=new CheckBox(this);enabled.setText("Priorizar chat offline (sin envío remoto de la consulta)");enabled.setChecked(OfflineModels.enabled(this));box.addView(enabled);
   enabled.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("enabled",on).apply());
+  CheckBox kv=new CheckBox(this);kv.setText("Caché de atención Q8 experimental (puede variar las respuestas)");kv.setChecked(OfflineModels.prefs(this).getBoolean("compactKV",false));box.addView(kv);kv.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("compactKV",on).apply());
   String[] modes={"auto","council","deepseek","mistral","llama","qwen"};
   Spinner mode=new Spinner(this);ArrayAdapter<String> a=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,new String[]{"Automático (rápido)","Consejo de todos (más lento)","DeepSeek","Mistral","Llama","Qwen"});a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);mode.setAdapter(a);
   String stored=OfflineModels.prefs(this).getString("mode","auto");for(int i=0;i<modes.length;i++)if(modes[i].equals(stored))mode.setSelection(i);box.addView(mode);
