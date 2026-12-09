@@ -23,7 +23,47 @@ final class OfflineModels {
  static boolean enabled(Context c){return prefs(c).getBoolean("enabled",false);}
  static File folder(Context c){return c.getDir("offline-models",0);}
  static File file(Context c,Pack p){return new File(folder(c),p.id+".gguf");}
- static boolean installed(Context c,Pack p){return file(c,p).isFile()&&prefs(c).getString(p.id+".verified","").equals(p.sha);}
+ static boolean rawInstalled(Context c,Pack p){return file(c,p).isFile()&&prefs(c).getString(p.id+".verified","").equals(p.sha);}
+ static File bank(Context c){return new File(folder(c),"models.bnc");}
+ static boolean archived(Context c,Pack p){return bank(c).isFile()&&prefs(c).getString(p.id+".archive","").equals(p.sha);}
+ static boolean installed(Context c,Pack p){return rawInstalled(c,p)||archived(c,p);}
+ static synchronized String installBank(Context c,InputStream input,Progress progress)throws Exception{
+  File tmp=new File(folder(c),"models.bnc.part");long bytes=0,limit=0;
+  for(Pack p:PACKS)limit+=p.bytes+100000000L;
+  try(InputStream in=input){
+   if(in==null)throw new IOException("No se pudo abrir el archivo.");
+   try(FileOutputStream out=new FileOutputStream(tmp)){
+    byte[] buf=new byte[1024*1024];int n;
+    while((n=in.read(buf))!=-1){
+     if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+     bytes+=n;if(bytes>limit||folder(c).getUsableSpace()<200000000L)throw new IOException("Archivo demasiado grande o espacio insuficiente.");
+     out.write(buf,0,n);if(progress!=null)progress.update(bytes);
+    }
+    out.getFD().sync();
+   }
+   Set<Pack> found=new LinkedHashSet<>();long original=0;
+   try(NeuralArchive archive=new NeuralArchive(tmp)){
+    for(NeuralArchive.Member member:archive.members){
+     Pack match=null;for(Pack p:PACKS)if(p.sha.equals(member.sha))match=p;
+     if(match==null||!found.add(match)||Math.abs(member.size-match.bytes)>100000000L)throw new IOException("El BNC contiene un modelo ajeno al catálogo o repetido.");
+     final Pack pack=match;archive.restore(member,null,null);original+=member.size;
+    }
+   }
+   for(Pack p:PACKS)if(archived(c,p)&&!found.contains(p))throw new IOException("El nuevo banco no contiene todos los modelos archivados. Conservá el anterior o elimínalo explícitamente.");
+   if(bytes>=original)throw new IOException("Este BNC no ahorra espacio frente a los GGUF originales.");
+   if(!tmp.renameTo(bank(c)))throw new IOException("No se pudo publicar el banco BNC.");
+   SharedPreferences.Editor edit=prefs(c).edit();
+   for(Pack p:found)edit.putString(p.id+".archive",p.sha);
+   if(!edit.commit())throw new IOException("No se pudo registrar el banco. Los GGUF originales no se tocaron.");
+   // The user explicitly selects replacement; the archived bytes have already been verified.
+   for(Pack p:found)if(rawInstalled(c,p)&&file(c,p).delete())prefs(c).edit().remove(p.id+".verified").apply();
+   return "Banco verificado: "+found.size()+" modelos, "+((original-bytes)/1000000)+" MB ahorrados en los pesos archivados.";
+  }finally{tmp.delete();}
+ }
+ static synchronized void removeBank(Context c)throws IOException{
+  if(bank(c).exists()&&!bank(c).delete())throw new IOException("No se pudo eliminar el banco.");
+  SharedPreferences.Editor edit=prefs(c).edit();for(Pack p:PACKS)edit.remove(p.id+".archive");edit.apply();
+ }
  static boolean available(){return Native.ready;}
  static class Native {
   static final boolean ready;
@@ -60,7 +100,9 @@ final class OfflineModels {
  }
  static synchronized void remove(Context c,Pack p)throws IOException{
   if(file(c,p).exists()&&!file(c,p).delete())throw new IOException("No se pudo borrar.");
-  prefs(c).edit().remove(p.id+".verified").apply();
+  prefs(c).edit().remove(p.id+".verified").remove(p.id+".archive").apply();
+  boolean any=false;for(Pack other:PACKS)any|=archived(c,other);
+  if(!any)removeBank(c);
  }
  static String clip(String s,int n){return s.substring(0,Math.min(n,s.length()));}
  static String prompt(String message,List<String[]> history){
@@ -78,7 +120,20 @@ final class OfflineModels {
   ActivityManager.MemoryInfo mem=new ActivityManager.MemoryInfo();am.getMemoryInfo(mem);
   if(mem.lowMemory||mem.availMem<p.bytes+650000000L)throw new IOException("RAM disponible insuficiente para "+p.name);
   int threads=Math.max(1,Math.min(4,Runtime.getRuntime().availableProcessors()));
-  byte[] bytes=Native.generate(file(c,p).getAbsolutePath().getBytes(StandardCharsets.UTF_8),prompt.getBytes(StandardCharsets.UTF_8),2048,tokens,threads);
+  File temporary=new File(folder(c),"active-model.tmp.gguf");
+  if(temporary.exists()&&!temporary.delete())throw new IOException("No se pudo limpiar el modelo temporal.");
+  byte[] bytes;
+  try{
+   File model=file(c,p);
+   if(!rawInstalled(c,p)){
+    if(folder(c).getUsableSpace()<p.bytes+200000000L)throw new IOException("Falta espacio temporal para descomprimir "+p.name);
+    try(NeuralArchive archive=new NeuralArchive(bank(c));FileOutputStream out=new FileOutputStream(temporary)){
+     archive.restore(archive.member(p.sha),out,null);out.getFD().sync();
+    }
+    model=temporary;
+   }
+   bytes=Native.generate(model.getAbsolutePath().getBytes(StandardCharsets.UTF_8),prompt.getBytes(StandardCharsets.UTF_8),2048,tokens,threads);
+  }finally{temporary.delete();}
   if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
   if(bytes==null)throw new IOException("Inferencia fallida (modelo, plantilla o contexto incompatible).");
   String text=new String(bytes,StandardCharsets.UTF_8).trim();
