@@ -58,6 +58,6 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
      }else{reply=BananaChat.reply(c,message,topic);mode="fuentes";}
      }
     }
-  Result out=new Result();out.text=(remoteFailed?"[Modelo externo no disponible · respuesta del motor local]\n":"")+reply.text;out.topic=reply.topic;out.mode=mode;out.studioId=studioId;out.importReference=importReference;out.changed=showAnimation;CreatorSession state=CreatorMemory.load(c);out.draft=state.pending!=null;out.scene=out.draft?state.pending.copy():SceneStore.load(c);return out;
+  Result out=new Result();out.text=(remoteFailed?"[Modelo externo no disponible · respuesta de la ruta habitual de Banana]\n":"")+reply.text;out.topic=reply.topic;out.mode=mode;out.studioId=studioId;out.importReference=importReference;out.changed=showAnimation;CreatorSession state=CreatorMemory.load(c);out.draft=state.pending!=null;out.scene=out.draft?state.pending.copy():SceneStore.load(c);return out;
  }
 }
