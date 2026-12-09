@@ -26,8 +26,16 @@ with zipfile.ZipFile('out/joined.apk','a',zipfile.ZIP_DEFLATED) as z:
     for so in sorted(glob.glob('native/lib/*/*.so')):z.write(so,so[len('native/'):])
 PY
 python3 tools/tighten_apk.py out/joined.apk out/unsigned.apk
-"$ANDROID_TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk
-IFS= read -r BANANA_LITE_KEYPASS < keys/release-password.txt || true
-export BANANA_LITE_KEYPASS
-"$ANDROID_TOOLS/apksigner" sign --ks keys/release.p12 --ks-key-alias bananalab-lite --ks-pass env:BANANA_LITE_KEYPASS --key-pass env:BANANA_LITE_KEYPASS --out out/BananaLab-Lite.apk out/aligned.apk
+"$ANDROID_TOOLS/zipalign" -P 16 -f 4 out/unsigned.apk out/aligned.apk
+if [ "${BANANA_CI_DEBUG_SIGN:-0}" = 1 ]; then
+  mkdir -p out
+  if [ ! -f out/ci-debug.p12 ]; then
+    keytool -genkeypair -keystore out/ci-debug.p12 -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Banana CI Debug,O=Banana,C=AR"
+  fi
+  "$ANDROID_TOOLS/apksigner" sign --ks out/ci-debug.p12 --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out out/BananaLab-Lite.apk out/aligned.apk
+else
+  IFS= read -r BANANA_LITE_KEYPASS < keys/release-password.txt || true
+  export BANANA_LITE_KEYPASS
+  "$ANDROID_TOOLS/apksigner" sign --ks keys/release.p12 --ks-key-alias bananalab-lite --ks-pass env:BANANA_LITE_KEYPASS --key-pass env:BANANA_LITE_KEYPASS --out out/BananaLab-Lite.apk out/aligned.apk
+fi
 "$ANDROID_TOOLS/apksigner" verify --verbose out/BananaLab-Lite.apk
