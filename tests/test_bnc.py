@@ -20,7 +20,7 @@ class NeuralArchiveCheck(unittest.TestCase):
         raw=(bytes(range(256))*256)+b'XYZ'
         for trans in ['none','bits','delta','shuffle16']:
             work=bnc.transform(raw,trans)
-            for codec,packed in [('raw',work),('zlib',bnc.zlib.compress(work)),('xz',bnc.lzma.compress(work))]:
+            for codec,packed in [('raw',work),('zlib',bnc.zlib.compress(work)),('xz',bnc.lzma.compress(work)),('rans',bnc.rans_encode(work))]:
                 item=dict(size=len(raw),codec=codec,transform=trans,sha256=bnc.digest(raw))
                 self.assertEqual(bnc.unpack_block(packed,item),raw)
     def test_archive(self):
