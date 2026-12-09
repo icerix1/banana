@@ -24,7 +24,7 @@ final class NeuralArchive implements Closeable {
   Chunk(JSONObject j)throws Exception{
    offset=j.getLong("offset");stored=j.getInt("stored");size=j.getInt("size");
    codec=j.getString("codec");transform=j.getString("transform");sha=j.getString("sha256");
-   if(offset<0||stored<=0||stored>size||size>BLOCK||!validHash(sha)||!Arrays.asList("raw","zlib","xz").contains(codec)||!Arrays.asList("none","delta","shuffle16","bits").contains(transform))throw new IOException("Bloque BNC inválido.");
+   if(offset<0||stored<=0||stored>size||size>BLOCK||!validHash(sha)||!Arrays.asList("raw","zlib","xz","rans").contains(codec)||!Arrays.asList("none","delta","shuffle16","bits").contains(transform))throw new IOException("Bloque BNC inválido.");
   }
  }
  final RandomAccessFile in;final long base;final Chunk[] chunks;final List<Member> members=new ArrayList<>();
@@ -89,9 +89,29 @@ final class NeuralArchive implements Closeable {
    return data;
   }
  }
+ private static byte[] unrans(byte[] raw,int size)throws IOException{
+  final long low=1L<<23;
+  if(raw.length<516)throw new IOException("Tabla rANS truncada.");
+  int[] freq=new int[256],starts=new int[256],table=new int[4096];int at=0;
+  for(int i=0;i<256;i++){
+   int f=((raw[i*2]&255)<<8)|(raw[i*2+1]&255);
+   if(f>4096-at)throw new IOException("Frecuencia rANS inválida.");
+   freq[i]=f;starts[i]=at;Arrays.fill(table,at,at+f,i);at+=f;
+  }
+  long x=0;for(int i=512;i<516;i++)x=(x<<8)|(raw[i]&255);
+  if(at!=4096||x<low||x>=low*256)throw new IOException("Estado rANS inválido.");
+  int p=516;byte[] out=new byte[size];
+  for(int i=0;i<size;i++){
+   int slot=(int)(x&4095),symbol=table[slot];out[i]=(byte)symbol;
+   x=(long)freq[symbol]*(x>>>12)+slot-starts[symbol];
+   while(x<low){if(p>=raw.length)throw new IOException("Bloque rANS truncado.");x=(x<<8)|(raw[p++]&255);}
+  }
+  if(p!=raw.length||x!=low)throw new IOException("Estado final rANS inválido.");
+  return out;
+ }
  private byte[] block(Chunk c)throws Exception{
   in.seek(base+c.offset);byte[] raw=new byte[c.stored];in.readFully(raw);
-  byte[] plain=c.codec.equals("raw")?raw:c.codec.equals("zlib")?inflate(raw,c.size):unxz(raw,c.size);
+  byte[] plain=c.codec.equals("raw")?raw:c.codec.equals("zlib")?inflate(raw,c.size):c.codec.equals("rans")?unrans(raw,c.size):unxz(raw,c.size);
   if(plain.length!=c.size)throw new IOException("Tamaño BNC incorrecto.");
   plain=inverse(plain,c.transform);
   if(!hex(MessageDigest.getInstance("SHA-256").digest(plain)).equals(c.sha))throw new IOException("SHA-256 de bloque incorrecto.");
