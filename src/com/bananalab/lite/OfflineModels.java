@@ -21,7 +21,12 @@ final class OfflineModels {
   new Pack("qwen","Qwen3 1.7B","bartowski/Qwen_Qwen3-1.7B-GGUF","Qwen_Qwen3-1.7B-Q4_K_M.gguf","72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",1280000000L)
  };
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("banana-offline-models",0);}
- static boolean enabled(Context c){return prefs(c).getBoolean("enabled",false);}
+ static boolean enabled(Context c){
+  SharedPreferences prefs=prefs(c);
+  if(prefs.contains("enabled"))return prefs.getBoolean("enabled",false);
+  for(Pack p:PACKS)if(!EmbeddedModels.has(c,p))return false;
+  return true;
+ }
  static File folder(Context c){return c.getDir("offline-models",0);}
  static File file(Context c,Pack p){return new File(folder(c),p.id+".gguf");}
  static boolean rawInstalled(Context c,Pack p){return file(c,p).isFile()&&prefs(c).getString(p.id+".verified","").equals(p.sha);}
