@@ -13,8 +13,12 @@ public final class OfflineModelActivity extends Activity {
  private void render(){
   box=new LinearLayout(this);box.setOrientation(1);box.setPadding(24,20,24,20);
   ScrollView pane=new ScrollView(this);pane.addView(box);setContentView(pane);
-  TextView intro=new TextView(this);intro.setText("Banana · modelos offline\nCuatro paquetes GGUF Q4_K_M (5,36 GB en total). Descargá cada archivo desde su página, revisá su licencia e importalo. Los pesos quedan en el almacenamiento privado de Banana y no se envían a internet. Podés borrar el archivo original después de verificar la importación.");box.addView(intro);
+  TextView intro=new TextView(this);intro.setText("Banana · modelos offline\nCuatro paquetes GGUF Q4_K_M (5,36 GB en total). Podés instalar automáticamente todos los modelos desde Banana, o importar archivos manualmente. Revisá las licencias de cada modelo. Los pesos quedan en el almacenamiento privado de Banana y no se envían a internet. Podés borrar el archivo original después de verificar la importación.");box.addView(intro);
   status=new TextView(this);status.setText(OfflineModels.available()?"Motor llama.cpp disponible":"Falta compilar el motor llama.cpp en esta APK.");box.addView(status);
+  long missing=OfflineModels.missingBytes(this);
+  Button all=new Button(this);all.setText(missing==0?"Todos los modelos disponibles":"Instalar todas las IA desde Banana · "+String.format(java.util.Locale.ROOT,"%.2f GB",missing/1e9));all.setEnabled(missing>0);box.addView(all);
+  all.setOnClickListener(v->{if(importing)return;long need=OfflineModels.missingBytes(this);
+   new AlertDialog.Builder(this).setTitle("Instalación automática").setMessage("Banana descargará aproximadamente "+String.format(java.util.Locale.ROOT,"%.2f GB",need/1e9)+" directamente de Hugging Face. Se recomienda Wi-Fi. Los archivos se verifican y guardan en la app, sin navegador ni importación manual. Revisá las licencias en los enlaces de cada modelo. Mantené esta pantalla abierta.").setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(d,w)->startAll()).show();});
   CheckBox enabled=new CheckBox(this);enabled.setText("Priorizar chat offline (sin envío remoto de la consulta)");enabled.setChecked(OfflineModels.enabled(this));box.addView(enabled);
   enabled.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("enabled",on).apply());
   CheckBox kv=new CheckBox(this);kv.setText("Caché de atención Q8 experimental (puede variar las respuestas)");kv.setChecked(OfflineModels.prefs(this).getBoolean("compactKV",false));box.addView(kv);kv.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("compactKV",on).apply());
@@ -33,8 +37,25 @@ public final class OfflineModelActivity extends Activity {
    Button install=new Button(this);install.setText("Importar GGUF y verificar SHA-256");box.addView(install);install.setOnClickListener(v->{if(importing)return;Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT);pick.setType("*/*");pick.addCategory(Intent.CATEGORY_OPENABLE);try{startActivityForResult(pick,200+n);}catch(Exception e){status.setText("No hay selector de archivos.");}});
    if(OfflineModels.installed(this,pack)){Button remove=new Button(this);remove.setText("Eliminar pesos");box.addView(remove);remove.setOnClickListener(v->{if(importing)return;new AlertDialog.Builder(this).setMessage("¿Eliminar "+pack.name+"? Si está en un banco compartido se desactiva su acceso; el espacio se libera al eliminar el banco completo.").setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,w)->{try{OfflineModels.remove(this,pack);render();}catch(Exception e){status.setText(e.getMessage());}}).show();});}
   }
-  Button cancel=new Button(this);cancel.setText("Cancelar importación");box.addView(cancel);cancel.setOnClickListener(v->{if(worker!=null)worker.interrupt();});
+  Button cancel=new Button(this);cancel.setText("Cancelar descarga o importación");box.addView(cancel);cancel.setOnClickListener(v->{if(worker!=null)worker.interrupt();});
   TextView hint=new TextView(this);hint.setText("Prueba: modelo offline: explicame qué es la gravedad. Para funciones originales, escribí herramientas banana: seguido de la orden (esa ruta puede usar internet). GPT-OSS no forma parte de este paquete móvil.");box.addView(hint);
+ }
+ private void startAll(){
+  if(importing)return;
+  importing=true;status.setText("Preparando instalación automática…");
+  getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+  worker=new Thread(()->{String outcome;
+   try{
+    ModelDownload.all(getApplicationContext(),(pack,bytes,index,count)->runOnUiThread(()->{
+     if(!isDestroyed())status.setText("Modelo "+index+"/"+count+" · "+pack.name+" · "+(bytes/1000000)+" / "+(pack.bytes/1000000)+" MB");
+    }));
+    if(OfflineModels.missingBytes(getApplicationContext())==0){
+     OfflineModels.prefs(getApplicationContext()).edit().putBoolean("enabled",true).apply();
+     outcome="Los cuatro modelos están disponibles. Chat offline activado.";
+    }else outcome="Instalación incompleta.";
+   }catch(Exception e){outcome="Descarga interrumpida: "+(e.getMessage()==null?"operación cancelada":e.getMessage())+". Los modelos ya verificados quedan instalados. Volvé a pulsar Instalar para continuar con los faltantes.";}
+   final String message=outcome;runOnUiThread(()->{importing=false;worker=null;if(!isDestroyed()){getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);render();status.setText(message);}});
+  },"banana-model-download");worker.start();
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
   super.onActivityResult(request,result,data);int index=request-200;
