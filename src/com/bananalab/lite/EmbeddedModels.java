@@ -11,6 +11,17 @@ final class EmbeddedModels {
  static final long CHUNK=512L*1024*1024;
  private static String root(OfflineModels.Pack p){return "embedded-models/"+p.id+"/";}
  private static String part(OfflineModels.Pack p,int index){return root(p)+String.format(java.util.Locale.ROOT,"part%03d.bin",index);}
+ private static boolean compressed(Context c,OfflineModels.Pack p,int i,long expected)throws IOException{
+  try(AssetFileDescriptor fd=c.getAssets().openFd(part(p,i))){
+   if(fd.getLength()!=expected)throw new IOException("Parte GGUF inválida.");
+   return false;
+  }catch(FileNotFoundException missing){
+   try(AssetFileDescriptor fd=c.getAssets().openFd(part(p,i)+".xz")){
+    if(fd.getLength()<=0||fd.getLength()>=expected)throw new IOException("Parte XZ inválida.");
+    return true;
+   }
+  }
+ }
  private static long size(Context c,OfflineModels.Pack p)throws Exception{
   try(InputStream stream=c.getAssets().open(root(p)+"index.txt");
       BufferedReader r=new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8))){
@@ -25,9 +36,7 @@ final class EmbeddedModels {
    long n=size(c,p);
    for(int i=0;n>0;i++){
     long expected=Math.min(CHUNK,n);
-    try(AssetFileDescriptor fd=c.getAssets().openFd(part(p,i))){
-     if(fd.getLength()!=expected)return false;
-    }
+    compressed(c,p,i,expected);
     n-=expected;
    }
    return true;
@@ -39,7 +48,9 @@ final class EmbeddedModels {
   byte[] buffer=new byte[1024*1024];
   for(int i=0;n>0;i++){
    long remain=Math.min(CHUNK,n);
-   try(InputStream in=c.getAssets().open(part(p,i))){
+   boolean xz=compressed(c,p,i,remain);
+   String asset=part(p,i)+(xz?".xz":"");
+   try(InputStream in=xz?Packed.xz(c.getAssets().open(asset,android.content.res.AssetManager.ACCESS_STREAMING)):c.getAssets().open(asset,android.content.res.AssetManager.ACCESS_STREAMING)){
     while(remain>0){
      if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
      int read=in.read(buffer,0,(int)Math.min(buffer.length,remain));
