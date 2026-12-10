@@ -8,6 +8,7 @@ or network access is performed by this script; review the model licenses first.
 """
 import argparse
 import hashlib
+import lzma
 import os
 from pathlib import Path
 import re
@@ -43,6 +44,9 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--keystore',type=Path,required=True)
     p.add_argument('--alias',required=True)
+    p.add_argument('--experimental',action='store_true',help='Use matching experimental base and catalog')
+    p.add_argument('--compress',action='store_true',help='Try reversible XZ for each model part')
+    p.add_argument('--max-bytes',type=int,default=0,help='Hard maximum output size; 0 disables limit')
     a=p.parse_args()
     if a.out.exists():p.error('Output already exists')
     if not os.environ.get('BANANA_SPLIT_KEYPASS'):p.error('Set BANANA_SPLIT_KEYPASS securely in environment')
@@ -50,8 +54,8 @@ def main():
     jar=Path(os.environ['ANDROID_JAR'])
     signer=tools/'apksigner'
     baseline=cert(signer,a.base)
-    source=(ROOT/'src/com/bananalab/lite/OfflineModels.java').read_text()
-    packs=re.findall(r'new Pack\("([^"]+)","[^"]+","[^"]+","([^"]+)","([a-f0-9]{64})",(\d+)L\)',source)
+    source=(ROOT/'src/com/bananalab/lite'/('ExperimentalEdition.java' if a.experimental else 'OfflineModels.java')).read_text()
+    packs=re.findall(r'new (?:OfflineModels\.)?Pack\("([^"]+)","[^"]+","[^"]+","([^"]+)","([a-f0-9]{64})",(\d+)L\)',source)
     if len(packs)!=4:raise RuntimeError('Expected four catalog entries')
     manifest=ET.parse(ROOT/'AndroidManifest.xml').getroot()
     pkg=manifest.attrib['package'];version=manifest.attrib['{'+ANDROID+'}versionCode']
@@ -81,14 +85,29 @@ def main():
                     run(tools/'aapt2','link','-I',jar,'--manifest',manifest_path,'-o',unsigned)
                     take=min(CHUNK,remaining)
                     prefix='assets/embedded-models/'+model+'/'
+                    raw=d/'part.bin';packed=d/'part.bin.xz'
+                    with raw.open('wb') as dst:
+                        left=take
+                        while left:
+                            b=stream.read(min(left,1024*1024))
+                            if not b:raise EOFError(filename)
+                            dst.write(b);left-=len(b)
+                    selected=raw;suffix=''
+                    if a.compress:
+                        with raw.open('rb') as src,lzma.open(packed,'wb',preset=4) as dst:
+                            shutil.copyfileobj(src,dst,1024*1024)
+                        if packed.stat().st_size<take:
+                            with lzma.open(packed,'rb') as check:
+                                h=hashlib.sha256()
+                                for block in iter(lambda:check.read(1024*1024),b''):h.update(block)
+                            if h.hexdigest()!=sha_file(raw):raise RuntimeError('XZ integrity check failed')
+                            selected=packed;suffix='.xz'
                     with zipfile.ZipFile(unsigned,'a',compression=zipfile.ZIP_STORED,allowZip64=False) as z:
                         if part==0:z.writestr(prefix+'index.txt',sha+'\n'+str(size)+'\n')
-                        with z.open(prefix+f'part{part:03d}.bin','w') as dst:
-                            left=take
-                            while left:
-                                b=stream.read(min(left,1024*1024))
-                                if not b:raise EOFError(filename)
-                                dst.write(b);left-=len(b)
+                        z.write(selected,prefix+f'part{part:03d}.bin'+suffix)
+                    print(model,part,take,'->',selected.stat().st_size,flush=True)
+                    raw.unlink()
+                    packed.unlink(missing_ok=True)
                     run(tools/'zipalign','-P','16','-f','4',unsigned,aligned)
                     run(signer,'sign','--ks',a.keystore,'--ks-key-alias',a.alias,
                         '--ks-pass','env:BANANA_SPLIT_KEYPASS','--key-pass','env:BANANA_SPLIT_KEYPASS',
@@ -103,6 +122,8 @@ def main():
         # Validate the archive listing and CRCs; all individual APKs were signature-verified above.
         with zipfile.ZipFile(tmp) as z:
             if z.testzip() is not None:raise RuntimeError('Invalid APK set archive')
+        if a.max_bytes and tmp.stat().st_size>a.max_bytes:
+            raise RuntimeError(f'Budget exceeded: {tmp.stat().st_size} > {a.max_bytes} bytes; no Full package published')
         os.link(tmp,out)
     print('Offline APK set:',out,out.stat().st_size,'bytes')
     print('Extract the .apks into an empty directory and run adb install-multiple base.apk config.banana_*.apk')
