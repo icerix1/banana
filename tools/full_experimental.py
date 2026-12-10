@@ -45,6 +45,28 @@ def fetch(directory):
     print(json.dumps(dict(target_bytes=TARGET,raw_weight_bytes=sum(x['bytes'] for x in report),models=report),indent=2))
     (directory/'model-report.json').write_text(json.dumps(report,indent=2))
 
+def notices(directory):
+    directory.mkdir(parents=True,exist_ok=True)
+    urls={
+      'Apache-2.0.txt':'https://www.apache.org/licenses/LICENSE-2.0.txt',
+      'DeepSeek-MIT.txt':'https://raw.githubusercontent.com/deepseek-ai/DeepSeek-R1/main/LICENSE',
+      'Llama-3.2-LICENSE.txt':'https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE',
+      'Llama-3.2-USE-POLICY.md':'https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/USE_POLICY.md'
+    }
+    for name,url in urls.items():
+        dest=directory/name
+        subprocess.run(['curl','--fail','--location','--retry','3','--proto','=https','--proto-redir','=https','--output',str(dest),url],check=True)
+        if dest.stat().st_size<500:raise RuntimeError('License missing or invalid: '+name)
+    lines=['Banana Full Experimental — Built with Llama',
+           'Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.',
+           'These are third-party quantized derivatives, not original full-precision weights.',
+           'DeepSeek R1 Distill Qwen 1.5B: DeepSeek MIT and upstream Qwen2.5 Apache-2.0.',
+           'Ministral 3 3B Instruct and Qwen3 1.7B: Apache-2.0.',
+           'Review license obligations before further redistribution. Quantization can substantially reduce accuracy.']
+    for ident,name,repo,filename,sha,approx in catalog():
+        lines.append(f'{name}: https://huggingface.co/{repo}/blob/main/{filename} SHA-256 {sha}')
+    (directory/'MODEL-ATTRIBUTIONS.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
 def enable():
     text=CAT.read_text()
     if 'static final boolean ENABLED=false;' not in text:
@@ -56,7 +78,9 @@ def main():
     sub=p.add_subparsers(dest='cmd',required=True)
     f=sub.add_parser('fetch');f.add_argument('directory',type=Path)
     sub.add_parser('enable')
+    n=sub.add_parser('notices');n.add_argument('directory',type=Path)
     a=p.parse_args()
     if a.cmd=='fetch':fetch(a.directory)
+    elif a.cmd=='notices':notices(a.directory)
     else:enable()
 if __name__=='__main__':main()
