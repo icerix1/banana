@@ -14,7 +14,7 @@ final class OfflineModels {
   String page(){return "https://huggingface.co/"+repo+"/blob/main/"+filename;}
   String download(){return "https://huggingface.co/"+repo+"/resolve/main/"+filename+"?download=true";}
  }
- static final Pack[] PACKS={
+ static final Pack[] PACKS=ExperimentalEdition.ENABLED?ExperimentalEdition.packs():new Pack[]{
   new Pack("deepseek","DeepSeek R1 Distill 1.5B","bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf","1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",1120000000L),
   new Pack("mistral","Ministral 3 3B Instruct","bartowski/mistralai_Ministral-3-3B-Instruct-2512-GGUF","mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf","fec9d28c7f8dab7c6857d54b56c8264cce57d6f6d9003bd4110f6457f071c65a",2150000000L),
   new Pack("llama","Llama 3.2 1B Instruct","bartowski/Llama-3.2-1B-Instruct-GGUF","Llama-3.2-1B-Instruct-Q4_K_M.gguf","6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",808000000L),
