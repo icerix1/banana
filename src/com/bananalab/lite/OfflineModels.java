@@ -12,6 +12,7 @@ final class OfflineModels {
   final String id,name,repo,filename,sha; final long bytes;
   Pack(String id,String name,String repo,String filename,String sha,long bytes){this.id=id;this.name=name;this.repo=repo;this.filename=filename;this.sha=sha;this.bytes=bytes;}
   String page(){return "https://huggingface.co/"+repo+"/blob/main/"+filename;}
+  String download(){return "https://huggingface.co/"+repo+"/resolve/main/"+filename+"?download=true";}
  }
  static final Pack[] PACKS={
   new Pack("deepseek","DeepSeek R1 Distill 1.5B","bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf","1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",1120000000L),
@@ -27,6 +28,7 @@ final class OfflineModels {
  static File bank(Context c){return new File(folder(c),"models.bnc");}
  static boolean archived(Context c,Pack p){return bank(c).isFile()&&prefs(c).getString(p.id+".archive","").equals(p.sha);}
  static boolean installed(Context c,Pack p){return rawInstalled(c,p)||archived(c,p);}
+ static long missingBytes(Context c){long total=0;for(Pack p:PACKS)if(!installed(c,p))total+=p.bytes;return total;}
  static synchronized String installBank(Context c,InputStream input,Progress progress)throws Exception{
   File tmp=new File(folder(c),"models.bnc.part");long bytes=0,limit=0,next=0;
   for(Pack p:PACKS)limit+=p.bytes+100000000L;
@@ -88,7 +90,7 @@ final class OfflineModels {
      if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
      total+=n;if(total>p.bytes+100000000L)throw new IOException("El archivo excede el tamaño esperado.");
      out.write(buf,0,n);digest.update(buf,0,n);
-     if(total>=next){progress.update(total);next=total+16000000L;}
+     if(progress!=null&&total>=next){progress.update(total);next=total+16000000L;}
     }
     out.getFD().sync();
    }
