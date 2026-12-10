@@ -27,7 +27,7 @@ final class OfflineModels {
  static boolean rawInstalled(Context c,Pack p){return file(c,p).isFile()&&prefs(c).getString(p.id+".verified","").equals(p.sha);}
  static File bank(Context c){return new File(folder(c),"models.bnc");}
  static boolean archived(Context c,Pack p){return bank(c).isFile()&&prefs(c).getString(p.id+".archive","").equals(p.sha);}
- static boolean installed(Context c,Pack p){return rawInstalled(c,p)||archived(c,p);}
+ static boolean installed(Context c,Pack p){return rawInstalled(c,p)||archived(c,p)||EmbeddedModels.has(c,p);}
  static long missingBytes(Context c){long total=0;for(Pack p:PACKS)if(!installed(c,p))total+=p.bytes;return total;}
  static synchronized String installBank(Context c,InputStream input,Progress progress)throws Exception{
   File tmp=new File(folder(c),"models.bnc.part");long bytes=0,limit=0,next=0;
@@ -129,8 +129,11 @@ final class OfflineModels {
    File model=file(c,p);
    if(!rawInstalled(c,p)){
     if(folder(c).getUsableSpace()<p.bytes+200000000L)throw new IOException("Falta espacio temporal para descomprimir "+p.name);
-    try(NeuralArchive archive=new NeuralArchive(bank(c));FileOutputStream out=new FileOutputStream(temporary)){
-     archive.restore(archive.member(p.sha),out,null);out.getFD().sync();
+    try(FileOutputStream out=new FileOutputStream(temporary)){
+     if(archived(c,p)){
+      try(NeuralArchive archive=new NeuralArchive(bank(c))){archive.restore(archive.member(p.sha),out,null);}
+     }else EmbeddedModels.restore(c,p,out);
+     out.getFD().sync();
     }
     model=temporary;
    }
