@@ -114,3 +114,16 @@ El modo de atención Q8 opcional utiliza `type_k/type_v=GGML_TYPE_Q8_0` y Flash 
 `tools/neural_quant_lab.py` permite ensayar cuantización adaptativa sobre originales F16/BF16/F32, con matriz de importancia, tipos de tensor configurables, comparación de tamaño, SHA-256 y logs de perplexity sobre un corpus de evaluación independiente. Requiere los binarios llama-quantize y llama-perplexity, pesos originales y datos locales. No instala candidatos ni acepta automáticamente pérdidas de calidad. Consultar `--help`. BitNet, destilación, pruning, factorización, ZipNN/DFloat11 y TurboQuant no están implementados; requieren investigación, datos o entrenamiento adicionales. Tampoco se ha integrado PAQ/CMIX.
 
 Se comprobó localmente la lógica de transformaciones zlib/XZ con 96 round trips sintéticos y el algoritmo rANS en seis muestras sintéticas. Se agregaron pruebas completas de formato, corrupción y deduplicación a GitHub Actions; aún no se confirma su ejecución allí. Falta comprobar el lector Java, compilar JNI/APK y medir compresión y latencia con los cuatro pesos reales.
+
+
+## Instalación automática de los modelos y distribución offline completa
+
+El botón **Instalar todas las IA desde Banana** descarga únicamente los modelos que faltan, de las URLs del catálogo, usando HTTPS y el importador que comprueba GGUF y SHA-256. No requiere navegador, selector de archivos ni claves. Los datos se escriben directamente al directorio privado de la app. Requiere conexión inicial y espacio libre (5,36 GB de pesos más margen para la instalación completa). Se mantiene la pantalla encendida mientras trabaja; si se cancela o falla, se conservan los modelos completos ya verificados, pero el modelo parcial debe descargarse de nuevo. Mantener la pantalla abierta. Al finalizar se activa el modo offline.
+
+Una APK ZIP32 convencional no puede contener los 5,36 GB completos de GGUF. Para una instalación sin ninguna descarga posterior, `tools/package_embedded_models.py` prepara opcionalmente un conjunto .apks con los cuatro modelos como splits de assets de 512 MiB, todos firmados con el mismo certificado que la APK base. Se ejecuta localmente con las cuatro descargas exactas y los requisitos de firma; no publica pesos en GitHub ni modifica sus licencias. Ejemplo (tras compilar una APK base con esta versión):
+
+```sh
+python3 tools/package_embedded_models.py --base out/BananaLab-Lite.apk --models /ruta/gguf --out Banana-Hybrid-full.apks --keystore /ruta/firma.p12 --alias ALIAS
+```
+
+Configurar `BANANA_SPLIT_KEYPASS`, `ANDROID_TOOLS` y `ANDROID_JAR` en el entorno; no subir las claves. Extraer el .apks en una carpeta vacía e instalar todos los APK juntos con `adb install-multiple base.apk config.banana_*.apk`. No es un APK único instalable con un toque mediante el instalador estándar. El lector reconoce los assets de modelos incorporados y verifica el SHA-256 al reconstruir temporalmente el modelo activo; necesita espacio adicional para ese GGUF y no crea una copia permanente. La distribución completa con splits y la descarga real en Android aún requieren validación. El build automático habitual sigue generando una APK pequeña con el instalador interno, no los GB de pesos. Revisar licencias antes de distribuir una versión con pesos.
