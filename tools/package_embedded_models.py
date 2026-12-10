@@ -47,8 +47,10 @@ def main():
     p.add_argument('--experimental',action='store_true',help='Use matching experimental base and catalog')
     p.add_argument('--compress',action='store_true',help='Try reversible XZ for each model part')
     p.add_argument('--max-bytes',type=int,default=0,help='Hard maximum output size; 0 disables limit')
+    p.add_argument('--notices',type=Path,help='Directory containing model license and attribution files')
     a=p.parse_args()
     if a.out.exists():p.error('Output already exists')
+    if a.experimental and (a.notices is None or not a.notices.is_dir() or not any(a.notices.iterdir())):p.error('Full Experimental requires reviewed model licenses and notices')
     if not os.environ.get('BANANA_SPLIT_KEYPASS'):p.error('Set BANANA_SPLIT_KEYPASS securely in environment')
     tools=Path(os.environ['ANDROID_TOOLS'])
     jar=Path(os.environ['ANDROID_JAR'])
@@ -119,6 +121,9 @@ def main():
         tmp=d/'offline.apks'
         with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:
             for apk in names:z.write(apk,apk.name)
+            if a.notices:
+                for notice in sorted(a.notices.iterdir()):
+                    if notice.is_file():z.write(notice,'licenses/'+notice.name)
         # Validate the archive listing and CRCs; all individual APKs were signature-verified above.
         with zipfile.ZipFile(tmp) as z:
             if z.testzip() is not None:raise RuntimeError('Invalid APK set archive')
