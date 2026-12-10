@@ -1,0 +1,108 @@
+name: Banana Full Experimental 2.5 GB
+on:
+  push:
+    branches: [feature/external-model]
+    paths:
+      - '.github/workflows/banana-full-experimental.yml'
+      - 'tools/full_experimental.py'
+      - 'tools/package_embedded_models.py'
+      - 'src/com/bananalab/lite/ExperimentalEdition.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banana-full-experimental-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify BNC archive implementation
+        run: python3 -m unittest discover -s tests -p test_bnc.py -v
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/android-tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$RUNNER_TEMP/android-tools"
+          mv "$RUNNER_TEMP/android-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          # yes receives SIGPIPE when sdkmanager finishes; check sdkmanager itself.
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          test -f "$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          cmake --version
+          python3 --version
+          echo "ANDROID_TOOLS=$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-35/android.jar" >> "$GITHUB_ENV"
+          echo "NDK_DIR=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Fetch compiler and pinned llama.cpp
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/banana-deps"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/banana-deps/ecj.jar" https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar
+          git clone --depth 1 --branch b7229 https://github.com/ggml-org/llama.cpp.git "$RUNNER_TEMP/banana-deps/llama.cpp"
+          echo "ECJ_JAR=$RUNNER_TEMP/banana-deps/ecj.jar" >> "$GITHUB_ENV"
+          echo "LLAMA_CPP_DIR=$RUNNER_TEMP/banana-deps/llama.cpp" >> "$GITHUB_ENV"
+      - name: Install lossless compression tool
+        run: |
+          python3 -m venv "$RUNNER_TEMP/banana-compression"
+          "$RUNNER_TEMP/banana-compression/bin/python" -m pip install zopfli==0.2.3.post1
+          echo "$RUNNER_TEMP/banana-compression/bin" >> "$GITHUB_PATH"
+      - name: Select explicit Full Experimental profile
+        run: python3 tools/full_experimental.py enable
+      - name: Build and sign test APK
+        env:
+          BUILD_OFFLINE_LLM: '1'
+          BANANA_CI_DEBUG_SIGN: '1'
+          JOBS: '2'
+          BANANA_MAX_COMPRESSION: '1'
+          BANANA_TARGET_ABI: 'arm64-v8a'
+        run: sh build.sh
+      - name: Verify base APK and download exact experimental weights
+        run: |
+          set -eu
+          "$ANDROID_TOOLS/apksigner" verify --verbose out/BananaLab-Lite.apk
+          python3 tools/full_experimental.py fetch "$RUNNER_TEMP/banana-weights"
+          python3 tools/full_experimental.py notices "$RUNNER_TEMP/banana-notices"
+      - name: Build compressed signed offline APK set
+        env:
+          BANANA_SPLIT_KEYPASS: android
+        run: |
+          set -eu
+          mkdir -p out/full-experimental
+          python3 tools/package_embedded_models.py --base out/BananaLab-Lite.apk --models "$RUNNER_TEMP/banana-weights" --out out/full-experimental/Banana-Full-Experimental.apks --keystore out/ci-debug.p12 --alias androiddebugkey --experimental --compress --max-bytes 2500000000 --notices "$RUNNER_TEMP/banana-notices"
+          cp "$RUNNER_TEMP/banana-weights/model-report.json" out/full-experimental/
+          cd out/full-experimental
+          sha256sum Banana-Full-Experimental.apks > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Banana-Full-Experimental-2.5GB-test
+          path: out/full-experimental/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
