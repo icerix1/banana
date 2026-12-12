@@ -18,5 +18,4 @@ jobs:
             src
             tools
       - run: |
-          python3 tools/full_experimental.py enable --extended
           python3 tools/measure_single_apk.py
