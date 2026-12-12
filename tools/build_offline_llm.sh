@@ -14,7 +14,7 @@ cmake -S native/offline_llm -B "$BUILD" \
   -DCMAKE_TOOLCHAIN_FILE="$NDK_DIR/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI="$ABI" -DANDROID_PLATFORM=android-23 -DANDROID_STL=c++_static \
   -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON \
-  -DLLAMA_CPP_DIR="$LLAMA_CPP_DIR" -DCMAKE_BUILD_TYPE=Release \
+  -DBANANA_MEDIA="${BANANA_MEDIA:-OFF}" -DLLAMA_CPP_DIR="$LLAMA_CPP_DIR" -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$(pwd)/$BUILD/lib"
 cmake --build "$BUILD" --target bananallm --parallel "${JOBS:-4}"
 mkdir -p "native/lib/$ABI"

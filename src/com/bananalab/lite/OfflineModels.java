@@ -152,7 +152,14 @@ final class OfflineModels {
    names.put(p.id,p.name);
   }
   String mode=prefs(c).getString("mode","auto");
-  return OfflineChat.answer(names,mode,message,history,(id,prompt,tokens)->{
+  String memory="",notice="";
+  if(OfflineSkills.enabled(c)){
+   JavaChat.phase("Buscando recuerdos locales…");
+   try{memory=OfflineSkills.search(c,message,true);}
+   catch(InterruptedIOException stop){throw stop;}
+   catch(Exception failed){notice="[Memoria E5 no disponible]\n";}
+  }
+  return notice+OfflineChat.answer(names,mode,message,history,memory,(id,prompt,tokens)->{
    Pack p=available.get(id);
    JavaChat.phase("Modelo offline · "+p.name);
    return one(c,p,prompt,tokens);

@@ -1,5 +1,27 @@
 # Banana
 
+## Banana Full Experimental con 12 IA para Android ARM64
+
+El perfil predeterminado de **Banana Full Experimental** incluye los ocho modelos de chat de la tabla de abajo y cuatro especialistas. El límite de esta edición es de 5,5 GB. El instalador y todos los modelos vienen en la misma descarga.
+
+1. Descargá el artefacto **Banana-Full-Experimental-12-modelos-ARM64** de GitHub Actions. Reservá unos 18 GB libres para descargar, extraer e instalar.
+2. Extraé el ZIP una sola vez. Instalá y abrí **Instalar-Banana.apk** en el teléfono.
+3. Tocá **Elegir paquete e instalar** y seleccioná **Banana-Full-12.apks** entero. Mantené el asistente abierto y confirmá la instalación de Banana Full en Android.
+4. Abrí **Banana Full**. Podés quitar el asistente, revocar su permiso de instalación y borrar los archivos descargados cuando hayas comprobado la instalación.
+
+El asistente acepta únicamente las partes de su compilación y comprueba sus SHA-256 antes de confirmar la sesión de Android. Esta edición de prueba tiene su propio identificador, `com.bananalab.full12`. La edición previa y sus conversaciones quedan separadas. El archivo `LEEME.txt` también explica cómo instalar por USB.
+
+Abrí **IA local** en el chat para usar las funciones nuevas.
+
+- **Whisper Base Q5** transcribe el micrófono o un archivo de audio de hasta dos minutos. Podés editar el texto antes de enviarlo.
+- **SmolVLM 256M** responde preguntas sobre una foto tomada con la cámara o elegida de la galería. Incluye su proyector visual.
+- **Multilingual E5 Small INT8** busca notas por significado. El guardado automático es opcional y empieza apagado. Podés borrar la memoria local.
+- **FunctionGemma 270M** selecciona una de tres herramientas locales para calcular, buscar recuerdos o listar las IA. No ejecuta órdenes arbitrarias.
+
+Los especialistas funcionan sin descargar pesos al abrir la app. La búsqueda web y los servicios externos opcionales conservan sus requisitos de conexión. Los modelos Gemma están sujetos a las condiciones de Gemma y a las restricciones de uso de su sección 3.2, incluidas en la carpeta de licencias del paquete.
+
+## Banana original
+
 App Android (`com.bananalab.lite`) en Java puro: chat con Transformer propio, creación de escenas animadas, biblioteca de conocimiento y entrenamiento en el dispositivo. Versión de estas fuentes: **0.97** (ortografía completa con Hunspell y lector de código Python/JavaScript/C con Tree-sitter, en nativo; 0.96: relaciones entre palabras con el WordNet en castellano y ConceptNet; 0.95: estadística con Hipparchus, grafos con JGraphT, reglas lógicas con tuProlog, problemas con condiciones con Choco Solver; 0.94: álgebra simbólica con Rhino y Algebrite, números en letras, relectura de mensajes con errores de tipeo; 0.93: mejor elección de oraciones guardadas, .xlsx/.pptx/.ods/.odp, fechas en palabras, sumas nativas con Eigen; 0.92: preguntas pendientes buscadas en segundo plano y «novedades»; 0.91: busca en internet antes de responder con una oración sólo parecida de lo guardado; 0.90: misma app que 0.89 con el instalador comprimido de 60,9 a 46,5 MB; 0.89: datos sin conexión de Wikipedia y Wikidata, sinónimos, conjugador, Readability4J, compilador de Java 16; 0.88: herramientas locales exactas, diccionario y ortografía, jsoup y el modelo propio Lengua 1; 0.87: APK de 25,7 MB en vez de 50,3: los archivos de versiones viejas que la app ya no abría están en `model-source/legacy-assets/`; 0.86 suma tres bibliotecas publicadas que no son modelos —JavaParser, Snowball y D8— y una lista fija de bibliotecas de Maven Central para ejecutar ejemplos; lee EPUB, .docx y .odt; la escucha queda apagada salvo pedido; ver `LEEME.txt`. Incluye la advertencia de 0.73 sobre instalar encima de una 0.72).
 
 - `LEEME.txt`: guía de uso. `ARQUITECTURA.md`: mapa técnico. `VALIDACION-*.md`: pruebas por versión.
@@ -50,7 +72,7 @@ En **Proyecto → Opciones → Modelo externo → Consejo de IA** se pueden acti
 Pruebas de orquestación con transporte simulado: `tests/ModelCouncilCheck.java` (requiere un classpath de Android y una implementación funcional de org.json para ejecutar en host). Comprueba cinco consultas y una síntesis, selección del sintetizador, historial opcional, fallos parciales, caída de síntesis y ausencia total de respuestas. Todavía no se ejecutaron estas pruebas ni se compiló o firmó una APK nueva.
 
 
-## Banana Full Experimental para Android ARM64
+## Perfiles anteriores de Banana Full para Android ARM64
 
 El perfil ampliado incorpora ocho modelos en un paquete `.apks` de hasta 5 GB. El perfil compacto conserva los cuatro primeros y su tope de 2,5 GB. Los dos mantienen la selección manual y la ejecución de un modelo por vez. Hybrid conserva su catálogo Q4 independiente.
 
@@ -78,7 +100,7 @@ El modo automático usa palabras clave para elegir una especialidad y recurre a 
 
 ### Compilar y comprobar
 
-La automatización `.github/workflows/banana-full-experimental.yml` usa `extended` por defecto. La opción `compact` usa los cuatro originales y compresión XZ. En una copia limpia, ejecutá `python3 tools/full_experimental.py enable --extended` (omití `--extended` para la compacta) antes de compilar. Esta selección modifica únicamente el catálogo de esa copia. Usá la misma copia para `fetch`, `notices`, `build.sh` y `package_embedded_models.py --experimental`. Los modelos se verifican por SHA-256 antes de empaquetarlos. El perfil ampliado guarda las partes sin XZ para evitar esa descompresión en cada consulta. Los límites se aplican al archivo final, no al espacio de instalación.
+La automatización `.github/workflows/banana-full-experimental.yml` usa `complete` por defecto. La opción `extended` conserva solo el chat con ocho modelos. La opción `compact` usa los cuatro originales y compresión XZ. En una copia limpia, ejecutá `python3 tools/full_experimental.py enable --extended` (omití `--extended` para la compacta) antes de compilar. Esta selección modifica únicamente el catálogo de esa copia. Usá la misma copia para `fetch`, `notices`, `build.sh` y `package_embedded_models.py --experimental`. Los modelos se verifican por SHA-256 antes de empaquetarlos. El perfil ampliado guarda las partes sin XZ para evitar esa descompresión en cada consulta. Los límites se aplican al archivo final, no al espacio de instalación.
 
 La comprobación nativa genera texto en Linux con cada GGUF y el mismo puente JNI. No mide calidad, rendimiento ni compatibilidad en un teléfono real.
 

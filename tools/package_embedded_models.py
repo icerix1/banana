@@ -18,6 +18,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 import full_experimental as full
+import specialists
 
 ROOT=Path(__file__).resolve().parents[1]
 CHUNK=512*1024*1024
@@ -64,7 +65,13 @@ def main():
                                       ('Notice.txt','Gemma-Terms.html','Gemma-Prohibited-Use.html')):
             p.error('Missing Gemma terms or notice')
         packs=[(ident,fname,sha,size) for ident,_,_,fname,sha,size in full.catalog()]
-        a.max_bytes=min(a.max_bytes or full.target(), full.target())
+        limit=full.target()
+        if specialists.enabled():
+            if not full.extended():
+                p.error('Specialists require the extended profile')
+            packs.extend((ident,fname,sha,size) for ident,_,_,fname,sha,size in specialists.assets())
+            limit=specialists.TARGET
+        a.max_bytes=min(a.max_bytes or limit,limit)
     else:
         source=(ROOT/'src/com/bananalab/lite/OfflineModels.java').read_text()
         packs=re.findall(r'new Pack\("([^"]+)","[^"]+","[^"]+","([^"]+)","([a-f0-9]{64})",(\d+)L\)',source)
@@ -73,64 +80,66 @@ def main():
     pkg=manifest.attrib['package'];version=manifest.attrib['{'+ANDROID+'}versionCode']
     for model,filename,sha,approx in packs:
         f=a.models/filename
-        full.verify(f,sha,approx)
+        if model in {r[0] for r in specialists.assets()}:
+            specialists.verify(f,sha,approx)
+        else:
+            full.verify(f,sha,approx)
     out=a.out.resolve()
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as directory:
         d=Path(directory)
         base=d/'base.apk';shutil.copyfile(a.base,base)
-        names=[base]
-        for model,filename,sha,approx in packs:
-            f=a.models/filename;size=f.stat().st_size
-            model_hash=hashlib.sha256()
-            with f.open('rb') as stream:
-                remaining=size;part=0
-                while remaining:
-                    name='config.banana_'+model+'_'+str(part)
-                    manifest_path=d/'split.xml';unsigned=d/'split-unsigned.apk';aligned=d/'split-aligned.apk'
-                    signed=d/(name+'.apk')
-                    manifest_path.write_text(
-                        '<manifest xmlns:android="'+ANDROID+'" package="'+pkg+
-                        '" split="'+name+'" android:versionCode="'+version+'">'+
-                        '<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35"/>'+
-                        '<application android:hasCode="false"/></manifest>')
-                    run(tools/'aapt2','link','-I',jar,'--manifest',manifest_path,'-o',unsigned)
-                    take=min(CHUNK,remaining)
-                    prefix='assets/embedded-models/'+model+'/'
-                    raw=d/'part.bin';packed=d/'part.bin.xz'
-                    with raw.open('wb') as dst:
-                        left=take
-                        while left:
-                            b=stream.read(min(left,1024*1024))
-                            if not b:raise EOFError(filename)
-                            model_hash.update(b);dst.write(b);left-=len(b)
-                    selected=raw;suffix=''
-                    if a.compress:
-                        with raw.open('rb') as src,lzma.open(packed,'wb',preset=4) as dst:
-                            shutil.copyfileobj(src,dst,1024*1024)
-                        if packed.stat().st_size<take:
-                            with lzma.open(packed,'rb') as check:
-                                h=hashlib.sha256()
-                                for block in iter(lambda:check.read(1024*1024),b''):h.update(block)
-                            if h.hexdigest()!=sha_file(raw):raise RuntimeError('XZ integrity check failed')
-                            selected=packed;suffix='.xz'
-                    with zipfile.ZipFile(unsigned,'a',compression=zipfile.ZIP_STORED,allowZip64=False) as z:
-                        if part==0:z.writestr(prefix+'index.txt',sha+'\n'+str(size)+'\n')
-                        z.write(selected,prefix+f'part{part:03d}.bin'+suffix)
-                    print(model,part,take,'->',selected.stat().st_size,flush=True)
-                    raw.unlink()
-                    packed.unlink(missing_ok=True)
-                    run(tools/'zipalign','-P','16','-f','4',unsigned,aligned)
-                    run(signer,'sign','--ks',a.keystore,'--ks-key-alias',a.alias,
-                        '--ks-pass','env:BANANA_SPLIT_KEYPASS','--key-pass','env:BANANA_SPLIT_KEYPASS',
-                        '--out',signed,aligned)
-                    if cert(signer,signed)!=baseline:raise RuntimeError('Split certificate differs from base APK')
-                    unsigned.unlink();aligned.unlink()
-                    names.append(signed);part+=1;remaining-=take
-                if stream.read(1) or model_hash.hexdigest()!=sha:raise RuntimeError('Model changed during build')
         tmp=d/'offline.apks'
         with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:
-            for apk in names:z.write(apk,apk.name)
+            z.write(base,base.name)
+            for model,filename,sha,approx in packs:
+                f=a.models/filename;size=f.stat().st_size
+                model_hash=hashlib.sha256()
+                with f.open('rb') as stream:
+                    remaining=size;part=0
+                    while remaining:
+                        name='config.banana_'+model+'_'+str(part)
+                        manifest_path=d/'split.xml';unsigned=d/'split-unsigned.apk';aligned=d/'split-aligned.apk'
+                        signed=d/(name+'.apk')
+                        manifest_path.write_text(
+                            '<manifest xmlns:android="'+ANDROID+'" package="'+pkg+
+                            '" split="'+name+'" android:versionCode="'+version+'">'+
+                            '<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35"/>'+
+                            '<application android:hasCode="false"/></manifest>')
+                        run(tools/'aapt2','link','-I',jar,'--manifest',manifest_path,'-o',unsigned)
+                        take=min(CHUNK,remaining)
+                        prefix='assets/embedded-models/'+model+'/'
+                        raw=d/'part.bin';packed=d/'part.bin.xz'
+                        with raw.open('wb') as dst:
+                            left=take
+                            while left:
+                                b=stream.read(min(left,1024*1024))
+                                if not b:raise EOFError(filename)
+                                model_hash.update(b);dst.write(b);left-=len(b)
+                        selected=raw;suffix=''
+                        if a.compress:
+                            with raw.open('rb') as src,lzma.open(packed,'wb',preset=4) as dst:
+                                shutil.copyfileobj(src,dst,1024*1024)
+                            if packed.stat().st_size<take:
+                                with lzma.open(packed,'rb') as check:
+                                    h=hashlib.sha256()
+                                    for block in iter(lambda:check.read(1024*1024),b''):h.update(block)
+                                if h.hexdigest()!=sha_file(raw):raise RuntimeError('XZ integrity check failed')
+                                selected=packed;suffix='.xz'
+                        with zipfile.ZipFile(unsigned,'a',compression=zipfile.ZIP_STORED,allowZip64=False) as split:
+                            if part==0:split.writestr(prefix+'index.txt',sha+'\n'+str(size)+'\n')
+                            split.write(selected,prefix+f'part{part:03d}.bin'+suffix)
+                        print(model,part,take,'->',selected.stat().st_size,flush=True)
+                        raw.unlink()
+                        packed.unlink(missing_ok=True)
+                        run(tools/'zipalign','-P','16','-f','4',unsigned,aligned)
+                        run(signer,'sign','--ks',a.keystore,'--ks-key-alias',a.alias,
+                            '--ks-pass','env:BANANA_SPLIT_KEYPASS','--key-pass','env:BANANA_SPLIT_KEYPASS',
+                            '--out',signed,aligned)
+                        if cert(signer,signed)!=baseline:raise RuntimeError('Split certificate differs from base APK')
+                        unsigned.unlink();aligned.unlink()
+                        z.write(signed,signed.name);signed.unlink();part+=1;remaining-=take
+                    if stream.read(1) or model_hash.hexdigest()!=sha:raise RuntimeError('Model changed during build')
             if a.notices:
                 for notice in sorted(a.notices.iterdir()):
                     if notice.is_file():z.write(notice,'licenses/'+notice.name)

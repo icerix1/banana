@@ -30,6 +30,11 @@ def enable():
         raise ValueError('Select a fresh extended profile first')
     assets()
     CAT.write_text(CAT.read_text().replace('static final boolean INCLUDED=false;', 'static final boolean INCLUDED=true;'))
+    # Keep test installations separate from the previous package and its local data.
+    manifest=full.ROOT/'AndroidManifest.xml'
+    src=manifest.read_text().replace('package="com.bananalab.lite"', 'package="com.bananalab.full12"')
+    src=src.replace('android:name=".', 'android:name="com.bananalab.lite.').replace('android:label="Banana"', 'android:label="Banana Full"')
+    manifest.write_text(src)
     if not enabled():
         raise ValueError('Failed to select the complete profile')
 

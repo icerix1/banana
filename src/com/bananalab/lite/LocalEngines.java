@@ -30,7 +30,7 @@ final class LocalEngines {
     "<end_of_turn>\n<start_of_turn>user\n"+clean(query)+"<end_of_turn>\n<start_of_turn>model\n";
  }
  private static final Pattern CALL=Pattern.compile(
-   "(?:<start_function_call>\\s*)?call:(calculate|recall|models)\\s*\\{\\s*\\}\\s*(?:<end_function_call>)?\\s*(?:<end_of_turn>)?");
+   "(?:<start_function_call>\\s*)?call:(calculate|recall|models)\\s*\\{\\s*(?:type:<escape>OBJECT<escape>\\s*)?\\}\\s*(?:<end_function_call>)?\\s*(?:<end_of_turn>)?");
  static String tool(String answer){
   Matcher m=CALL.matcher(answer.trim());
   return m.matches()?m.group(1):"";

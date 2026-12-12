@@ -37,13 +37,15 @@ public class LocalEngineCheck {
   String answer=LocalEngines.decoded(LocalEngines.infer(paths.get("vision"),paths.get("projector"),
       LocalEngines.bytes("What is the main color of this image?"),rgb,300,300));
   System.out.println("Vision: "+answer.substring(0,Math.min(96,answer.length())));
+  if(!answer.toLowerCase(Locale.ROOT).contains("red"))throw new AssertionError("Vision color mismatch");
   int calls=0;
+  String[] expected={"models","calculate","recall"};
   for(String q:new String[]{"List the installed AI models","Calculate 45 + 56","Buscá en mis recuerdos sobre mi juego"}){
    String text=LocalEngines.decoded(LocalEngines.infer(paths.get("function"),null,LocalEngines.bytes(LocalEngines.format(q)),null,0,0));
    System.out.println("FunctionGemma: "+text.substring(0,Math.min(150,text.length())));
-   if(!LocalEngines.tool(text).isEmpty())calls++;
+   if(!expected[calls++].equals(LocalEngines.tool(text)))throw new AssertionError("Wrong function: "+text);
   }
-  if(calls==0||!LocalEngines.tool("call:delete{}").isEmpty())throw new AssertionError("Invalid function selection");
+  if(calls!=3||!LocalEngines.tool("call:models{action:delete}").isEmpty()||!LocalEngines.tool("call:delete{}").isEmpty())throw new AssertionError("Invalid function selection");
   System.out.println("Four specialist engines checked");
  }
 }

@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 : "${ANDROID_JAR:?Ruta a android.jar API 35}"
 : "${ECJ_JAR:?Ruta a Eclipse ECJ 3.38.0}"
 if [ "${BUILD_OFFLINE_LLM:-0}" = 1 ]; then sh tools/build_offline_llm.sh; fi
+if [ "${BANANA_MEDIA:-OFF}" = ON ]; then sh tools/build_specialists.sh android; fi
 python3 tools/index_sources.py
 python3 tools/project_api.py
 python3 tools/java_corpus.py
@@ -15,9 +16,15 @@ java -jar "$ECJ_JAR" -8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d classes src
 python3 tools/app_api.py
 python3 tools/pack_assets.py assets out/assets-packed
 python3 tools/verify_packed_assets.py assets out/assets-packed
+set --
+if [ "${BANANA_MEDIA:-OFF}" = ON ]; then
+  cp "$BANANA_WEIGHTS/e5.vocab" out/assets-packed/e5.vocab
+  javac -source 8 -target 8 -encoding UTF-8 -cp out/ort/classes.jar -d classes native/assistants/E5Runtime.java
+  set -- out/ort/classes.jar
+fi
 "$ANDROID_TOOLS/aapt2" compile --dir res -o out/resources.zip
 "$ANDROID_TOOLS/aapt2" link -o out/base.apk -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A out/assets-packed -0 .xz out/resources.zip
-"$ANDROID_TOOLS/d8" --release --min-api 23 --lib "$ANDROID_JAR" --output out/dex classes/com/bananalab/lite/*.class tools/vendor/xz-1.9.jar
+"$ANDROID_TOOLS/d8" --release --min-api 23 --lib "$ANDROID_JAR" --output out/dex classes/com/bananalab/lite/*.class tools/vendor/xz-1.9.jar "$@"
 python3 - <<'PY'
 import shutil,zipfile
 shutil.copy('out/base.apk','out/joined.apk')

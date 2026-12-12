@@ -5,6 +5,17 @@ on:
     paths:
       - '.github/workflows/banana-full-experimental.yml'
       - 'tools/full_experimental.py'
+      - 'tools/*specialists*'
+      - 'tools/build_installer.sh'
+      - 'tools/build_offline_llm.sh'
+      - 'build.sh'
+      - 'installer/**'
+      - 'native/assistants/**'
+      - 'src/com/bananalab/lite/Local*.java'
+      - 'src/com/bananalab/lite/BananaActivity.java'
+      - 'src/com/bananalab/lite/FullExtras.java'
+      - 'tests/InstallerReadCheck.java'
+      - 'tests/LocalEngineCheck.java'
       - 'tools/package_embedded_models.py'
       - 'src/com/bananalab/lite/ExperimentalEdition.java'
       - 'src/com/bananalab/lite/Offline*.java'
@@ -18,8 +29,8 @@ on:
       profile:
         description: Full model set
         type: choice
-        options: [extended, compact]
-        default: extended
+        options: [complete, extended, compact]
+        default: complete
 
 permissions:
   contents: read
@@ -33,7 +44,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      PROFILE: ${{ inputs.profile || 'extended' }}
+      PROFILE: ${{ inputs.profile || 'complete' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +70,14 @@ jobs:
           fi
           python3 tools/full_experimental.py notices "$RUNNER_TEMP/banana-notices"
           python3 tools/full_experimental.py fetch "$RUNNER_TEMP/banana-weights"
+          if [ "$PROFILE" = complete ]; then
+            python3 tools/specialists.py enable
+            python3 tools/specialists.py notices "$RUNNER_TEMP/banana-notices"
+            python3 tools/specialists.py fetch "$RUNNER_TEMP/banana-weights"
+            echo 'BANANA_MEDIA=ON' >> "$GITHUB_ENV"
+            echo "BANANA_WEIGHTS=$RUNNER_TEMP/banana-weights" >> "$GITHUB_ENV"
+            sh tools/get_specialists.sh
+          fi
       - name: Install Android build tools
         shell: bash
         run: |
@@ -114,30 +133,41 @@ jobs:
         run: |
           cmake -S native/offline_llm -B out/host \
             -DLLAMA_CPP_DIR="$LLAMA_CPP_DIR" -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/out/host/lib"
+            -DBANANA_MEDIA="${BANANA_MEDIA:-OFF}" -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/out/host/lib"
           cmake --build out/host --target bananallm --parallel 4
           javac -encoding UTF-8 -cp "classes:$ANDROID_JAR" -d "$RUNNER_TEMP/check" tests/FullNativeCheck.java
           java -Djava.library.path="$PWD/out/host/lib" -cp "$RUNNER_TEMP/check:classes:$ANDROID_JAR" \
             com.bananalab.lite.FullNativeCheck "$RUNNER_TEMP/banana-weights" "$COUNT"
+          if [ "$PROFILE" = complete ]; then
+            sh tools/build_specialists.sh host
+            bash tools/test_specialists.sh
+          fi
       - name: Sign and validate the offline APK set
         env:
           BANANA_SPLIT_KEYPASS: android
         run: |
           set -euo pipefail
+          filename=Banana-Full-Experimental.apks
           args=(--max-bytes 5000000000)
+          if [ "$PROFILE" = complete ]; then
+            args=(--max-bytes 5500000000)
+            filename=Banana-Full-12.apks
+          fi
           if [ "$PROFILE" = compact ]; then args=(--compress --max-bytes 2500000000); fi
           mkdir -p out/full-experimental
           python3 tools/package_embedded_models.py \
             --base out/BananaLab-Lite.apk --models "$RUNNER_TEMP/banana-weights" \
-            --out out/full-experimental/Banana-Full-Experimental.apks \
+            --out "out/full-experimental/$filename" \
             --keystore out/ci-debug.p12 --alias androiddebugkey --experimental \
             "${args[@]}" --notices "$RUNNER_TEMP/banana-notices"
           cp "$RUNNER_TEMP/banana-weights/model-report.json" out/full-experimental/
+          if [ "$PROFILE" = complete ]; then bash tools/build_installer.sh; fi
           cd out/full-experimental
-          sha256sum Banana-Full-Experimental.apks > SHA256SUMS.txt
+          sha256sum "$filename" > SHA256SUMS.txt
+          if [ "$PROFILE" = complete ]; then sha256sum Instalar-Banana.apk >> SHA256SUMS.txt; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: Banana-Full-Experimental-${{ env.COUNT }}-modelos-ARM64
+          name: Banana-Full-Experimental-${{ env.PROFILE == 'complete' && '12' || env.COUNT }}-modelos-ARM64
           path: out/full-experimental/
           if-no-files-found: error
           compression-level: 0

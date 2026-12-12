@@ -20,9 +20,10 @@ public final class OfflineModelActivity extends Activity {
    if(EmbeddedModels.has(this,p))embedded++;
    weight+=p.bytes;
   }
+  if(FullExtras.INCLUDED)for(OfflineModels.Pack p:FullExtras.FILES)weight+=p.bytes;
   String variant=ExperimentalEdition.ENABLED?"Full Experimental · Built with Llama":"Hybrid";
   TextView intro=new TextView(this);
-  intro.setText("Banana · "+variant+"\n"+count+" modelos · "+
+  intro.setText("Banana · "+variant+"\n"+(FullExtras.INCLUDED?"12 modelos locales":count+" modelos de chat")+" · "+
     String.format(java.util.Locale.ROOT,"%.2f GB",weight/1e9)+" de pesos aprox.\n"+
     (embedded==count?"Todos vienen incluidos. No hace falta descargar archivos adicionales.":
      embedded+" incluidos. Podés descargar los que faltan o importar sus archivos GGUF.")+
@@ -31,8 +32,14 @@ public final class OfflineModelActivity extends Activity {
   box.addView(intro);
   if(ExperimentalEdition.EXTENDED){
    TextView terms=new TextView(this);
-   terms.setText("Gemma 3 está sujeto a los términos de Gemma y las restricciones de uso de su sección 3.2. Consultá Notice.txt y las condiciones incluidas en licenses/.");
+   terms.setText("Los modelos Gemma están sujetos a los términos de Gemma y las restricciones de uso de su sección 3.2. Consultá Notice.txt y las condiciones incluidas en licenses/.");
    box.addView(terms);
+  }
+  if(FullExtras.INCLUDED){
+   TextView more=new TextView(this);
+   more.setText("\nBanana Full · 8 modelos de chat y 4 especializados\n"+OfflineSkills.list(this)+
+       "\n\nAbrí IA local en el chat para dictar, analizar una foto, buscar recuerdos o usar herramientas.");
+   box.addView(more);
   }
   status=new TextView(this);status.setText(OfflineModels.available()?"Motor llama.cpp disponible":"Falta compilar el motor llama.cpp en esta APK.");box.addView(status);
   long missing=OfflineModels.missingBytes(this);
