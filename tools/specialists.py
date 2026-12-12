@@ -88,7 +88,7 @@ def notices(folder):
     for name,url in {
         'Whisper-MIT.txt':'https://raw.githubusercontent.com/openai/whisper/main/LICENSE',
         'whisper.cpp-MIT.txt':'https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.8.2/LICENSE',
-        'ONNXRuntime-MIT.txt':'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE',
+        'ONNXRuntime-MIT.txt':'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/LICENSE',
         'E5-MIT.txt':'https://raw.githubusercontent.com/microsoft/unilm/master/LICENSE',
         'llama.cpp-MIT.txt':'https://raw.githubusercontent.com/ggml-org/llama.cpp/b7229/LICENSE',
     }.items():

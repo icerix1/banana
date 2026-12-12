@@ -41,7 +41,7 @@ Java_com_bananalab_lite_LocalEngines_infer(JNIEnv* e,jclass,jbyteArray path,jbyt
         if(!ctx||!vocab)return nullptr;
         if(photo) {
             auto opt=mtmd_context_params_default();
-            opt.use_gpu=false;opt.n_threads=3;opt.warmup=false;
+            opt.use_gpu=false;opt.n_threads=3;opt.warmup=true; // b7229 allocates the graph workspace during warmup.
             std::unique_ptr<mtmd_context,decltype(&mtmd_free)> vision(
                 mtmd_init_from_file(str(e,projection).c_str(),model.get(),opt),mtmd_free);
             if(!vision||!mtmd_support_vision(vision.get()))return nullptr;
