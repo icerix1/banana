@@ -114,6 +114,10 @@ def check(folder):
     assert installed == expected, (installed, expected)
     print('Verified all', len(installed), 'installed APK paths')
     print('Free after installation', shell('df', '-h', '/data'))
+    # The chat works without granting the optional notifications permission.
+    if find(r'Allow Banana Full to send you notifications|Banana Full.*enviar.*notificaciones',
+            timeout=18, optional=True):
+        find(r"^Don.t allow$|^No permitir$|^Denegar$", tap=True)
     find('IA local', timeout=75, tap=True)
     find('Ver modelos y elegir modo de chat', tap=True)
     find(r'12 modelos\s+Disponibles en este dispositivo')
