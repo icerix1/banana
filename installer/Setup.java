@@ -39,12 +39,17 @@ public final class Setup extends Activity {
   line(box,"Este asistente solo acepta el paquete incluido en esta descarga. No necesita internet. Después podés desinstalar el asistente sin borrar Banana Full.",14,0xffb8c7da);
   progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
   progress.setMax(100);box.addView(progress,new LinearLayout.LayoutParams(-1,dp(20)));
-  state=line(box,"Reservá 7 GB libres después de extraer la descarga.",15,0xfff6cf66);
+  state=line(box,spaceAdvice(),15,0xfff6cf66);
   start=new Button(this);start.setAllCaps(false);start.setText("Elegir paquete e instalar");
   start.setOnClickListener(v->choose());box.addView(start,new LinearLayout.LayoutParams(-1,dp(56)));
   if(!Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a")){
    state.setText("Esta edición necesita Android ARM64.");start.setEnabled(false);
   }
+ }
+ private String spaceAdvice(){
+  long free=getFilesDir().getUsableSpace();
+  String available=String.format(java.util.Locale.ROOT,"%.1f",free/1e9).replace('.',',');
+  return "Espacio interno libre · "+available+" GB. Recomendamos 15 GB libres después de extraer el ZIP. Android necesita espacio temporal mientras instala.";
  }
  private boolean allowed(){return Build.VERSION.SDK_INT<26||getPackageManager().canRequestPackageInstalls();}
  private void choose(){

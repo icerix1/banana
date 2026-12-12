@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/banana-install-check.yml'
       - 'tests/InstallCheck.py'
+      - 'installer/**'
+      - 'tools/build_installer.sh'
   workflow_dispatch:
     inputs:
       run_id:
@@ -31,6 +33,8 @@ jobs:
         run: |
           build="$REQUESTED_RUN"
           if [ -z "$build" ]; then
+            # Prefer the build on this push when installer code changed.
+            sleep 12
             build=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$GITHUB_REF_NAME&per_page=60" \
               --jq '[.workflow_runs[] | select(.path==".github/workflows/banana-full-experimental.yml")][0].id')
           fi

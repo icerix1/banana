@@ -18,7 +18,7 @@ public final class Result extends BroadcastReceiver {
   boolean ok=status==PackageInstaller.STATUS_SUCCESS;
   String text=ok?"Banana Full y las 12 IA se instalaron juntas.":
     status==PackageInstaller.STATUS_FAILURE_ABORTED?"Instalación cancelada.":
-    status==PackageInstaller.STATUS_FAILURE_STORAGE?"No hay espacio suficiente para instalar.":
+    status==PackageInstaller.STATUS_FAILURE_STORAGE?"No hay espacio suficiente para instalar. Liberá espacio en el almacenamiento interno y volvé a elegir el paquete.":
     "Android no completó la instalación. "+result.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
   if(ui!=null)ui.done(text,ok);else Toast.makeText(context,text,Toast.LENGTH_LONG).show();
  }

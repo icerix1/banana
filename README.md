@@ -4,9 +4,9 @@
 
 El perfil predeterminado de **Banana Full Experimental** incluye los ocho modelos de chat de la tabla de abajo y cuatro especialistas. El límite de esta edición es de 5,5 GB. El instalador y todos los modelos vienen en la misma descarga.
 
-1. Descargá el artefacto **Banana-Full-Experimental-12-modelos-ARM64** de GitHub Actions. Reservá unos 18 GB libres para descargar, extraer e instalar.
-2. Extraé el ZIP una sola vez. Instalá y abrí **Instalar-Banana.apk** en el teléfono.
-3. Tocá **Elegir paquete e instalar** y seleccioná **Banana-Full-12.apks** entero. Mantené el asistente abierto y confirmá la instalación de Banana Full en Android.
+1. Descargá el artefacto **Banana-Full-Experimental-12-modelos-ARM64** de GitHub Actions. Recomendamos unos 26 GB libres al empezar si conservás el ZIP durante la instalación.
+2. Extraé el ZIP una sola vez. Dejá unos 15 GB libres en el almacenamiento interno para la instalación y sus archivos temporales. Instalá y abrí **Instalar-Banana.apk** en el teléfono.
+3. Tocá **Elegir paquete e instalar**. Si Android lo pide, habilitá **Permitir desde esta fuente** para el asistente y volvé atrás. Seleccioná **Banana-Full-12.apks** entero. Mantené el asistente abierto y confirmá la instalación de Banana Full en Android.
 4. Abrí **Banana Full**. Podés quitar el asistente, revocar su permiso de instalación y borrar los archivos descargados cuando hayas comprobado la instalación.
 
 El asistente acepta únicamente las partes de su compilación y comprueba sus SHA-256 antes de confirmar la sesión de Android. Esta edición de prueba tiene su propio identificador, `com.bananalab.full12`. La edición previa y sus conversaciones quedan separadas. El archivo `LEEME.txt` también explica cómo instalar por USB.
