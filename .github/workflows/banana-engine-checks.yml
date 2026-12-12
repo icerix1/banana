@@ -1,0 +1,56 @@
+name: Banana offline audio, vision, memory and tools
+on:
+  push:
+    branches: [feature/external-model]
+    paths:
+      - '.github/workflows/banana-engine-checks.yml'
+      - 'native/assistants/**'
+      - 'tools/specialists.py'
+      - 'tools/get_specialists.sh'
+      - 'tools/test_specialists.sh'
+      - 'tools/build_specialists.sh'
+      - 'tests/LocalEngineCheck.java'
+      - 'src/com/bananalab/lite/LocalEngines.java'
+      - 'src/com/bananalab/lite/FullExtras.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: banana-specialists-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            src
+            tests
+            native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download and verify the four extra models
+        run: |
+          python3 tools/specialists.py fetch "$RUNNER_TEMP/models"
+          echo "BANANA_WEIGHTS=$RUNNER_TEMP/models" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/terms"
+          python3 tools/specialists.py notices "$RUNNER_TEMP/terms"
+      - name: Prepare engines
+        run: |
+          sh tools/get_specialists.sh
+          git clone --depth 1 --branch b7229 https://github.com/ggml-org/llama.cpp.git "$RUNNER_TEMP/llama"
+          test "$(git -C "$RUNNER_TEMP/llama" rev-parse HEAD)" = 682e6658bb8de53f56bfbf16efee98697db1b21f
+      - name: Compile JNI
+        run: |
+          cmake -S native/assistants -B out/host -DLLAMA_CPP_DIR="$RUNNER_TEMP/llama" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/out/host/lib"
+          cmake --build out/host --target bananallm --parallel 4
+          sh tools/build_specialists.sh host
+      - name: Exercise audio, vector search, RGB input and function calls
+        run: bash tools/test_specialists.sh
