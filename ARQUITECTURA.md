@@ -1,3 +1,19 @@
+# 0.98 — Modelos abiertos en el teléfono
+
+Reemplaza a los Transformers propios de conversación y lectura. Lo que sigue más abajo sobre `BananaTransformer`, `TransformerBrain`, `Lector*`, `Narrador`, `Lengua`, `ReadingTraining`, `ChatBank`, `MobileKnowledge` y su entrenamiento describe código que ya no existe.
+
+| Pieza | Qué hace |
+|---|---|
+| `native/llm.cpp` → `libbananallm.so` | JNI sobre llama.cpp + mtmd + common (enlazados estáticamente). Abre un GGUF (y su proyector de visión), aplica la plantilla de chat del propio modelo (Jinja), reutiliza el prefijo ya evaluado entre turnos, muestrea y devuelve el texto por pedazos UTF-8 completos. `libbananallm82.so` es lo mismo para ARMv8.2 (dotprod + fp16). Sólo arm64 y x86_64, Android 9+. |
+| `Llm` | Métodos nativos, elección de la variante por `/proc/cpuinfo`, autoprueba al cargar (`Llm.ready`, `Llm.state`). |
+| `Modelos` | Catálogo (dirección, tamaño, SHA-256, memoria sugerida), qué está instalado, cuál responde (`active`, `seeing`, `suggested`) y los pedidos por chat. |
+| `Descarga` + `ModelService` | Descarga reanudable (`.part` + `Range`), verificación SHA-256 antes de renombrar, servicio en primer plano con aviso y pausa. |
+| `Cerebro` | Único punto por el que se le pregunta a un modelo: `chat`, `grounded` (sólo con pasajes dados; devuelve null si el modelo contesta `NO_ESTA`), `summary`, `look` (imagen). Recorta al contexto, quita `<think>`, permite detener. `Cerebro.fake` reemplaza al modelo en las pruebas host. |
+
+Orden de respuesta (`MobileCore.run` → `BananaEngine.raw`): pedidos y herramientas exactas → oración literal de lo guardado (`ReadingKnowledge`) → modelo sobre pasajes guardados (`KnowledgeNotebook.grounded`, `Cerebro.passages`/`cited`) → búsqueda web leída por el modelo (`BananaEngine.researched`) → conversación libre (`Cerebro.chat`, modo `modelo`). Sin modelo: `Cerebro.missing`.
+
+Compilar lo nativo: `LLAMA_DIR=… NDK_DIR=… sh tools/native_build.sh`. Prueba host: `Stage106ModelsCheck` (con `-Dbanana.llm`, `-Dbanana.model` y `-Dbanana.eye` pregunta además a un modelo real).
+
 # Banana 0.97: `Spell` (Hunspell) y `Syntax`/`Codigo` (Tree-sitter), nativos
 
 - `native/spell.cpp` → `libbananaspell.so`: JNI mínimo sobre Hunspell 1.7.2 sin modificar (`open(aff,dic)`, `check`, `suggest`, `close`; palabras como bytes UTF-8, máx. 200; excepciones atrapadas). Enlazado estático con libc++.

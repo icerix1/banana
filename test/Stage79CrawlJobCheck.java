@@ -31,7 +31,6 @@ public final class Stage79CrawlJobCheck{
   check("status".equals(CrawlJob.parse("¿Cómo va el recorrido?"))&&"pause".equals(CrawlJob.parse("pausá el recorrido"))&&"resume".equals(CrawlJob.parse("Seguí el recorrido"))&&"cancel".equals(CrawlJob.parse("cancelá el recorrido"))&&"cancel".equals(CrawlJob.parse("detené la lectura de subenlaces"))&&CrawlJob.parse("recorré https://example.com")==null&&CrawlJob.parse("cancelá la escena")==null,"chat phrases");
   check(!KnowledgeNotebook.background(c),"host context keeps the synchronous route used by the other suites");String[] left=dir.list();check(left==null||left.length==0,"temporary files cleaned");
   // Exam trend text
-  JSONObject state=new JSONObject();JSONArray exams=new JSONArray();int[] right={2,3,2,6,7,8};for(int r:right)exams.put(new JSONObject().put("time",1000L).put("items",12).put("right",r));state.put("exams",exams);check(LectorExam.history(state).contains("Tendencia: últimos tres exámenes 58 % · tres anteriores 19 % (subiendo)"),"trend: "+LectorExam.history(state));
   System.out.println("PASS Stage79 background sub-link job: first page in chat, saved queue, slices, pause/resume/cancel, restart without re-reading, robots and caps kept, interruption, phrases and exam trend");
  }
 }

@@ -5,6 +5,8 @@ import java.io.*;import java.util.*;
  *  cell is recognised by a small own network (Ojo 1). It reads only that kind of text, and it makes mistakes: what it reads is a
  *  draft that still has to pass the compiler. */
 final class CodeEye{
+ static final int THREADS=Math.max(1,Math.min(4,Runtime.getRuntime().availableProcessors()-1));private static java.util.concurrent.ExecutorService workers;
+ static synchronized java.util.concurrent.ExecutorService workers(){if(workers==null)workers=java.util.concurrent.Executors.newFixedThreadPool(THREADS,new java.util.concurrent.ThreadFactory(){public Thread newThread(Runnable r){Thread t=new Thread(r,"banana-ojo");t.setDaemon(true);t.setPriority(Thread.NORM_PRIORITY-1);return t;}});return workers;}
  static final int W=48,H=24;
  static final class Net{String chars;float[] c1w,c1b,c2w,c2b,c3w,c3b,f1w,f1b,f2w,f2b;int classes,a=8,b=16,c=32,hidden=96;CodeGrams grams;}
  static float[] floats(DataInputStream in,int n)throws IOException{float[] a=new float[n];for(int i=0;i<n;i++){a[i]=in.readFloat();if(Float.isNaN(a[i])||Float.isInfinite(a[i]))throw new IOException("Pesos del ojo inválidos");}return a;}
@@ -41,7 +43,7 @@ final class CodeEye{
  /** Every line of the grid as text. A cell without ink is a space; the others are recognised, keeping their few likeliest characters so that look-alikes can be settled by the words of code (see CodeWords). */
  static List<Line> read(final Net net,final int[] gray,final int w,final int h,final Grid g){List<CodeWords.Cell[]> all=new ArrayList<>();List<java.util.concurrent.Callable<CodeWords.Cell[]>> rows=new ArrayList<>();for(int r=0;r<g.rows;r++){final float y=g.y0+r*g.height;if(y<-g.height*.3f||y+g.height>h+g.height*.3f)continue;rows.add(new java.util.concurrent.Callable<CodeWords.Cell[]>(){public CodeWords.Cell[] call(){return row(net,gray,w,h,g,y);}});}
   /* Lines are independent of each other: they are read several at a time, one core left for the rest of the app. */
-  try{if(Lector.THREADS<=1||rows.size()<2)for(java.util.concurrent.Callable<CodeWords.Cell[]> row:rows)all.add(row.call());else for(java.util.concurrent.Future<CodeWords.Cell[]> f:Lector.judges().invokeAll(rows))all.add(f.get());}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IllegalStateException("Lectura de la imagen interrumpida");}catch(Exception e){throw new IllegalStateException("Lectura de la imagen fallida: "+e);}
+  try{if(THREADS<=1||rows.size()<2)for(java.util.concurrent.Callable<CodeWords.Cell[]> row:rows)all.add(row.call());else for(java.util.concurrent.Future<CodeWords.Cell[]> f:workers().invokeAll(rows))all.add(f.get());}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IllegalStateException("Lectura de la imagen interrumpida");}catch(Exception e){throw new IllegalStateException("Lectura de la imagen fallida: "+e);}
 
   if(net.grams!=null)for(CodeWords.Cell[] line:all)net.grams.decode(line,GRAMS_WEIGHT,8);CodeWords.repair(all);List<Line> out=new ArrayList<>();for(CodeWords.Cell[] line:all){StringBuilder text=new StringBuilder();double sum=0;int letters=0;for(CodeWords.Cell c:line){text.append(c.chosen);if(c.chars.length>0){sum+=Math.max(c.probs[0],c.of(c.chosen));letters++;}}out.add(new Line(text.toString().replaceAll("\\s+$",""),letters==0?0:sum/letters,letters));}return out;}
  /** The lines read with enough certainty, with their indentation, leaving out the empty margin common to all. Null when nothing was readable. */

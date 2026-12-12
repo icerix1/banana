@@ -15,14 +15,8 @@ public final class Stage99FastCheck {
   // Wrong shapes are refused and nothing is written
   float[] y={1,2,3};check(Fast.linear(new float[2],new float[3][3],y)<0&&Fast.linear(new float[2],new float[][]{{1,1,1},{1,1}},y)<0&&Fast.linear(new float[2],new float[][]{{1,1,1},null},y)<0&&y[0]==1&&y[1]==2&&y[2]==3,"wrong shapes refused, output untouched");
   try{Fast.linear(null,new float[1][1],y);checks++;}catch(Throwable e){throw new AssertionError("null must be an error code, not a crash: "+e);}
-  // The whole model gives the same answer with and without it
-  Packed.reset();Packed.source=new Packed.Source(){public InputStream open(String p)throws IOException{return new FileInputStream(r+"/assets/"+p);}};BananaTransformer model;try(InputStream in=new FileInputStream(r+"/assets/lengua1/lengua1.bin")){model=BananaTransformer.container(in);}
-  List<Integer> tokens=model.encode("el sol sale por el este y se pone por el oeste todos los dias",40);check(tokens.size()>8,"a sentence to read");float[][] both=new float[2][];long[] time=new long[2];
-  for(int pass=0;pass<4;pass++){int k=pass%2;BananaTransformer.fast=k==1;long start=System.nanoTime();BananaTransformer.Session s=model.session();float[] logits=null;for(int t:tokens)logits=s.step(t);time[k]=System.nanoTime()-start;both[k]=logits;}
-  BananaTransformer.fast=Fast.ready;float worst=0;int best0=0,best1=0;for(int i=0;i<both[0].length;i++){worst=Math.max(worst,Math.abs(both[0][i]-both[1][i]));if(both[0][i]>both[0][best0])best0=i;if(both[1][i]>both[1][best1])best1=i;}check(worst<1e-3f&&best0==best1,"the model predicts the same with native sums: largest difference "+worst);
   // The installer carries the four builds, and they are what they say
   int[][] machines={{183,2},{40,1},{62,2},{3,1}};String[] abis={"arm64-v8a","armeabi-v7a","x86_64","x86"};try(ZipFile apk=new ZipFile(root.resolve("out/BananaLab-Lite.apk").toFile())){for(int i=0;i<abis.length;i++){ZipEntry e=apk.getEntry("lib/"+abis[i]+"/libbananafast.so");check(e!=null,"in the installer: "+abis[i]);byte[] so;try(InputStream in=apk.getInputStream(e)){so=in.readAllBytes();}check(Arrays.equals(so,Files.readAllBytes(root.resolve("native/lib/"+abis[i]+"/libbananafast.so"))),"same bytes as the repository: "+abis[i]);check(so[0]==0x7f&&so[1]=='E'&&so[2]=='L'&&so[3]=='F'&&so[4]==machines[i][1]&&((so[18]&255)|(so[19]&255)<<8)==machines[i][0],"built for "+abis[i]);check(new String(so,"ISO-8859-1").contains("Java_com_bananalab_lite_Fast_linear"),"exports the function: "+abis[i]);check(so.length<40000,"small: "+so.length);}}
-  String source=new String(Files.readAllBytes(root.resolve("src/com/bananalab/lite/BananaTransformer.java")),"UTF-8");check(source.contains("Fast.linear(x,w,y)==0)return y;for(int i=0;i<x.length;i++)"),"the Java loop stays as the fallback");
-  Packed.source=null;Packed.reset();System.out.println("Stage99FastCheck OK ("+checks+" checks; "+compared+" sums compared; this machine: Java "+time[0]/1000000+" ms, native "+time[1]/1000000+" ms for "+tokens.size()+" tokens)");
+  Packed.source=null;Packed.reset();System.out.println("Stage99FastCheck OK ("+checks+" checks; "+compared+" sums compared)");
  }
 }

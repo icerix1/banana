@@ -1,10 +1,10 @@
 package com.bananalab.lite;
 import android.content.*;import java.io.*;import java.util.*;import org.json.*;
-/** Verified own-model checkpoints, pointers and rollback. Weights never execute code. */
+/** Verified pixel-model checkpoints, pointers and rollback. Weights never execute code. */
 final class ModelDepot{
- static final String CHAT="chat34/chat34.bin",PIXEL="pixel-v2/character21.bin",READER="lector3/lector4.bin";static int limit(String kind){return kind.startsWith("reader")?96000000:8000000;}
+ static final String PIXEL="pixel-v2/character21.bin";static int limit(String kind){return 8000000;}
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("banana-model-training",0);}
- static String asset(String kind){if(kind.equals("chat"))return CHAT;if(kind.equals("pixel"))return PIXEL;if(kind.equals("reader"))return READER;throw new IllegalArgumentException("Modelo desconocido.");}
+ static String asset(String kind){if(kind.equals("pixel"))return PIXEL;throw new IllegalArgumentException("Modelo desconocido.");}
  static JSONObject row(Context c,String kind)throws Exception{return new JSONObject(prefs(c).getString(kind,"{}"));}
  static File verified(Context c,String kind)throws Exception{JSONObject row=row(c,kind);if(!row.has("path"))return null;File f=new File(row.getString("path"));if(!f.getCanonicalPath().startsWith(c.getDir("model-training",0).getCanonicalPath()+File.separator)||f.canWrite()||!ProjectRuntime.digest(f).equals(row.getString("sha256")))throw new IOException("El checkpoint cambió.");return f;}
  static InputStream open(Context c,String kind)throws Exception{File file=verified(c,kind);return file==null?Packed.open(c,asset(kind)):new FileInputStream(file);}
@@ -20,5 +20,5 @@ final class ModelDepot{
  static JSONObject report(Context c,String kind)throws Exception{if(active(c,kind))return row(c,kind).getJSONObject("report");JSONObject all=embedded(c).getJSONObject("models");return all.has(kind)?all.getJSONObject(kind).getJSONObject("report"):null;}
  static JSONArray preview(Context c,String kind)throws Exception{if(active(c,kind))return row(c,kind).optJSONArray("preview");JSONObject models=embedded(c).getJSONObject("models");return models.has(kind)?models.getJSONObject(kind).optJSONArray("preview"):null;}
  static boolean tuned(Context c,String kind)throws Exception{JSONObject report=report(c,kind);return report!=null&&report.has("type")&&report.optBoolean("accepted",false);}
- static Map<String,byte[]> baked(Context c)throws Exception{Map<String,byte[]> out=new LinkedHashMap<>();JSONObject meta=embedded(c),models=meta.getJSONObject("models");for(String kind:new String[]{"chat","pixel","reader"}){File f=verified(c,kind);if(f!=null)try(InputStream in=new FileInputStream(f)){out.put("assets/"+asset(kind),OnDeviceJava.bytes(in,limit(kind)));models.put(kind,new JSONObject().put("sha256",row(c,kind).getString("sha256")).put("report",row(c,kind).getJSONObject("report")));JSONArray preview=preview(c,kind);if(preview!=null)models.getJSONObject(kind).put("preview",preview);}}if(models.length()>0)out.put("assets/training/baked-models.json",meta.toString().getBytes("UTF-8"));return out;}
+ static Map<String,byte[]> baked(Context c)throws Exception{Map<String,byte[]> out=new LinkedHashMap<>();JSONObject meta=embedded(c),models=meta.getJSONObject("models");for(String kind:new String[]{"pixel"}){File f=verified(c,kind);if(f!=null)try(InputStream in=new FileInputStream(f)){out.put("assets/"+asset(kind),OnDeviceJava.bytes(in,limit(kind)));models.put(kind,new JSONObject().put("sha256",row(c,kind).getString("sha256")).put("report",row(c,kind).getJSONObject("report")));JSONArray preview=preview(c,kind);if(preview!=null)models.getJSONObject(kind).put("preview",preview);}}if(models.length()>0)out.put("assets/training/baked-models.json",meta.toString().getBytes("UTF-8"));return out;}
 }

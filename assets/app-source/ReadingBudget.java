@@ -1,6 +1,6 @@
 package com.bananalab.lite;
 import android.content.*;import android.app.*;import android.os.*;
-final class ReadingBudget implements ReadingWeights.Governor{
+final class ReadingBudget{
  static final class Paused extends Exception{Paused(String reason){super(reason);}}
  final Context context;final long deadline;final boolean background;long checked;ReadingBudget(Context c,int seconds){this(c,seconds,false);}ReadingBudget(Context c,int seconds,boolean bg){context=c;background=bg;deadline=System.nanoTime()+seconds*1000000000L;}
  static String reason(long free,int thermal,int temperature,boolean low){if(low||free<33554432L)return "memoria disponible insuficiente";if(thermal>=3||temperature>=430)return "temperatura elevada";return "";}

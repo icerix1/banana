@@ -1,3 +1,40 @@
+BANANA 0.98 — MODELOS ABIERTOS EN EL TELÉFONO
+
+Cambio grande, pedido por el dueño del proyecto: Banana deja de conversar y de leer con sus modelos propios chicos (Chat 3.4, Lector 4, Narrador 2, Lengua 1, núcleo móvil 1) y pasa a usar modelos de lenguaje abiertos, mucho más capaces, que se descargan una vez y después corren dentro del teléfono, sin conexión. Los modelos propios de conversación y su entrenamiento en el dispositivo se quitaron del todo.
+
+QUÉ MODELOS HAY («modelos» en el chat, o Menú → Modelos de lenguaje)
+- Qwen 3.5 0.8B (0,7 GB): el más liviano; anda en casi cualquier teléfono, se equivoca seguido. Mira imágenes.
+- Qwen 3.5 2B (1,9 GB): para teléfonos de 6 GB. Mira imágenes.
+- Qwen 3.5 4B (3,4 GB): el recomendado para teléfonos de 8 GB o más. Mira imágenes.
+- Gemma 4 E2B (3,4 GB) y Gemma 4 E4B (5,2 GB, pide 12 GB): de Google. Miran imágenes.
+- Qwen 2.5 Coder 1.5B (1,1 GB) y 7B (4,7 GB, pide 12 GB): especialistas en código; si hay uno descargado, las preguntas de programación van a él.
+Todos tienen licencia Apache-2.0 y se bajan de Hugging Face. No vienen dentro del instalador.
+
+CÓMO SE USA
+- «descargá Qwen 3.5 4B» (o el botón Descargar). Espera Wi-Fi salvo que digas «… con datos». La descarga sigue con la app cerrada, muestra un aviso con el avance y un botón para pausar; si se corta, continúa desde donde quedó. Cada archivo se compara con su huella SHA-256 publicada antes de usarse: uno dañado o distinto se borra.
+- «usá Gemma 4 E2B», «usá Qwen 2.5 Coder 1.5B para código», «borrá el modelo …», «estado de la descarga», «cancelá la descarga», «liberá memoria».
+- Sin ningún modelo descargado Banana NO conversa: lo dice y te indica cuál bajar. Siguen andando las escenas, el cálculo, las fechas, las unidades, la ortografía, el diccionario, lo guardado (respuesta literal) y la búsqueda.
+
+QUÉ CAMBIA AL RESPONDER
+1) Pedidos directos y herramientas exactas (escenas, cuentas, fechas, ortografía, código Java…): igual que antes, sin modelo.
+2) Lo que guardaste («aprendé: …», archivos, páginas): si hay una oración que responde tal cual, la cito como antes. Si no, el modelo LEE los pasajes guardados que tienen que ver y responde sólo con eso, marcando de cuál sale cada dato ([1], [2]) y listándolos al pie. Si los textos no alcanzan, no inventa: sigue al paso siguiente.
+3) Internet: la búsqueda es la de siempre; ahora el modelo lee lo encontrado y redacta la respuesta con las fuentes consultadas al pie. Sin conexión responde de memoria y avisa que puede estar mal o desactualizado.
+4) Conversación libre: responde el modelo, con los últimos 12 intercambios como contexto y tus notas relacionadas.
+Mientras escribe, la línea de estado muestra el texto; tocándola se detiene la respuesta.
+
+IMÁGENES
+- «mirá esta imagen», «describí esta foto», «leé esta imagen: ¿qué dice el cartel?», «traducí esta imagen»: elegís la imagen y el modelo con visión responde lo que ve. Se achica a 1024 px de lado.
+- El lector propio de letras de código (Ojo 2) sigue para «leé el código de esta imagen», videos y «mirar con vos».
+- Dibujar sigue siendo cosa de los modelos propios de pixel art; estos modelos no generan imágenes.
+
+LÍMITES, DICHOS CLARO
+- Estos modelos son mucho mejores que los anteriores, pero siguen siendo chicos: se equivocan, sobre todo en cuentas, fechas y datos puntuales. Por eso las herramientas exactas responden primero y las respuestas con fuentes las muestran.
+- Velocidad: depende del teléfono. No la medí en ningún teléfono; por el tamaño, calculo que en uno moderno de 8 GB Qwen 3.5 4B escribe unas pocas palabras por segundo. Los teléfonos viejos o de poca memoria conviene que usen el 0.8B o el 2B. La primera respuesta tarda más porque abre el modelo.
+- Hace falta Android 9 o posterior y un teléfono de 64 bits. En los demás, la app anda pero sin conversación («modelos» dice el motivo).
+- Ya no hay «entrená chat», exámenes del lector, ni ajuste automático de la lectura: los modelos descargados quedan tal como se publicaron. Para que sepa algo nuevo, guardáselo («aprendé: …») o que lo busque. El aprendizaje continuo ahora sólo lee páginas hacia la biblioteca y practica ejemplos de Java.
+- El ajuste del modelo de dibujo («entrena pixel») sigue como antes.
+- ESTA VERSIÓN NO SE PROBÓ EN UN TELÉFONO. El motor se probó en una computadora con Qwen 3.5 0.8B real (texto e imagen); en Android sólo se compiló. Ver VALIDACION-0.98.md.
+
 BANANA 0.97 — ORTOGRAFÍA COMPLETA (HUNSPELL) Y LECTOR DE CÓDIGO (TREE-SITTER)
 
 Cuarta y última tanda de bibliotecas. Estas dos están escritas en C y C++, así que van compiladas para el procesador del teléfono (como el acelerador de la 0.93). Ninguna es un modelo: son programas con reglas y diccionarios escritos por personas.

@@ -3,6 +3,7 @@ import android.content.Context;
 import org.json.*;
 import java.util.*;import java.util.regex.*;
 final class BananaChat {
+ static final String UNKNOWN="Quiero entenderte mejor.";
  static final class Reply{final String text,topic;Reply(String t,String p){text=t;topic=p;}}
  private static ChatMind mind;
  private static synchronized ChatMind load(Context context)throws Exception{OwnBrain.load(context);if(mind==null)mind=new ChatMind(Packed.open(context,"language/chat.bin"),Packed.open(context,"language/chat-labels.txt"));return mind;}
@@ -23,7 +24,7 @@ final class BananaChat {
   if(intent.name.equals("HELLO")&&intent.confidence>.6f&&topic.isEmpty())return new Reply("¡Hola! Soy Banana. Podemos hablar de animales, personas, lugares y otros temas. ¿Que queres saber?",previous);
   if(intent.name.equals("THANKS")&&intent.confidence>.6f)return new Reply("¡De nada! Si queres, seguimos con ese tema.",previous);
   if(intent.name.equals("GOODBYE")&&intent.confidence>.6f)return new Reply("¡Nos vemos! La conversacion queda guardada en este dispositivo.",previous);
-  if(intent.name.equals("IDENTITY")&&intent.confidence>.6f)return new Reply("Soy Banana, nuestro modelo experimental propio. Mis pesos se entrenaron desde cero. Uso modulos neuronales pequenos, memoria y respuestas programadas; todavia no soy un asistente general ni puedo responder cualquier pregunta.",previous);
+  if(intent.name.equals("IDENTITY")&&intent.confidence>.6f)return new Reply("Soy Banana. Converso y leo con un modelo abierto que se descarga una vez y corre en este teléfono; ahora no hay ninguno descargado (escribí «modelos»). Las cuentas, fechas, ortografía, lo guardado y las escenas en pixel art son herramientas propias que funcionan igual.",previous);
   if(intent.name.equals("HELP")&&intent.confidence>.6f)return new Reply("Podes preguntarme ‘¿que es un ajolote?’ o ‘¿como se ve un elefante?’. Consulto fuentes cuando hace falta y recuerdo el ultimo tema. Para crear una escena, describila en esta misma conversación. Todavia no puedo razonar ni conversar sobre cualquier asunto.",previous);
   if(intent.name.equals("MEMORY")&&intent.confidence>.6f){int count=WebMemory.count(context),examples=context.getSharedPreferences("semilla-stats",0).getInt("examples",0);return new Reply("Tengo "+count+" entradas de referencias guardadas y "+examples+" ejemplos de ajuste local de palabras. Podes ver o borrar las referencias en Memoria. Leer una pagina no significa que todo su contenido sea correcto ni que lo haya aprendido por completo.",previous);}
   if(intent.name.equals("ANIMATION")&&intent.confidence>.6f)return new Reply("Para dibujar y animar, escribí en esta conversación: ‘una banana baila mientras entra el pepino’. El resultado aparece acá y podés guardarlo como MP4.",previous);

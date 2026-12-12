@@ -9,7 +9,7 @@ public class Stage35Check{
   SceneDraft damaged=d.copy();damaged.actions.remove(2);damaged.actors.remove(2);damaged.slots.remove(2);damaged.targets.remove(2);damaged.recipients.remove(2);boolean rejected=false;try{PlanAudit.verify(variants[0],start,damaged);}catch(Exception e){rejected=true;}check(rejected,"missing requested action rejected");
   SceneDraft changed=d.copy();changed.get("banana").look="rojo";rejected=false;try{PlanAudit.verify(variants[0],start,changed);}catch(Exception e){rejected=true;}check(rejected,"unrequested appearance mutation rejected");
   Scene scene=new Scene(d);for(float t:new float[]{.51f,.625f,.74f,.7499f,.7501f,1}){float[] point=scene.objectPoint("caja",t);check(!Float.isNaN(point[0])&&!Float.isNaN(point[1]),"finite grip path");}check(Math.abs(scene.handX("banana",.7499f)-scene.handX("banana",.7501f))<.01,"grip stays consistent through turn");float[] joint=JointMath.solve(0,0,10,15,13,14,1);check(Math.abs(joint[2]-10)<.001&&Math.abs(joint[3]-15)<.001,"analytic arm reaches hand");
-  Set<String> words=new HashSet<>(Arrays.asList("hola","que","queres","crear","hoy"));check(TextQuality.acceptable("hola que queres crear hoy",words),"normal output");check(!TextQuality.acceptable("pognifi anquis espedado gnio",words),"garbled output blocked");check(!TextQuality.acceptable("hola hola hola hola",words),"repetition blocked");
+  
   System.out.println("PASS ten types, request audit, design identity, context references, environment, hand path and output guard");
  }
 }

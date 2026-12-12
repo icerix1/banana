@@ -1,3 +1,15 @@
+Banana 0.98 — CAMBIO DE PRINCIPIO (12/12/2026)
+
+Por decisión del dueño del proyecto, Banana deja de sostener que «el único modelo es el propio». Desde esta versión la conversación, la lectura de textos guardados y de páginas, y la mirada de imágenes las hacen MODELOS DE TERCEROS, preentrenados, que la persona descarga y que corren en el teléfono:
+- Qwen 3.5 0.8B, 2B y 4B y Qwen 2.5 Coder 1.5B y 7B (Alibaba Cloud, Apache-2.0), en formato GGUF publicado por ggml-org, unsloth y Qwen en Hugging Face.
+- Gemma 4 E2B y E4B (Google, Apache-2.0), en GGUF publicado por ggml-org.
+Direcciones exactas, tamaños y SHA-256 de cada archivo: src/com/bananalab/lite/Modelos.java. No se distribuyen con la app ni están en el repositorio; la app los baja de huggingface.co a pedido y verifica la huella. No se reentrenan ni se ajustan en el teléfono.
+El motor que los ejecuta es llama.cpp (MIT, commit 5b65817405ba90eb27bc3cea37b6ac96aa0f84a1) con sus bibliotecas mtmd y common y lo que traen dentro (carpeta vendor/ de ese commit: nlohmann/json MIT, cpp-httplib MIT, miniaudio dominio público o MIT-0, Wuffs Apache-2.0 o MIT, subprocess.h de sheredom Unlicense, y funciones de hash SHA-1, SHA-256 y xxHash con sus propias licencias permisivas), compilado como libbananallm.so. Ver assets/java-tools/THIRD-PARTY-NOTICES.txt.
+Se retiraron de la app y del instalador: Chat 3.4, Lector 4, Narrador 2, Lengua 1, núcleo móvil 1 y todo su entrenamiento en el dispositivo. Sus registros de entrenamiento quedan en model-source/ como historia.
+Siguen siendo propios: los modelos de pixel art (y su ajuste en el dispositivo), el planificador Semilla, el clasificador de intenciones, el codificador de contexto, Ojo 2 y todas las herramientas exactas.
+Nada sale del teléfono al conversar: no se usa ninguna API ni servicio de IA en la nube. Internet se usa, como antes, para buscar páginas públicas y, ahora, para descargar los modelos.
+Todo lo que sigue abajo describe versiones anteriores.
+
 ENTREGA0.36
 Chat3.5 es un experimento derivado únicamente del checkpoint propio Chat3.4 y
 corpus propio. No se integró como modelo activo tras la revisión de calidad.

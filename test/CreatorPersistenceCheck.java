@@ -1,7 +1,8 @@
 package com.bananalab.lite;
 import android.content.*;import java.lang.reflect.*;import java.util.*;
 public class CreatorPersistenceCheck{
- static final class Fake extends Context implements NotebookDisk.Provider {
+ static final class Fake extends Context implements NotebookDisk.Provider, Modelos.Provider {
+  java.io.File modelos;long memoria=8L<<30;public java.io.File models(){try{if(modelos==null)modelos=java.nio.file.Files.createTempDirectory("banana-host-modelos").toFile();}catch(java.io.IOException e){throw new IllegalStateException(e);}return modelos;}public long memory(){return memoria;}
   NotebookDisk store;public NotebookDisk notebook()throws Exception{if(store==null){store=new NotebookDisk(java.nio.file.Files.createTempDirectory("banana-host-notebook").toFile(),new NotebookMemoryIndex());store.migrate(this);}return store;}
   final Map<String,Map<String,Object>> files=new HashMap<>();boolean fail;
   public SharedPreferences getSharedPreferences(String name,int mode){
