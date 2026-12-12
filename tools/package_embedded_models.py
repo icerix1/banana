@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create an offline, signed APK set with all four GGUFs as asset-only splits.
+"""Create an offline, signed APK set with the selected GGUFs as asset-only splits.
 
 Run locally with the model files and the SAME signing key as the base APK.
 This is not a conventional single APK. The output ZIP64 .apks can be extracted
@@ -17,6 +17,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+import full_experimental as full
 
 ROOT=Path(__file__).resolve().parents[1]
 CHUNK=512*1024*1024
@@ -56,15 +57,23 @@ def main():
     jar=Path(os.environ['ANDROID_JAR'])
     signer=tools/'apksigner'
     baseline=cert(signer,a.base)
-    source=(ROOT/'src/com/bananalab/lite'/('ExperimentalEdition.java' if a.experimental else 'OfflineModels.java')).read_text()
-    packs=re.findall(r'new (?:OfflineModels\.)?Pack\("([^"]+)","[^"]+","[^"]+","([^"]+)","([a-f0-9]{64})",(\d+)L\)',source)
-    if len(packs)!=4:raise RuntimeError('Expected four catalog entries')
+    if a.experimental:
+        if 'static final boolean ENABLED=true;' not in full.CAT.read_text():
+            p.error('Select the experimental profile before building the base APK')
+        if full.extended() and not all((a.notices/name).is_file() for name in
+                                      ('Notice.txt','Gemma-Terms.html','Gemma-Prohibited-Use.html')):
+            p.error('Missing Gemma terms or notice')
+        packs=[(ident,fname,sha,size) for ident,_,_,fname,sha,size in full.catalog()]
+        a.max_bytes=min(a.max_bytes or full.target(), full.target())
+    else:
+        source=(ROOT/'src/com/bananalab/lite/OfflineModels.java').read_text()
+        packs=re.findall(r'new Pack\("([^"]+)","[^"]+","[^"]+","([^"]+)","([a-f0-9]{64})",(\d+)L\)',source)
+        if len(packs)!=4:raise RuntimeError('Invalid Hybrid catalog')
     manifest=ET.parse(ROOT/'AndroidManifest.xml').getroot()
     pkg=manifest.attrib['package'];version=manifest.attrib['{'+ANDROID+'}versionCode']
     for model,filename,sha,approx in packs:
         f=a.models/filename
-        if not f.is_file() or abs(f.stat().st_size-int(approx))>100000000 or sha_file(f)!=sha:
-            raise RuntimeError('Missing or incorrect SHA-256: '+filename)
+        full.verify(f,sha,approx)
     out=a.out.resolve()
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as directory:
@@ -73,6 +82,7 @@ def main():
         names=[base]
         for model,filename,sha,approx in packs:
             f=a.models/filename;size=f.stat().st_size
+            model_hash=hashlib.sha256()
             with f.open('rb') as stream:
                 remaining=size;part=0
                 while remaining:
@@ -93,7 +103,7 @@ def main():
                         while left:
                             b=stream.read(min(left,1024*1024))
                             if not b:raise EOFError(filename)
-                            dst.write(b);left-=len(b)
+                            model_hash.update(b);dst.write(b);left-=len(b)
                     selected=raw;suffix=''
                     if a.compress:
                         with raw.open('rb') as src,lzma.open(packed,'wb',preset=4) as dst:
@@ -117,7 +127,7 @@ def main():
                     if cert(signer,signed)!=baseline:raise RuntimeError('Split certificate differs from base APK')
                     unsigned.unlink();aligned.unlink()
                     names.append(signed);part+=1;remaining-=take
-                if stream.read(1):raise RuntimeError('Model changed during build')
+                if stream.read(1) or model_hash.hexdigest()!=sha:raise RuntimeError('Model changed during build')
         tmp=d/'offline.apks'
         with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:
             for apk in names:z.write(apk,apk.name)

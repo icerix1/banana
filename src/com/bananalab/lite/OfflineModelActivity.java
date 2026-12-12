@@ -13,7 +13,27 @@ public final class OfflineModelActivity extends Activity {
  private void render(){
   box=new LinearLayout(this);box.setOrientation(1);box.setPadding(24,20,24,20);
   ScrollView pane=new ScrollView(this);pane.addView(box);setContentView(pane);
-  TextView intro=new TextView(this);intro.setText("Banana · modelos offline\n"+(ExperimentalEdition.ENABLED?"FULL EXPERIMENTAL · Built with Llama · cuatro modelos IQ1/IQ2. Menor precisión y posibles errores. Objetivo de distribución: 2,5 GB.":"Cuatro paquetes GGUF Q4_K_M (5,36 GB en total).")+" Podés instalar automáticamente todos los modelos desde Banana, o importar archivos manualmente. Revisá las licencias de cada modelo. Los pesos quedan en el almacenamiento privado de Banana y no se envían a internet. Podés borrar el archivo original después de verificar la importación.");box.addView(intro);
+  int count=OfflineModels.PACKS.length;
+  int embedded=0;
+  long weight=0;
+  for(OfflineModels.Pack p:OfflineModels.PACKS){
+   if(EmbeddedModels.has(this,p))embedded++;
+   weight+=p.bytes;
+  }
+  String variant=ExperimentalEdition.ENABLED?"Full Experimental · Built with Llama":"Hybrid";
+  TextView intro=new TextView(this);
+  intro.setText("Banana · "+variant+"\n"+count+" modelos · "+
+    String.format(java.util.Locale.ROOT,"%.2f GB",weight/1e9)+" de pesos aprox.\n"+
+    (embedded==count?"Todos vienen incluidos. No hace falta descargar archivos adicionales.":
+     embedded+" incluidos. Podés descargar los que faltan o importar sus archivos GGUF.")+
+    (ExperimentalEdition.ENABLED?"\nLa cuantización experimental puede reducir la precisión.":"")+
+    "\nEl chat abre un modelo por vez. Reservá espacio temporal para el más grande.");
+  box.addView(intro);
+  if(ExperimentalEdition.EXTENDED){
+   TextView terms=new TextView(this);
+   terms.setText("Gemma 3 está sujeto a los términos de Gemma y las restricciones de uso de su sección 3.2. Consultá Notice.txt y las condiciones incluidas en licenses/.");
+   box.addView(terms);
+  }
   status=new TextView(this);status.setText(OfflineModels.available()?"Motor llama.cpp disponible":"Falta compilar el motor llama.cpp en esta APK.");box.addView(status);
   long missing=OfflineModels.missingBytes(this);
   Button all=new Button(this);all.setText(missing==0?"Todos los modelos disponibles":"Instalar todas las IA desde Banana · "+String.format(java.util.Locale.ROOT,"%.2f GB",missing/1e9));all.setEnabled(missing>0);box.addView(all);
@@ -22,8 +42,19 @@ public final class OfflineModelActivity extends Activity {
   CheckBox enabled=new CheckBox(this);enabled.setText("Priorizar chat offline (sin envío remoto de la consulta)");enabled.setChecked(OfflineModels.enabled(this));box.addView(enabled);
   enabled.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("enabled",on).apply());
   CheckBox kv=new CheckBox(this);kv.setText("Caché de atención Q8 experimental (puede variar las respuestas)");kv.setChecked(OfflineModels.prefs(this).getBoolean("compactKV",false));box.addView(kv);kv.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("compactKV",on).apply());
-  String[] modes={"auto","council","deepseek","mistral","llama","qwen"};
-  Spinner mode=new Spinner(this);ArrayAdapter<String> a=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,new String[]{"Automático (rápido)","Consejo de todos (más lento)","DeepSeek","Mistral","Llama","Qwen"});a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);mode.setAdapter(a);
+  String[] modes=new String[count+3],labels=new String[count+3];
+  modes[0]="auto";labels[0]="Automático · según la consulta";
+  modes[1]="review";labels[1]="Contrastar dos respuestas y revisar";
+  modes[2]="council";labels[2]="Consejo de todos los disponibles · lento";
+  for(int i=0;i<count;i++){
+   OfflineModels.Pack pack=OfflineModels.PACKS[i];
+   modes[3+i]=pack.id;
+   labels[3+i]=pack.name+" · "+OfflineChat.role(pack.id);
+  }
+  Spinner mode=new Spinner(this);
+  ArrayAdapter<String> a=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,labels);
+  a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+  mode.setAdapter(a);
   String stored=OfflineModels.prefs(this).getString("mode","auto");for(int i=0;i<modes.length;i++)if(modes[i].equals(stored))mode.setSelection(i);box.addView(mode);
   mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int pos,long id){OfflineModels.prefs(OfflineModelActivity.this).edit().putString("mode",modes[pos]).apply();}public void onNothingSelected(android.widget.AdapterView<?> p){}});
   TextView archiveInfo=new TextView(this);archiveInfo.setText("\nBanco BNC experimental: "+(OfflineModels.bank(this).isFile()?String.format(java.util.Locale.ROOT,"%.2f GB",OfflineModels.bank(this).length()/1e9):"no instalado")+". Reconstruye un GGUF temporalmente al usarlo; conserva sus bytes exactos.");box.addView(archiveInfo);
@@ -32,7 +63,7 @@ public final class OfflineModelActivity extends Activity {
   if(OfflineModels.bank(this).isFile()){Button drop=new Button(this);drop.setText("Eliminar banco BNC completo");box.addView(drop);drop.setOnClickListener(v->{if(importing)return;new AlertDialog.Builder(this).setMessage("¿Eliminar todos los modelos almacenados en el banco? Los GGUF independientes no se borran.").setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,w)->{try{OfflineModels.removeBank(this);render();}catch(Exception e){status.setText(e.getMessage());}}).show();});}
   for(int i=0;i<OfflineModels.PACKS.length;i++){
    final int n=i;OfflineModels.Pack pack=OfflineModels.PACKS[i];
-   TextView info=new TextView(this);info.setText("\n"+pack.name+" · "+String.format(java.util.Locale.ROOT,"%.2f GB",pack.bytes/1e9)+(OfflineModels.rawInstalled(this,pack)?" · GGUF instalado":OfflineModels.archived(this,pack)?" · archivado en BNC":EmbeddedModels.has(this,pack)?" · incluido en la APK":" · no instalado"));box.addView(info);
+   TextView info=new TextView(this);info.setText("\n"+pack.name+" · "+OfflineChat.role(pack.id)+"\n"+String.format(java.util.Locale.ROOT,"%.2f GB",pack.bytes/1e9)+(OfflineModels.rawInstalled(this,pack)?" · GGUF instalado":OfflineModels.archived(this,pack)?" · archivado en BNC":EmbeddedModels.has(this,pack)?" · incluido en la APK":" · no instalado"));box.addView(info);
    Button download=new Button(this);download.setText("Descarga / licencia");box.addView(download);download.setOnClickListener(v->{if(!importing)try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(pack.page())));}catch(Exception e){status.setText("No hay navegador disponible.");}});
    Button install=new Button(this);install.setText("Importar GGUF y verificar SHA-256");box.addView(install);install.setOnClickListener(v->{if(importing)return;Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT);pick.setType("*/*");pick.addCategory(Intent.CATEGORY_OPENABLE);try{startActivityForResult(pick,200+n);}catch(Exception e){status.setText("No hay selector de archivos.");}});
    if(OfflineModels.rawInstalled(this,pack)||OfflineModels.archived(this,pack)){Button remove=new Button(this);remove.setText("Eliminar pesos");box.addView(remove);remove.setOnClickListener(v->{if(importing)return;new AlertDialog.Builder(this).setMessage("¿Eliminar "+pack.name+"? Si está en un banco compartido se desactiva su acceso; el espacio se libera al eliminar el banco completo.").setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,w)->{try{OfflineModels.remove(this,pack);render();}catch(Exception e){status.setText(e.getMessage());}}).show();});}
@@ -51,7 +82,7 @@ public final class OfflineModelActivity extends Activity {
     }));
     if(OfflineModels.missingBytes(getApplicationContext())==0){
      OfflineModels.prefs(getApplicationContext()).edit().putBoolean("enabled",true).apply();
-     outcome="Los cuatro modelos están disponibles. Chat offline activado.";
+     outcome="Los "+OfflineModels.PACKS.length+" modelos están disponibles. Chat offline activado.";
     }else outcome="Instalación incompleta.";
    }catch(Exception e){outcome="Descarga interrumpida: "+(e.getMessage()==null?"operación cancelada":e.getMessage())+". Los modelos ya verificados quedan instalados. Volvé a pulsar Instalar para continuar con los faltantes.";}
    final String message=outcome;runOnUiThread(()->{importing=false;worker=null;if(!isDestroyed()){getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);render();status.setText(message);}});

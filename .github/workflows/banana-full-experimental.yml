@@ -1,4 +1,4 @@
-name: Banana Full Experimental 2.5 GB
+name: Banana Full Experimental
 on:
   push:
     branches: [feature/external-model]
@@ -7,7 +7,19 @@ on:
       - 'tools/full_experimental.py'
       - 'tools/package_embedded_models.py'
       - 'src/com/bananalab/lite/ExperimentalEdition.java'
+      - 'src/com/bananalab/lite/Offline*.java'
+      - 'src/com/bananalab/lite/EmbeddedModels.java'
+      - 'native/offline_llm/**'
+      - 'tests/FullNativeCheck.java'
+      - 'tests/OfflineChatCheck.java'
+      - 'tests/test_full_experimental.py'
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Full model set
+        type: choice
+        options: [extended, compact]
+        default: extended
 
 permissions:
   contents: read
@@ -20,6 +32,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    env:
+      PROFILE: ${{ inputs.profile || 'extended' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,8 +43,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Verify BNC archive implementation
-        run: python3 -m unittest discover -s tests -p test_bnc.py -v
+      - name: Verify archives, model catalogs and offline routing
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/check" src/com/bananalab/lite/OfflineChat.java tests/OfflineChatCheck.java
+          java -cp "$RUNNER_TEMP/check" com.bananalab.lite.OfflineChatCheck
+      - name: Select profile and verify weights and licenses
+        run: |
+          if [ "$PROFILE" = compact ]; then
+            python3 tools/full_experimental.py enable
+            echo 'COUNT=4' >> "$GITHUB_ENV"
+          else
+            python3 tools/full_experimental.py enable --extended
+            echo 'COUNT=8' >> "$GITHUB_ENV"
+          fi
+          python3 tools/full_experimental.py notices "$RUNNER_TEMP/banana-notices"
+          python3 tools/full_experimental.py fetch "$RUNNER_TEMP/banana-weights"
       - name: Install Android build tools
         shell: bash
         run: |
@@ -69,40 +97,48 @@ jobs:
           echo "ECJ_JAR=$RUNNER_TEMP/banana-deps/ecj.jar" >> "$GITHUB_ENV"
           echo "LLAMA_CPP_DIR=$RUNNER_TEMP/banana-deps/llama.cpp" >> "$GITHUB_ENV"
       - name: Install lossless compression tool
+        if: env.PROFILE == 'compact'
         run: |
           python3 -m venv "$RUNNER_TEMP/banana-compression"
           "$RUNNER_TEMP/banana-compression/bin/python" -m pip install zopfli==0.2.3.post1
           echo "$RUNNER_TEMP/banana-compression/bin" >> "$GITHUB_PATH"
-      - name: Select explicit Full Experimental profile
-        run: python3 tools/full_experimental.py enable
       - name: Build and sign test APK
         env:
           BUILD_OFFLINE_LLM: '1'
           BANANA_CI_DEBUG_SIGN: '1'
-          JOBS: '2'
-          BANANA_MAX_COMPRESSION: '1'
+          JOBS: '4'
+          BANANA_MAX_COMPRESSION: ${{ env.PROFILE == 'compact' && '1' || '0' }}
           BANANA_TARGET_ABI: 'arm64-v8a'
         run: sh build.sh
-      - name: Verify base APK and download exact experimental weights
+      - name: Test JNI inference on each GGUF on the Linux host
         run: |
-          set -eu
-          "$ANDROID_TOOLS/apksigner" verify --verbose out/BananaLab-Lite.apk
-          python3 tools/full_experimental.py fetch "$RUNNER_TEMP/banana-weights"
-          python3 tools/full_experimental.py notices "$RUNNER_TEMP/banana-notices"
-      - name: Build compressed signed offline APK set
+          cmake -S native/offline_llm -B out/host \
+            -DLLAMA_CPP_DIR="$LLAMA_CPP_DIR" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="$PWD/out/host/lib"
+          cmake --build out/host --target bananallm --parallel 4
+          javac -encoding UTF-8 -cp "classes:$ANDROID_JAR" -d "$RUNNER_TEMP/check" tests/FullNativeCheck.java
+          java -Djava.library.path="$PWD/out/host/lib" -cp "$RUNNER_TEMP/check:classes:$ANDROID_JAR" \
+            com.bananalab.lite.FullNativeCheck "$RUNNER_TEMP/banana-weights" "$COUNT"
+      - name: Sign and validate the offline APK set
         env:
           BANANA_SPLIT_KEYPASS: android
         run: |
-          set -eu
+          set -euo pipefail
+          args=(--max-bytes 5000000000)
+          if [ "$PROFILE" = compact ]; then args=(--compress --max-bytes 2500000000); fi
           mkdir -p out/full-experimental
-          python3 tools/package_embedded_models.py --base out/BananaLab-Lite.apk --models "$RUNNER_TEMP/banana-weights" --out out/full-experimental/Banana-Full-Experimental.apks --keystore out/ci-debug.p12 --alias androiddebugkey --experimental --compress --max-bytes 2500000000 --notices "$RUNNER_TEMP/banana-notices"
+          python3 tools/package_embedded_models.py \
+            --base out/BananaLab-Lite.apk --models "$RUNNER_TEMP/banana-weights" \
+            --out out/full-experimental/Banana-Full-Experimental.apks \
+            --keystore out/ci-debug.p12 --alias androiddebugkey --experimental \
+            "${args[@]}" --notices "$RUNNER_TEMP/banana-notices"
           cp "$RUNNER_TEMP/banana-weights/model-report.json" out/full-experimental/
           cd out/full-experimental
           sha256sum Banana-Full-Experimental.apks > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Banana-Full-Experimental-2.5GB-test
+          name: Banana-Full-Experimental-${{ env.COUNT }}-modelos-ARM64
           path: out/full-experimental/
           if-no-files-found: error
           compression-level: 0
-          retention-days: 3
+          retention-days: 7

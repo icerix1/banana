@@ -50,6 +50,38 @@ En **Proyecto → Opciones → Modelo externo → Consejo de IA** se pueden acti
 Pruebas de orquestación con transporte simulado: `tests/ModelCouncilCheck.java` (requiere un classpath de Android y una implementación funcional de org.json para ejecutar en host). Comprueba cinco consultas y una síntesis, selección del sintetizador, historial opcional, fallos parciales, caída de síntesis y ausencia total de respuestas. Todavía no se ejecutaron estas pruebas ni se compiló o firmó una APK nueva.
 
 
+## Banana Full Experimental para Android ARM64
+
+El perfil ampliado incorpora ocho modelos en un paquete `.apks` de hasta 5 GB. El perfil compacto conserva los cuatro primeros y su tope de 2,5 GB. Los dos mantienen la selección manual y la ejecución de un modelo por vez. Hybrid conserva su catálogo Q4 independiente.
+
+| Modelo | Cuantización | Uso sugerido |
+| --- | --- | --- |
+| DeepSeek R1 Distill 1.5B | IQ1_S | Razonamiento |
+| Ministral 3 3B | IQ1_S | Redacción general |
+| Llama 3.2 1B | IQ2_XXS | Conversación |
+| Qwen3 1.7B | IQ1_S | Preguntas generales y síntesis |
+| Qwen2.5 Coder 0.5B | Q4_K_M | Código |
+| Gemma 3 270M IT | Q4_K_M | Clasificación y etiquetas |
+| Qwen2.5 Math 1.5B | Q4_K_M | Problemas de matemática |
+| SmolLM2 360M Instruct | Q4_K_M | Reescritura breve en inglés |
+
+### Instalación
+
+1. Descargá el artefacto de **Banana Full Experimental** y extraé el ZIP. Incluye el paquete, su SHA-256 y la lista de modelos con sus hashes.
+2. Abrí `Banana-Full-Experimental.apks` como archivo ZIP64 y extraé su contenido en una carpeta vacía. Conservá `licenses/`, incluido el aviso y los términos de Gemma para la edición ampliada. La sección 3.2 y la política de usos prohibidos de Gemma rigen el uso y la redistribución de ese modelo.
+3. Con Android Platform Tools y el teléfono autorizado por USB, ejecutá en esa carpeta `adb install-multiple base.apk config.banana_*.apk` en Bash. En PowerShell, usá `$partes = (Get-ChildItem config.banana_*.apk).FullName` y luego `adb install-multiple base.apk @partes`. Instalá todas las partes juntas. La firma de prueba se genera por compilación. Si ya tenés Banana con otra firma, guardá tus datos antes de considerar una desinstalación.
+4. En **Proyecto → Opciones → Motores IA → Modelos offline** comprobá que estén todos incluidos. Dejá unos 1,3 GB libres después de instalar para reconstruir el modelo activo. Los pesos incluidos no requieren descargas posteriores. Para comprobar el funcionamiento, activá el modo avión, elegí cada modelo y probá `modelo offline: hola`. El encabezado informa qué modelo respondió si hubo que recurrir a otro.
+
+### Conversación
+
+El modo automático usa palabras clave para elegir una especialidad y recurre a los modelos disponibles si falla. Las herramientas de cálculo exacto conservan prioridad en el chat normal. Los modelos reciben hasta los últimos dos intercambios recortados de la conversación. **Contrastar** reúne dos borradores y prefiere otro modelo generalista para revisarlos. **Consejo** consulta a todos los disponibles, secuencialmente, y resume fragmentos de las respuestas. Ambos modos pueden tardar y equivocarse. La revisión es una segunda opinión local.
+
+### Compilar y comprobar
+
+La automatización `.github/workflows/banana-full-experimental.yml` usa `extended` por defecto. La opción `compact` usa los cuatro originales y compresión XZ. En una copia limpia, ejecutá `python3 tools/full_experimental.py enable --extended` (omití `--extended` para la compacta) antes de compilar. Esta selección modifica únicamente el catálogo de esa copia. Usá la misma copia para `fetch`, `notices`, `build.sh` y `package_embedded_models.py --experimental`. Los modelos se verifican por SHA-256 antes de empaquetarlos. El perfil ampliado guarda las partes sin XZ para evitar esa descompresión en cada consulta. Los límites se aplican al archivo final, no al espacio de instalación.
+
+La comprobación nativa genera texto en Linux con cada GGUF y el mismo puente JNI. No mide calidad, rendimiento ni compatibilidad en un teléfono real.
+
 ## Banana Hybrid: cuatro modelos GGUF offline (experimental)
 
 Paquetes Q4_K_M de bartowski, con SHA-256 fijado en `OfflineModels.java`. No se distribuyen los pesos dentro de la APK ni se cobran por la descarga; cada modelo tiene su licencia propia, que debe consultarse antes de descargar o redistribuir. Tamaños publicados aproximados:
