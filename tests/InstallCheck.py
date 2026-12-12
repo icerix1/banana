@@ -53,6 +53,8 @@ def find(pattern, timeout=30, tap=False, optional=False):
                     shell('input', 'tap', str((l+r)//2), str((t+b)//2))
                     time.sleep(.8)
                 return True
+        if any(re.search('No se pudo instalar|Android no completó|Instalación cancelada|No hay espacio suficiente', v) for v in last):
+            raise AssertionError('Installation failed: '+str(last))
         time.sleep(1.2)
     if optional:
         return False
@@ -78,14 +80,26 @@ def check(folder):
         expected = {Path(f).name for f in archive.namelist() if f.endswith('.apk')}
     assert len(expected) >= 14
     print(adb('install', str(folder/'Instalar-Banana.apk'), timeout=90))
-    # Give only this signed test helper the source permission in the disposable AVD.
-    shell('appops', 'set', HELPER, 'REQUEST_INSTALL_PACKAGES', 'allow')
     print(adb('push', '-Z', str(bundle), '/sdcard/Download/'+FILE, timeout=420))
     bundle.unlink()  # Drop the runner's temporary copy to leave room for the installed APKs.
     shell('am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE',
           '-d', 'file:///sdcard/Download/'+FILE)
     print(shell('am', 'start', '-W', '-n', HELPER+'/.Setup'))
     find('Elegir paquete e instalar', tap=True)
+    # Exercise the normal Android source permission page before DocumentsUI.
+    if find('Allow from this source|Permitir desde esta fuente', timeout=10, optional=True):
+        settings = snapshot()
+        assert any(label(n)=='Instalar Banana Full' for n in settings)
+        toggles = [n for n in settings if n.get('checkable') == 'true']
+        if not any(n.get('checked') == 'true' for n in toggles):
+            find('Allow from this source|Permitir desde esta fuente', tap=True)
+        time.sleep(1)
+        if find('Allow from this source|Permitir desde esta fuente', timeout=4, optional=True):
+            print('Permission controls', [(n.get('class'), n.get('checked')) for n in snapshot() if n.get('checkable')=='true'])
+            shell('input', 'keyevent', 'KEYCODE_BACK')
+            time.sleep(1.5)
+        # Some system images recreate the helper after the permission changes.
+        find('Elegir paquete e instalar', timeout=4, optional=True, tap=True)
     if not find(r'Banana-Full-12', timeout=8, tap=True, optional=True):
         find(r'Show roots|Show navigation drawer|Mostrar raíces|Mostrar ubicaciones', tap=True)
         find('^Downloads$|^Descargas$', tap=True)
