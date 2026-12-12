@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22)
+project(banana_assistant_check LANGUAGES C CXX)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+add_subdirectory(../offline_llm engine)
+include(engines.cmake)

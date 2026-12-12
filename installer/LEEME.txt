@@ -1,0 +1,35 @@
+BANANA FULL PARA ANDROID ARM64
+12 modelos locales · edición experimental
+
+1. Extraé el ZIP descargado de GitHub. Dejá Banana-Full-12.apks entero.
+2. Abrí Instalar-Banana.apk e instalá el asistente en el celular.
+3. Abrí «Instalar Banana Full» y tocá «Elegir paquete e instalar». Si Android
+   te pide permiso, activá «Permitir desde esta fuente» para el asistente
+   y volvé atrás. Seleccioná Banana-Full-12.apks de esa misma carpeta.
+   Mantené el asistente en pantalla.
+4. Confirmá la instalación que muestra Android. La app y todos los modelos se
+   instalan en una sola operación. No hace falta importar archivos GGUF.
+5. Abrí Banana Full. El botón «IA local» reúne las cuatro herramientas nuevas.
+   Podés quitar el asistente sin borrar Banana Full. Si concediste permiso
+   para instalar desde esta fuente, podés revocarlo al terminar.
+
+ESPACIO Y DATOS
+Recomendamos unos 26 GB al empezar la descarga si vas a conservar el ZIP y
+la copia extraída mientras instalás. Después de extraer, dejá unos 15 GB
+libres en el almacenamiento interno. Android necesita espacio temporal para
+verificar e instalar todas las partes. El espacio necesario varía por equipo.
+Si te falta espacio, podés borrar el ZIP después de extraerlo. Conservá el
+.apks y el asistente hasta verificar que Banana Full abre con las 12 IA.
+Banana Full instala su propia copia. La edición anterior de Banana y sus datos
+quedan separados. Estas compilaciones de prueba pueden tener firmas distintas.
+No desinstales una versión con datos que quieras conservar sin hacer una copia.
+
+ALTERNATIVA POR USB
+Con Android Platform Tools en la PC, extraé el .apks como ZIP en una carpeta
+vacía y abrí PowerShell en esa carpeta. Con el teléfono autorizado, ejecutá
+$partes = (Get-ChildItem config.banana_*.apk).FullName
+adb install-multiple base.apk @partes
+
+Los avisos y licencias de los modelos se incluyen en la carpeta licenses/ del
+.apks. Gemma y FunctionGemma se rigen por los términos de Gemma, incluidas
+las restricciones de uso de la sección 3.2 y su política de usos prohibidos.

@@ -7,6 +7,8 @@ final class BananaEngine{
  static Result raw(Context c,String message,List<String[]> history,String topic,boolean useTransformer,Semilla planner)throws Exception{
   BananaChat.Reply reply;String chosen=null;String mode="conversacion",studioId="";boolean showAnimation=false,importReference=false;
     String normalized=ChatLanguage.normalize(message);
+    boolean remote=ExternalModel.enabled(c)&&message.length()<=8000&&!normalized.matches("(?s)^(?:busca|investiga|aprende sobre|que sabes sobre).*");
+    boolean remoteFailed=false;
     CreatorSession creator=CreatorMemory.load(c);
     SceneLibrary.Action saved=SceneLibrary.apply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
     if(!saved.handled)saved=CharacterArchive.apply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
@@ -16,7 +18,7 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
     if(normalized.equals("resumi mi proyecto")){SceneDraft current=creator.pending!=null?creator.pending:SceneStore.load(c);utility=(current==null?"Todavía no hay una escena guardada.":(creator.pending!=null?"Borrador sin publicar.\n":"")+SceneGuide.summary(current))+"\n\n"+(utility==null?"":utility);}
     if(utility==null)utility=SceneGuide.reply(message,creator.pending!=null?creator.pending:SceneStore.load(c));
     if(utility==null)utility=LocalTools.reply(c,message);
-    if(utility==null)utility=ResearchConversation.reply(c,message,topic);
+    if(utility==null&&!remote)utility=ResearchConversation.reply(c,message,topic);
     CreatorSession.Result creation=utility==null?creator.apply((planner==null?OwnBrain.load(c):planner),message,SceneStore.load(c)):new CreatorSession.Result(false,"",null);
     if(utility!=null){reply=new BananaChat.Reply(utility,topic);mode="herramienta";}
     else if(creation.handled){
@@ -28,7 +30,16 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
     }else if(normalized.matches("deshacer|deshace|volver atras|deshace el cambio|dejalo como antes")){
      boolean restored=SceneStore.undo(c);showAnimation=restored;reply=new BananaChat.Reply(restored?"Deshice el último cambio del dibujo.":"No hay cambios anteriores.",topic);mode="escena";
     }else{
-     String dialogue=DialogueMemory.reply(c,message);if(dialogue==null)dialogue=ConversationAssist.reply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
+     String dialogue=null;
+     if(remote){
+      try{dialogue=ExternalModel.answer(c,message,history);}
+      catch(Exception e){if(Thread.currentThread().isInterrupted())throw e;remoteFailed=true;}
+     }
+     if(dialogue!=null){reply=new BananaChat.Reply(dialogue,topic);mode="modelo_externo";}
+     else{
+     if(remote)dialogue=ResearchConversation.reply(c,message,topic);
+     if(dialogue!=null)mode="herramienta";
+     if(dialogue==null)dialogue=DialogueMemory.reply(c,message);if(dialogue==null)dialogue=ConversationAssist.reply(c,message,creator.pending!=null?creator.pending:SceneStore.load(c));
      if(dialogue!=null)reply=new BananaChat.Reply(dialogue,topic);
      else if(normalized.matches("(?s)^(?:busca|investiga|que es|quien es|que sabes sobre|busca informacion).*")){
       reply=BananaChat.reply(c,message,topic);mode="fuentes";
@@ -45,7 +56,8 @@ if(utility==null)utility=ProjectMemory.reply(c,message);
       BananaTransformer.Result generated=TransformerBrain.reply(c,message,turns);
       if(!TextQuality.acceptable(c,generated.text,message,turns)){reply=new BananaChat.Reply("No pude formar una respuesta clara. Podemos reformular la pregunta o trabajar sobre los personajes, el fondo y las acciones del proyecto.",topic);mode="clarificacion";}else reply=new BananaChat.Reply("[Texto experimental · "+generated.count+" tokens"+(generated.limited?" · limite alcanzado":"")+"]\n"+generated.text+(notes.isEmpty()?"":"\n\nTus notas relacionadas: "+notes),topic);if(!mode.equals("clarificacion"))mode="transformer";
      }else{reply=BananaChat.reply(c,message,topic);mode="fuentes";}
+     }
     }
-  Result out=new Result();out.text=reply.text;out.topic=reply.topic;out.mode=mode;out.studioId=studioId;out.importReference=importReference;out.changed=showAnimation;CreatorSession state=CreatorMemory.load(c);out.draft=state.pending!=null;out.scene=out.draft?state.pending.copy():SceneStore.load(c);return out;
+  Result out=new Result();out.text=(remoteFailed?"[Modelo externo no disponible · respuesta de la ruta habitual de Banana]\n":"")+reply.text;out.topic=reply.topic;out.mode=mode;out.studioId=studioId;out.importReference=importReference;out.changed=showAnimation;CreatorSession state=CreatorMemory.load(c);out.draft=state.pending!=null;out.scene=out.draft?state.pending.copy():SceneStore.load(c);return out;
  }
 }

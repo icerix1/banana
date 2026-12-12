@@ -1,0 +1,98 @@
+name: Banana Full Android installation check
+on:
+  push:
+    branches: [feature/external-model]
+    paths:
+      - '.github/workflows/banana-install-check.yml'
+      - '.github/workflows/banana-full-experimental.yml'
+      - 'tests/InstallCheck.py'
+      - 'installer/**'
+      - 'tools/build_installer.sh'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Banana Full Experimental run ID on this branch
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tests
+      - name: Find the full Android build for this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_RUN: ${{ inputs.run_id }}
+        run: |
+          build="$REQUESTED_RUN"
+          if [ -z "$build" ]; then
+            # Prefer the build on this push when installer code changed.
+            sleep 12
+            build=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$GITHUB_REF_NAME&per_page=60" \
+              --jq '[.workflow_runs[] | select(.path==".github/workflows/banana-full-experimental.yml")][0].id')
+          fi
+          [[ "$build" =~ ^[0-9]+$ ]]
+          meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$build")
+          test "$(jq -r '.head_branch' <<< "$meta")" = "$GITHUB_REF_NAME"
+          test "$(jq -r '.head_repository.full_name' <<< "$meta")" = "$GITHUB_REPOSITORY"
+          test "$(jq -r '.path' <<< "$meta")" = .github/workflows/banana-full-experimental.yml
+          echo "BUILD_ID=$build" >> "$GITHUB_ENV"
+          jq '{html_url,head_sha,head_branch}' <<< "$meta"
+      - name: Prepare Android 15 with ARM64 translation
+        run: |
+          set -euo pipefail
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+          image='system-images;android-35;google_apis;x86_64'
+          sdkmanager --install emulator "$image" > "$RUNNER_TEMP/sdk.log"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          avd="$ANDROID_AVD_HOME/BananaTest.avd"
+          echo no | avdmanager create avd --force -n BananaTest -k "$image" --device pixel_6 --path "$avd"
+          sed -i '/^disk.dataPartition.size[ ]*=/d' "$avd/config.ini"
+          echo 'disk.dataPartition.size=32G' >> "$avd/config.ini"
+          emulator -list-avds | grep BananaTest
+          emulator -accel-check
+          df -h "$RUNNER_TEMP"
+      - name: Get the signed complete package and its own installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while true; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_ID" --jq '.conclusion // .status')
+            if [ "$state" = success ]; then break; fi
+            case "$state" in in_progress|queued|waiting|pending) sleep 25;; *) echo "$state"; exit 1;; esac
+          done
+          gh run download "$BUILD_ID" -n Banana-Full-Experimental-12-modelos-ARM64 -D "$RUNNER_TEMP/full"
+          cd "$RUNNER_TEMP/full"
+          sha256sum --check SHA256SUMS.txt
+          df -h .
+      - name: Install all signed parts in one session and inspect Banana Full
+        run: |
+          set -euo pipefail
+          emulator -avd BananaTest -no-window -no-boot-anim -noaudio -no-snapshot -gpu swiftshader_indirect \
+            -memory 4096 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          pid=$!
+          sleep 6
+          kill -0 "$pid" || { tail -45 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          timeout 240 adb wait-for-device || { tail -45 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          timeout 240 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+          python3 -u tests/InstallCheck.py "$RUNNER_TEMP/full" || {
+            adb logcat -d -b crash | tail -60
+            adb logcat -d -s PackageInstaller PackageInstallerSession PackageManager ActivityTaskManager | tail -50
+            exit 1
+          }

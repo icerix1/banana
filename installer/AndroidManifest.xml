@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.bananalab.setup12" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <queries><package android:name="com.bananalab.full12"/></queries>
+  <application android:label="Instalar Banana Full" android:allowBackup="false"
+      android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".Setup" android:exported="true"
+        android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <receiver android:name=".Result" android:exported="false"/>
+  </application>
+</manifest>
