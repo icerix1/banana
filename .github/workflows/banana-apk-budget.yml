@@ -1,0 +1,22 @@
+name: Banana single APK size survey
+on:
+  push:
+    branches: [feature/external-model]
+    paths: ['tools/measure_single_apk.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tools
+      - run: |
+          python3 tools/full_experimental.py enable --extended
+          python3 tools/measure_single_apk.py
