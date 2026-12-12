@@ -6,21 +6,33 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-/** Optional weights shipped in signed asset splits. No download is needed. */
+/** Weights in one signed APK or its signed asset splits. No download is needed. */
 final class EmbeddedModels {
  static final long CHUNK=512L*1024*1024;
  private static String root(OfflineModels.Pack p){return "embedded-models/"+p.id+"/";}
  private static String part(OfflineModels.Pack p,int index){return root(p)+String.format(java.util.Locale.ROOT,"part%03d.bin",index);}
- private static boolean compressed(Context c,OfflineModels.Pack p,int i,long expected)throws IOException{
-  try(AssetFileDescriptor fd=c.getAssets().openFd(part(p,i))){
-   if(fd.getLength()!=expected)throw new IOException("Parte GGUF inválida.");
-   return false;
-  }catch(FileNotFoundException missing){
-   try(AssetFileDescriptor fd=c.getAssets().openFd(part(p,i)+".xz")){
-    if(fd.getLength()<=0||fd.getLength()>=expected)throw new IOException("Parte XZ inválida.");
-    return true;
-   }
+ private static String extension(Context c,OfflineModels.Pack p,int i,long expected)throws IOException{
+  String key=part(p,i);
+  for(String suffix:new String[]{"",".z",".xz"}){
+   try(AssetFileDescriptor fd=c.getAssets().openFd(key+suffix)){
+    long length=fd.getLength();
+    if(suffix.isEmpty()?length!=expected:length<=0||length>=expected)
+     throw new IOException("Parte de modelo inválida.");
+    return suffix;
+   }catch(FileNotFoundException absent){/* Try the next storage format. */}
   }
+  throw new FileNotFoundException(key);
+ }
+ private static InputStream stream(Context c,String asset,String suffix)throws IOException{
+  InputStream in=c.getAssets().open(asset+suffix,android.content.res.AssetManager.ACCESS_STREAMING);
+  if(suffix.equals(".xz"))return Packed.xz(in);
+  if(suffix.equals(".z")){
+   java.util.zip.Inflater decoder=new java.util.zip.Inflater();
+   return new java.util.zip.InflaterInputStream(in,decoder,131072){
+    @Override public void close()throws IOException{try{super.close();}finally{decoder.end();}}
+   };
+  }
+  return in;
  }
  private static long size(Context c,OfflineModels.Pack p)throws Exception{
   try(InputStream stream=c.getAssets().open(root(p)+"index.txt");
@@ -36,7 +48,7 @@ final class EmbeddedModels {
    long n=size(c,p);
    for(int i=0;n>0;i++){
     long expected=Math.min(CHUNK,n);
-    compressed(c,p,i,expected);
+    extension(c,p,i,expected);
     n-=expected;
    }
    return true;
@@ -48,9 +60,8 @@ final class EmbeddedModels {
   byte[] buffer=new byte[1024*1024];
   for(int i=0;n>0;i++){
    long remain=Math.min(CHUNK,n);
-   boolean xz=compressed(c,p,i,remain);
-   String asset=part(p,i)+(xz?".xz":"");
-   try(InputStream in=xz?Packed.xz(c.getAssets().open(asset,android.content.res.AssetManager.ACCESS_STREAMING)):c.getAssets().open(asset,android.content.res.AssetManager.ACCESS_STREAMING)){
+   String suffix=extension(c,p,i,remain);
+   try(InputStream in=stream(c,part(p,i),suffix)){
     while(remain>0){
      if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
      int read=in.read(buffer,0,(int)Math.min(buffer.length,remain));

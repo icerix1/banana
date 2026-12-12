@@ -119,9 +119,10 @@ def notices(directory):
              'Ministral 3 3B Instruct and Qwen3 1.7B: Apache-2.0.',
              'Review license obligations before further redistribution. Quantization can substantially reduce accuracy.']
     if extended():
+        gemma_quant = next(row[1] for row in catalog() if row[0]=='gemma').split()[-1]
         (directory/'Notice.txt').write_text(
             'Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms.\n'
-            'Gemma 3 270M IT was quantized to Q4_K_M by Unsloth. Banana includes this derivative unchanged.\n'
+            f'Gemma 3 270M IT was quantized to {gemma_quant} by Unsloth. Banana includes this derivative unchanged.\n'
             'Use and redistribution of this model are governed by the enclosed Gemma Terms, including section 3.2. '
             'The restrictions of that section and the Gemma Prohibited Use Policy are binding conditions of use and redistribution. '
             'See Gemma-Terms.html and Gemma-Prohibited-Use.html.\n', encoding='utf-8')

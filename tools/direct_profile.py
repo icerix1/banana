@@ -5,8 +5,8 @@ import specialists
 # Same instruct models and parameter counts, with mobile GGUF quantizations.
 ALTERNATES = {
     'math': ('mradermacher/Qwen2.5-Math-1.5B-Instruct-i1-GGUF',
-        'Qwen2.5-Math-1.5B-Instruct.i1-IQ2_XXS.gguf',
-        'b343c4acbb65af9b051b7d42aba2e9ceeb9d5d205f546eef06b575b660a68493', 511018208),
+        'Qwen2.5-Math-1.5B-Instruct.i1-IQ1_M.gguf',
+        'a47481b06ac49795798a55e232798973b116950f92eb5e382a40f3d222587635', 464462048),
     'coder': ('bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF',
         'Qwen2.5-Coder-0.5B-Instruct-IQ4_XS.gguf',
         '170ec602b570205ce6e8ffc9dcdfec59ac813b93a7459bd74f34c45f6a46d5c8', 349402784),
@@ -22,6 +22,12 @@ ALTERNATES = {
 def select():
     full.enable(True)
     specialists.enable()
+    specialists.CAT.write_text(specialists.CAT.read_text().replace(
+        'static final boolean DIRECT=false;', 'static final boolean DIRECT=true;'))
+    manifest = full.ROOT/'AndroidManifest.xml'
+    manifest.write_text(manifest.read_text()
+        .replace('package="com.bananalab.full12"', 'package="com.bananalab.direct12"')
+        .replace('android:label="Banana Full"', 'android:label="Banana Full 12"'))
     rows = full.catalog()
     text = full.CAT.read_text()
     for ident, name, repo, filename, sha, size in rows:

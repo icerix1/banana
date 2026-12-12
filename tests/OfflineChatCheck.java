@@ -18,7 +18,10 @@ public final class OfflineChatCheck {
   String[][] cases={{"Arreglá este CÓDIGO en JavaScript","coder"},{"porcentaje de 120","math"},
    {"3×4","math"},{"Etiquetá este texto","gemma"},{"¿Qué sentimiento expresa?","gemma"},
    {"Rewrite this sentence","smol"},{"Hola","qwen"},{"un programa de televisión","qwen"},
-   {"Resolver la ecuación en Python","coder"},{"mensaje en C++","coder"}};
+   {"Resolver la ecuación en Python","coder"},{"mensaje en C++","coder"},
+   {"Redactame una carta","mistral"},{"Charlemos de deportes","llama"},
+   {"Resolvé este acertijo de lógica","deepseek"},{"Escribí un código en Python","coder"},
+   {"Resolvé paso a paso una ecuación","math"},{"Contame algo","llama"}};
   for(String[] pair:cases)check(OfflineChat.preferred(pair[0]).equals(pair[1]));
   List<String> called=new ArrayList<>();
   OfflineChat.Engine model=(id,prompt,tokens)->{
@@ -26,6 +29,11 @@ public final class OfflineChatCheck {
    called.add(id);
    return "texto de "+id;
   };
+  for(String[] pair:cases){
+   called.clear();
+   OfflineChat.answer(models(8),"auto",pair[0],HISTORY,model);
+   check(called.equals(Collections.singletonList(pair[1])));
+  }
   for(String id:IDS){
    called.clear();
    String result=OfflineChat.answer(models(8),id,"Hola",HISTORY,model);

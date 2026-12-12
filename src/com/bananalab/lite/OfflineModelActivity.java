@@ -42,10 +42,12 @@ public final class OfflineModelActivity extends Activity {
    box.addView(more);
   }
   status=new TextView(this);status.setText(OfflineModels.available()?"Motor llama.cpp disponible":"Falta compilar el motor llama.cpp en esta APK.");box.addView(status);
+  if(!FullExtras.DIRECT){
   long missing=OfflineModels.missingBytes(this);
   Button all=new Button(this);all.setText(missing==0?"Todos los modelos disponibles":"Instalar todas las IA desde Banana · "+String.format(java.util.Locale.ROOT,"%.2f GB",missing/1e9));all.setEnabled(missing>0);box.addView(all);
   all.setOnClickListener(v->{if(importing)return;long need=OfflineModels.missingBytes(this);
    new AlertDialog.Builder(this).setTitle("Instalación automática").setMessage("Banana descargará aproximadamente "+String.format(java.util.Locale.ROOT,"%.2f GB",need/1e9)+" directamente de Hugging Face. Se recomienda Wi-Fi. Los archivos se verifican y guardan en la app, sin navegador ni importación manual. Revisá las licencias en los enlaces de cada modelo. Mantené esta pantalla abierta.").setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(d,w)->startAll()).show();});
+  }
   CheckBox enabled=new CheckBox(this);enabled.setText("Priorizar chat offline (sin envío remoto de la consulta)");enabled.setChecked(OfflineModels.enabled(this));box.addView(enabled);
   enabled.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("enabled",on).apply());
   CheckBox kv=new CheckBox(this);kv.setText("Caché de atención Q8 experimental (puede variar las respuestas)");kv.setChecked(OfflineModels.prefs(this).getBoolean("compactKV",false));box.addView(kv);kv.setOnCheckedChangeListener((b,on)->OfflineModels.prefs(this).edit().putBoolean("compactKV",on).apply());
@@ -64,6 +66,7 @@ public final class OfflineModelActivity extends Activity {
   mode.setAdapter(a);
   String stored=OfflineModels.prefs(this).getString("mode","auto");for(int i=0;i<modes.length;i++)if(modes[i].equals(stored))mode.setSelection(i);box.addView(mode);
   mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int pos,long id){OfflineModels.prefs(OfflineModelActivity.this).edit().putString("mode",modes[pos]).apply();}public void onNothingSelected(android.widget.AdapterView<?> p){}});
+  if(FullExtras.DIRECT)return;
   TextView archiveInfo=new TextView(this);archiveInfo.setText("\nBanco BNC experimental: "+(OfflineModels.bank(this).isFile()?String.format(java.util.Locale.ROOT,"%.2f GB",OfflineModels.bank(this).length()/1e9):"no instalado")+". Reconstruye un GGUF temporalmente al usarlo; conserva sus bytes exactos.");box.addView(archiveInfo);
   Button archive=new Button(this);archive.setText("Importar banco BNC verificado");box.addView(archive);
   archive.setOnClickListener(v->{if(importing)return;new AlertDialog.Builder(this).setMessage("El banco reemplaza los GGUF coincidentes sólo después de verificar cada modelo. Para inferencia hace falta espacio temporal para un GGUF completo. Conservá la copia original hasta probarlo.").setNegativeButton("Cancelar",null).setPositiveButton("Elegir archivo",(d,w)->{Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT);pick.setType("*/*");pick.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(pick,250);}).show();});

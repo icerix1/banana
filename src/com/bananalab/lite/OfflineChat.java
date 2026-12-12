@@ -19,6 +19,13 @@ final class OfflineChat {
  private static final Pattern ENGLISH=Pattern.compile(
   "\\b(summarize|summarise|rewrite|proofread|rephrase|english summary|resumi\\w* en ingles|redacta\\w* en ingles)\\b");
 
+ private static final Pattern REASON=Pattern.compile(
+  "\\b(razona\\w*|razonar|deduccion|deduci\\w*|logica|acertijo|paso a paso|pros y contras|reasoning)\\b");
+ private static final Pattern WRITE=Pattern.compile(
+  "\\b(redact\\w*|escrib\\w*|carta|correo|resumi\\w*|resumen|cuento|poema|reescrib\\w*|guion)\\b");
+ private static final Pattern CHAT=Pattern.compile(
+  "\\b(charlemos|conversemos|hablemos|contame algo|como estas|que tal|como andas)\\b");
+
  static String preferred(String message){
   String q=Normalizer.normalize(message.toLowerCase(Locale.ROOT),Normalizer.Form.NFD)
     .replaceAll("\\p{M}+","");
@@ -26,6 +33,9 @@ final class OfflineChat {
   if(MATH.matcher(q).find())return "math";
   if(LABEL.matcher(q).find())return "gemma";
   if(ENGLISH.matcher(q).find())return "smol";
+  if(REASON.matcher(q).find())return "deepseek";
+  if(WRITE.matcher(q).find())return "mistral";
+  if(CHAT.matcher(q).find())return "llama";
   return "qwen";
  }
 

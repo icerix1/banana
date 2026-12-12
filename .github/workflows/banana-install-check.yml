@@ -1,13 +1,6 @@
-name: Banana Full Android installation check
+name: Banana split package installation check
 on:
-  push:
-    branches: [feature/external-model]
-    paths:
-      - '.github/workflows/banana-install-check.yml'
-      - '.github/workflows/banana-full-experimental.yml'
-      - 'tests/InstallCheck.py'
-      - 'installer/**'
-      - 'tools/build_installer.sh'
+  # The default standalone APK is tested on-device in its own build job.
   workflow_dispatch:
     inputs:
       run_id:
@@ -33,12 +26,6 @@ jobs:
           REQUESTED_RUN: ${{ inputs.run_id }}
         run: |
           build="$REQUESTED_RUN"
-          if [ -z "$build" ]; then
-            # Prefer the build on this push when installer code changed.
-            sleep 12
-            build=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$GITHUB_REF_NAME&per_page=60" \
-              --jq '[.workflow_runs[] | select(.path==".github/workflows/banana-full-experimental.yml")][0].id')
-          fi
           [[ "$build" =~ ^[0-9]+$ ]]
           meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$build")
           test "$(jq -r '.head_branch' <<< "$meta")" = "$GITHUB_REF_NAME"

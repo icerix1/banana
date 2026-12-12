@@ -24,6 +24,7 @@ final class OfflineModels {
  static boolean enabled(Context c){
   SharedPreferences prefs=prefs(c);
   if(prefs.contains("enabled"))return prefs.getBoolean("enabled",false);
+  if(FullExtras.DIRECT)return true;
   for(Pack p:PACKS)if(!EmbeddedModels.has(c,p))return false;
   return true;
  }

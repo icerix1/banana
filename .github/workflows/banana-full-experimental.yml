@@ -5,6 +5,13 @@ on:
     paths:
       - '.github/workflows/banana-full-experimental.yml'
       - 'tools/full_experimental.py'
+      - 'tools/direct_profile.py'
+      - 'tools/single_apk.py'
+      - 'tools/sign_direct.sh'
+      - 'tools/android_smoke.sh'
+      - 'tests/DirectInstallCheck.py'
+      - 'tests/test_single_apk.py'
+      - 'src/com/bananalab/lite/MobileCore.java'
       - 'tools/*specialists*'
       - 'tools/build_installer.sh'
       - 'tools/build_offline_llm.sh'
@@ -29,8 +36,8 @@ on:
       profile:
         description: Full model set
         type: choice
-        options: [complete, extended, compact]
-        default: complete
+        options: [direct, complete, extended, compact]
+        default: direct
 
 permissions:
   contents: read
@@ -45,7 +52,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      PROFILE: ${{ inputs.profile || 'complete' }}
+      PROFILE: ${{ inputs.profile || 'direct' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,7 +102,10 @@ jobs:
       - name: Select profile and verify weights and licenses
         if: env.REUSE_APP != '1'
         run: |
-          if [ "$PROFILE" = compact ]; then
+          if [ "$PROFILE" = direct ]; then
+            python3 tools/direct_profile.py
+            echo 'COUNT=8' >> "$GITHUB_ENV"
+          elif [ "$PROFILE" = compact ]; then
             python3 tools/full_experimental.py enable
             echo 'COUNT=4' >> "$GITHUB_ENV"
           else
@@ -104,8 +114,8 @@ jobs:
           fi
           python3 tools/full_experimental.py notices "$RUNNER_TEMP/banana-notices"
           python3 tools/full_experimental.py fetch "$RUNNER_TEMP/banana-weights"
-          if [ "$PROFILE" = complete ]; then
-            python3 tools/specialists.py enable
+          if [ "$PROFILE" = complete ] || [ "$PROFILE" = direct ]; then
+            if [ "$PROFILE" = complete ]; then python3 tools/specialists.py enable; fi
             python3 tools/specialists.py notices "$RUNNER_TEMP/banana-notices"
             python3 tools/specialists.py fetch "$RUNNER_TEMP/banana-weights"
             echo 'BANANA_MEDIA=ON' >> "$GITHUB_ENV"
@@ -117,6 +127,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "HOST_ANDROID_SDK=$ANDROID_HOME" >> "$GITHUB_ENV"
           export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -147,7 +158,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/banana-deps"
-          curl --fail --location --retry 3 --output "$RUNNER_TEMP/banana-deps/ecj.jar" https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar
+          path=org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/banana-deps/ecj.jar" "https://repo.maven.apache.org/maven2/$path" ||
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/banana-deps/ecj.jar" "https://maven-central.storage-download.googleapis.com/maven2/$path"
           git clone --depth 1 --branch b7229 https://github.com/ggml-org/llama.cpp.git "$RUNNER_TEMP/banana-deps/llama.cpp"
           echo "ECJ_JAR=$RUNNER_TEMP/banana-deps/ecj.jar" >> "$GITHUB_ENV"
           echo "LLAMA_CPP_DIR=$RUNNER_TEMP/banana-deps/llama.cpp" >> "$GITHUB_ENV"
@@ -176,12 +189,28 @@ jobs:
           javac -encoding UTF-8 -cp "classes:$ANDROID_JAR" -d "$RUNNER_TEMP/check" tests/FullNativeCheck.java
           java -Djava.library.path="$PWD/out/host/lib" -cp "$RUNNER_TEMP/check:classes:$ANDROID_JAR" \
             com.bananalab.lite.FullNativeCheck "$RUNNER_TEMP/banana-weights" "$COUNT"
-          if [ "$PROFILE" = complete ]; then
+          if [ "$PROFILE" = complete ] || [ "$PROFILE" = direct ]; then
             sh tools/build_specialists.sh host
             bash tools/test_specialists.sh
           fi
+      - name: Embed all twelve models and verify the single signed APK
+        if: env.PROFILE == 'direct'
+        run: bash tools/sign_direct.sh
+      - name: Upload the APK as a direct download
+        if: env.PROFILE == 'direct'
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/Banana-Full-12.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Install the single APK on Android 15 and exercise offline automatic chat
+        if: env.PROFILE == 'direct'
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash tools/android_smoke.sh out/Banana-Full-12.apk
       - name: Sign and validate the offline APK set
-        if: env.REUSE_APP != '1'
+        if: env.REUSE_APP != '1' && env.PROFILE != 'direct'
         env:
           BANANA_SPLIT_KEYPASS: android
         run: |
@@ -213,6 +242,7 @@ jobs:
           cd out/full-experimental
           sha256sum Banana-Full-12.apks Instalar-Banana.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
+        if: env.PROFILE != 'direct'
         with:
           name: Banana-Full-Experimental-${{ env.PROFILE == 'complete' && '12' || env.COUNT }}-modelos-ARM64
           path: out/full-experimental/

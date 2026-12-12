@@ -1,6 +1,5 @@
-"""Read-only size survey for a single classic-ZIP Android APK. Do not change the catalog."""
+"""Estimate the APK payload in a disposable CI checkout."""
 import concurrent.futures as cf
-import json
 import os
 from pathlib import Path
 import full_experimental as full

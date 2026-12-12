@@ -3,6 +3,7 @@ package com.bananalab.lite;
 /** Specialized assets do not participate in the text council. */
 final class FullExtras {
  static final boolean INCLUDED=false;
+ static final boolean DIRECT=false;
  static final OfflineModels.Pack[] FILES={
   new OfflineModels.Pack("whisper","Whisper Base Q5","ggerganov/whisper.cpp","ggml-base-q5_1.bin","422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",59700000L),
   new OfflineModels.Pack("e5","Multilingual E5 Small INT8","Xenova/multilingual-e5-small","onnx/model_quantized.onnx","f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",118000000L),
