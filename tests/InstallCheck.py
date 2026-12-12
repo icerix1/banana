@@ -84,6 +84,7 @@ def check(folder):
     bundle.unlink()  # Drop the runner's temporary copy to leave room for the installed APKs.
     shell('am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE',
           '-d', 'file:///sdcard/Download/'+FILE)
+    print('Space after extraction', shell('df', '-h', '/data'))
     print(shell('am', 'start', '-W', '-n', HELPER+'/.Setup'))
     find('Elegir paquete e instalar', tap=True)
     # Exercise the normal Android source permission page before DocumentsUI.
@@ -105,11 +106,14 @@ def check(folder):
         find('^Downloads$|^Descargas$', tap=True)
         find(r'Banana-Full-12', tap=True)
     print('Verifying package inside Android...')
-    find('^Install$|^Instalar$', timeout=480, tap=True)
+    find('^Install$|^Instalar$', timeout=480)
+    print('Space with installation session staged', shell('df', '-h', '/data'))
+    find('^Install$|^Instalar$', tap=True)
     find('Abrir Banana Full', timeout=300, tap=True)
     installed = {Path(line).name.removeprefix('split_') for line in shell('pm','path',APP).splitlines()}
     assert installed == expected, (installed, expected)
     print('Verified all', len(installed), 'installed APK paths')
+    print('Free after installation', shell('df', '-h', '/data'))
     find('IA local', timeout=75, tap=True)
     find('Ver modelos y elegir modo de chat', tap=True)
     find(r'12 modelos\s+Disponibles en este dispositivo')

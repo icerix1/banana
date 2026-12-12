@@ -57,7 +57,7 @@ jobs:
           avd="$ANDROID_AVD_HOME/BananaTest.avd"
           echo no | avdmanager create avd --force -n BananaTest -k "$image" --device pixel_6 --path "$avd"
           sed -i '/^disk.dataPartition.size[ ]*=/d' "$avd/config.ini"
-          echo 'disk.dataPartition.size=16G' >> "$avd/config.ini"
+          echo 'disk.dataPartition.size=32G' >> "$avd/config.ini"
           emulator -list-avds | grep BananaTest
           emulator -accel-check
           df -h "$RUNNER_TEMP"
