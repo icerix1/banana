@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: banana-full-experimental-${{ github.ref }}
@@ -59,7 +60,40 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py' -v
           javac -encoding UTF-8 -d "$RUNNER_TEMP/check" src/com/bananalab/lite/OfflineChat.java tests/OfflineChatCheck.java
           java -cp "$RUNNER_TEMP/check" com.bananalab.lite.OfflineChatCheck
+      - name: Reuse an identical signed application for installer-only edits
+        if: env.PROFILE == 'complete' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The Android app and its 12 models stay byte-for-byte identical when
+          # only the independent setup UI changes. Manual runs always rebuild.
+          api="repos/$GITHUB_REPOSITORY"
+          previous=$(gh api "$api/actions/runs?branch=$GITHUB_REF_NAME&event=push&status=success&per_page=60" --jq '[.workflow_runs[] | select(.path==".github/workflows/banana-full-experimental.yml")][0]')
+          if [ "$previous" = null ] || [ -z "$previous" ]; then exit 0; fi
+          test "$(jq -r '.head_repository.full_name' <<< "$previous")" = "$GITHUB_REPOSITORY"
+          old=$(jq -r '.head_sha' <<< "$previous")
+          id=$(jq -r '.id' <<< "$previous")
+          tree=$(gh api "$api/git/commits/$old" --jq .tree.sha)
+          export LC_ALL=C
+          gh api "$api/git/trees/$tree" --jq '.tree[] | [.sha,.path] | @tsv' | sort > "$RUNNER_TEMP/previous"
+          git ls-tree --format='%(objectname)%x09%(path)' HEAD | sort > "$RUNNER_TEMP/current"
+          changed=$(comm -3 "$RUNNER_TEMP/previous" "$RUNNER_TEMP/current" | cut -f 2- | sed 's/^.*\t//' | sort -u)
+          echo "Top-level differences since $old"
+          echo "$changed"
+          if ! grep -qx 'installer' <<< "$changed" || grep -qvE '^(installer|README\.md|\.github|tests)$' <<< "$changed"; then exit 0; fi
+          name=Banana-Full-Experimental-12-modelos-ARM64
+          gh run download "$id" --name "$name" --dir "$RUNNER_TEMP/prior" || exit 0
+          (cd "$RUNNER_TEMP/prior" && sha256sum --check SHA256SUMS.txt)
+          mkdir -p out/full-experimental
+          mv "$RUNNER_TEMP/prior/"{Banana-Full-12.apks,model-report.json} out/full-experimental/
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > "$RUNNER_TEMP/setup-sdk.log"
+          echo "ANDROID_TOOLS=$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-35/android.jar" >> "$GITHUB_ENV"
+          echo 'REUSE_APP=1' >> "$GITHUB_ENV"
+          echo "Reused signed application from $id ($old)" >> "$GITHUB_STEP_SUMMARY"
       - name: Select profile and verify weights and licenses
+        if: env.REUSE_APP != '1'
         run: |
           if [ "$PROFILE" = compact ]; then
             python3 tools/full_experimental.py enable
@@ -79,6 +113,7 @@ jobs:
             sh tools/get_specialists.sh
           fi
       - name: Install Android build tools
+        if: env.REUSE_APP != '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -107,6 +142,7 @@ jobs:
           echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-35/android.jar" >> "$GITHUB_ENV"
           echo "NDK_DIR=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
       - name: Fetch compiler and pinned llama.cpp
+        if: env.REUSE_APP != '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,6 +158,7 @@ jobs:
           "$RUNNER_TEMP/banana-compression/bin/python" -m pip install zopfli==0.2.3.post1
           echo "$RUNNER_TEMP/banana-compression/bin" >> "$GITHUB_PATH"
       - name: Build and sign test APK
+        if: env.REUSE_APP != '1'
         env:
           BUILD_OFFLINE_LLM: '1'
           BANANA_CI_DEBUG_SIGN: '1'
@@ -130,6 +167,7 @@ jobs:
           BANANA_TARGET_ABI: 'arm64-v8a'
         run: sh build.sh
       - name: Test JNI inference on each GGUF on the Linux host
+        if: env.REUSE_APP != '1'
         run: |
           cmake -S native/offline_llm -B out/host \
             -DLLAMA_CPP_DIR="$LLAMA_CPP_DIR" -DCMAKE_BUILD_TYPE=Release \
@@ -143,6 +181,7 @@ jobs:
             bash tools/test_specialists.sh
           fi
       - name: Sign and validate the offline APK set
+        if: env.REUSE_APP != '1'
         env:
           BANANA_SPLIT_KEYPASS: android
         run: |
@@ -161,10 +200,18 @@ jobs:
             --keystore out/ci-debug.p12 --alias androiddebugkey --experimental \
             "${args[@]}" --notices "$RUNNER_TEMP/banana-notices"
           cp "$RUNNER_TEMP/banana-weights/model-report.json" out/full-experimental/
-          if [ "$PROFILE" = complete ]; then bash tools/build_installer.sh; fi
+          (cd out/full-experimental && sha256sum "$filename" > SHA256SUMS.txt)
+      - name: Build the matching Android installer and verify the entire stream
+        if: env.PROFILE == 'complete'
+        env:
+          BANANA_SPLIT_KEYPASS: android
+        run: |
+          if [ "$REUSE_APP" = 1 ]; then
+            keytool -genkeypair -keystore out/ci-debug.p12 -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Banana CI Setup,O=Banana,C=AR"
+          fi
+          bash tools/build_installer.sh
           cd out/full-experimental
-          sha256sum "$filename" > SHA256SUMS.txt
-          if [ "$PROFILE" = complete ]; then sha256sum Instalar-Banana.apk >> SHA256SUMS.txt; fi
+          sha256sum Banana-Full-12.apks Instalar-Banana.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Banana-Full-Experimental-${{ env.PROFILE == 'complete' && '12' || env.COUNT }}-modelos-ARM64

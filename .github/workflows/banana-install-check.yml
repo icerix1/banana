@@ -4,6 +4,7 @@ on:
     branches: [feature/external-model]
     paths:
       - '.github/workflows/banana-install-check.yml'
+      - '.github/workflows/banana-full-experimental.yml'
       - 'tests/InstallCheck.py'
       - 'installer/**'
       - 'tools/build_installer.sh'
